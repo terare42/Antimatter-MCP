@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-keep-drafts"
+description = "Enables the keep_drafts command without any pre-configured scope."
+commands.allow = ["keep_drafts"]
+
+[[permission]]
+identifier = "deny-keep-drafts"
+description = "Denies the keep_drafts command without any pre-configured scope."
+commands.deny = ["keep_drafts"]

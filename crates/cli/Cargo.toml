@@ -1,0 +1,18 @@
+[package]
+name = "antimatter"
+description = "Permanent memory for Claude Code, as an MCP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+antimatter-core.workspace = true
+antimatter-net.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-gemini-delete"
+description = "Enables the gemini_delete command without any pre-configured scope."
+commands.allow = ["gemini_delete"]
+
+[[permission]]
+identifier = "deny-gemini-delete"
+description = "Denies the gemini_delete command without any pre-configured scope."
+commands.deny = ["gemini_delete"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-strip"
+description = "Enables the strip command without any pre-configured scope."
+commands.allow = ["strip"]
+
+[[permission]]
+identifier = "deny-strip"
+description = "Denies the strip command without any pre-configured scope."
+commands.deny = ["strip"]

@@ -1,0 +1,43 @@
+# Developing Antimatter
+
+| Folder | |
+|---|---|
+| `crates/core` | archive, search, brains, catalog, trash, backups, secret shield, setup |
+| `crates/net` | everything that uses the network: updates, skills, Gemini |
+| `crates/cli` | the MCP server, the hooks and the commands |
+| `crates/app` | the desktop app (Tauri 2, plain HTML, CSS and JavaScript) |
+
+```
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+node crates/app/dev/languages.mjs
+```
+
+`ANTIMATTER_HOME`, `ANTIMATTER_APP_DATA` and `CLAUDE_CONFIG_DIR` point Antimatter at other folders, so a trial does not touch your real archive.
+
+On Windows the linker fails on paths longer than 260 characters. If the project lies deep in other folders, set `CARGO_TARGET_DIR` to a short one.
+
+## Texts
+
+Turkish and English are in `crates/app/ui/strings.js`, the 16 others in `crates/app/ui/lang/`. `languages.mjs` checks that none is missing. The translations, also those of the README in `readme/`, were made by a language model and not checked by native speakers. Corrections are welcome.
+
+## Building
+
+- `python release.py` builds the two programs into `dist/`.
+- `python release.py --bundle` also makes the installer.
+- `python release.py --source` packs the source without anything private or built.
+- `python release.py --update <key file>` makes the signed files of an update.
+
+## Publishing an update
+
+The app looks for updates in the GitHub repository named in `crates/net/src/update.rs` and installs only files signed with the key whose public half is written there. For a fork, change both: `cargo run -p antimatter-net --example publish -- new-key <file>` makes a key pair.
+
+1. Raise `version` in `Cargo.toml`.
+2. Run `python release.py --bundle --update <key file>`.
+3. Attach the four files in `dist/update/` and the installer to a new GitHub release, and publish it only after all of them are attached.
+
+Keep the key file outside this folder and keep a copy. Without it, installed copies cannot be updated any more.
+
+## Measurements
+
+On one Windows 11 desktop computer, with a test archive of 2 billion tokens (3.6 million messages, 7.7 GB), the slowest everyday operation took about 0.3 seconds. Looking for a text in the whole archive to delete it took 11 seconds the first time and 5 the second.

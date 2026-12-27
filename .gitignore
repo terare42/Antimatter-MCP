@@ -1,0 +1,8 @@
+/target/
+/dist/
+/crates/app/binaries/
+/crates/app/gen/
+__pycache__/
+*.key
+/.impeccable/
+/.claude/

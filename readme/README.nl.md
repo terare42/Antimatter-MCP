@@ -1,0 +1,97 @@
+<img src="../crates/app/icons/icon.png" width="96" alt="">
+
+# Antimatter MCP
+
+<!-- languages -->
+
+[English](../README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Azərbaycanca](README.az.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Nederlands** · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [中文](README.zh.md)
+
+Blijvend geheugen voor Claude Code. Antimatter bewaart elk gesprek in één archief op je eigen computer en geeft Claude de tools om er weer dingen in te vinden: eerdere chats, wat door comprimeren uit de huidige chat is verdwenen, beslissingen, opgeloste fouten, en de skills, agents en MCP-servers die je hebt geïnstalleerd.
+
+## Wat het doet
+
+- **Archief.** Elke chat in Claude Code wordt vanzelf opgeslagen. Na het comprimeren vindt Claude nog steeds de exacte woorden.
+- **Breinen.** Elke chat heeft een korte samenvatting van het doel, de beslissingen en de stand van zaken. Een algemeen brein bevat wat overal geldt. Oudere versies kunnen worden teruggehaald.
+- **Zoeken.** Vergeeft typfouten, kent exacte zinsdelen en ongewenste woorden, en kijkt in je andere projecten als dit project niets oplevert.
+- **Lessen en beslissingen.** Opgeloste fouten, en beslissingen met hun redenen, komen terug wanneer ze ertoe doen.
+- **Tijdlijn en verbruik.** Wat er op welke dag is gebeurd, en hoeveel tokens elk project heeft gebruikt.
+- **Geheimenschild.** Sleutels, tokens en wachtwoorden worden herkend aan hun vorm en verborgen voordat ze worden opgeslagen.
+- **Comprimeren en verwijderen.** Lange tooluitvoer kan worden ingekort. Wat je verwijdert, gaat naar de prullenbak, en voordat alles wordt verwijderd, wordt er een back-up gemaakt.
+- **Gemini.** Claude kan Gemini vragen stellen, bestanden sturen en de bestanden ophalen die Gemini maakt. Je logt in met je eigen Google-account of gebruikt je eigen API-sleutel.
+- **Skills zoeken.** `/antimatter-find-skilld` zoekt een passende skill op skillsdirectory.com, gebruikt die en zet die weer uit.
+- **Desktopapp.** Lees, doorzoek, corrigeer en verwijder wat Claude onthoudt, in 18 talen. Claude kan dezelfde functies zelf gebruiken, via 24 tools.
+
+## Wat het niet doet
+
+Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst buiten het venster, en Claude haalt de delen terug die het nodig heeft. ‘2 miljard tokens’ is de archiefgrootte waarvoor het is gebouwd, niet iets wat het model in één keer ziet.
+
+## Installeren
+
+1. Download `Antimatter_0.1.0_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
+2. Start een nieuwe sessie in Claude Code.
+
+Dat is alles: het installatieprogramma verbindt elke ondersteunde app die het vindt. Het installatieprogramma is niet ondertekend met een betaald certificaat, dus Windows kan een waarschuwing tonen.
+
+Versie 0.1.0 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macOS en Linux geschreven, maar is daar nog niet uitgevoerd.
+
+## Wat er op je computer verandert
+
+| Waar | Wat |
+|---|---|
+| `~/.antimatter/` | het archief, de back-ups en het programma |
+| `~/.claude.json` | één MCP-server, `Antimatter` |
+| `~/.claude/settings.json` | vier hooks: start van een sessie, elk bericht, mislukte tools, comprimeren |
+| `~/.claude/skills/` | twee skills: `antimatter` en `antimatter-find-skilld` |
+| `~/.claude/CLAUDE.md` | één gemarkeerd blok dat Claude vertelt dit geheugen te gebruiken |
+| Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | elk één MCP-server, als de app is geïnstalleerd |
+
+Al het andere in die bestanden blijft zoals het is. Alleen chats uit Claude Code worden vanzelf gearchiveerd; de andere apps kunnen zoeken, lezen en notities toevoegen.
+
+## Gemini
+
+- **Met Google:** inloggen gaat via Googles eigen programma, [Antigravity CLI](https://antigravity.google/docs/cli), dat je zelf installeert. Antimatter ziet je wachtwoord of je inlogtokens nooit.
+- **Met een API-sleutel:** maak er een in [Google AI Studio](https://aistudio.google.com/apikey) en voer hem in de app in. Hij wordt bewaard in de sleutelhanger van je systeem.
+
+Google kan wat via persoonlijke accounts en de gratis API-laag wordt verstuurd gebruiken om zijn producten te verbeteren, en mensen kunnen het lezen. Stuur op die manier geen vertrouwelijke bestanden.
+
+Bestanden van buiten het geopende project gaan pas na een tweede, bevestigde aanroep naar Gemini, zodat Claude het je eerst kan vragen. Gesprekken met Gemini worden apart bewaard in `~/.antimatter/gemini/`; het geheimenschild en alles verwijderen gelden daar niet voor.
+
+## Privacy
+
+- Het archief blijft op je computer. Antimatter gebruikt het internet alleen voor updates, voor het zoeken van skills en voor Gemini, en alleen wanneer jij of Claude daarom vraagt.
+- Wat Claude opzoekt, wordt deel van het gesprek en gaat naar het model zoals elke andere tekst.
+- Het geheimenschild vangt de gangbare soorten geheimen, niet elk geheim.
+- Het archief is niet versleuteld. Iedereen die je bestanden kan lezen, kan het lezen.
+- Verwijderen verandert niets aan back-ups die je eerder hebt gemaakt of aan de eigen bestanden van Claude Code. Schijfruimte komt vrij wanneer de prullenbak wordt geleegd.
+
+## Opdrachten
+
+| Opdracht | |
+|---|---|
+| `antimatter install` | verbinden met Claude Code |
+| `antimatter uninstall` | verbinding verbreken; het archief blijft |
+| `antimatter apps` | ondersteunde apps, en welke verbonden zijn |
+| `antimatter connect all` | elke gevonden app verbinden |
+| `antimatter disconnect all` | alle verbindingen verwijderen |
+| `antimatter status` | grootte en toestand van het archief |
+
+Het programma is `~/.antimatter/bin/antimatter`. Schrijf je eigen regels voor Claude in `~/.antimatter/rules.md`; die gaan voor op de ingebouwde regels.
+
+## Verwijderen
+
+Verwijder Antimatter via de instellingen van Windows. De verbindingen worden verwijderd en het archief blijft. Wil je ook het archief verwijderen, verwijder dan `~/.antimatter/`.
+
+## Zelf bouwen
+
+Je hebt [Rust](https://rustup.rs) 1.89 of nieuwer nodig, Python 3 en de [vereisten van Tauri 2](https://v2.tauri.app/start/prerequisites/). Voor het installatieprogramma ook `cargo install tauri-cli`.
+
+```
+python release.py --bundle
+cargo test --workspace
+```
+
+Het resultaat staat in `dist/`. Meer voor ontwikkelaars: [DEVELOPING.md](../DEVELOPING.md) (in het Engels).
+
+## Licentie
+
+Apache-2.0. Zie [LICENSE](../LICENSE).

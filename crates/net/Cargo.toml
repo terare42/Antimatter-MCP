@@ -1,0 +1,24 @@
+[package]
+name = "antimatter-net"
+description = "Everything in Antimatter that uses the network, and nothing else"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+antimatter-core.workspace = true
+keyring = { version = "3.6.3", features = ["windows-native", "apple-native", "sync-secret-service", "crypto-rust", "vendored"] }
+ring = "0.17"
+serde_json.workspace = true
+# Encryption by ring alone: the library ureq brings by default leaves paths of the building computer in the program.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ureq = { version = "3.6", default-features = false, features = ["gzip", "rustls-no-provider", "rustls-webpki-roots"] }
+uuid.workspace = true
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

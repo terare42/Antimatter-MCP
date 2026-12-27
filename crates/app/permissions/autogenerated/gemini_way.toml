@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-gemini-way"
+description = "Enables the gemini_way command without any pre-configured scope."
+commands.allow = ["gemini_way"]
+
+[[permission]]
+identifier = "deny-gemini-way"
+description = "Denies the gemini_way command without any pre-configured scope."
+commands.deny = ["gemini_way"]

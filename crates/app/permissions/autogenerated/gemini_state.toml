@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-gemini-state"
+description = "Enables the gemini_state command without any pre-configured scope."
+commands.allow = ["gemini_state"]
+
+[[permission]]
+identifier = "deny-gemini-state"
+description = "Denies the gemini_state command without any pre-configured scope."
+commands.deny = ["gemini_state"]

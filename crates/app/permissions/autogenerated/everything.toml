@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-everything"
+description = "Enables the everything command without any pre-configured scope."
+commands.allow = ["everything"]
+
+[[permission]]
+identifier = "deny-everything"
+description = "Denies the everything command without any pre-configured scope."
+commands.deny = ["everything"]

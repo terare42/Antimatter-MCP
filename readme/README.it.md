@@ -1,0 +1,97 @@
+<img src="../crates/app/icons/icon.png" width="96" alt="">
+
+# Antimatter MCP
+
+<!-- languages -->
+
+[English](../README.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Azərbaycanca](README.az.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · **Italiano** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [中文](README.zh.md)
+
+Memoria permanente per Claude Code. Antimatter conserva tutte le chat in un unico archivio sul tuo computer e dà a Claude gli strumenti per ritrovarci le cose: le chat precedenti, ciò che la compattazione ha tolto da quella in corso, le decisioni, gli errori risolti e le skill, gli agenti e i server MCP che hai installato.
+
+## Cosa fa
+
+- **Archivio.** Ogni chat di Claude Code viene salvata da sé. Dopo la compattazione, Claude ritrova ancora le parole esatte.
+- **Cervelli.** Ogni chat ha un breve riassunto del suo obiettivo, delle decisioni e dello stato. Un cervello globale contiene ciò che vale ovunque. Le versioni precedenti si possono ripristinare.
+- **Ricerca.** Perdona gli errori di battitura, riconosce le frasi esatte e le parole da escludere, e guarda negli altri tuoi progetti quando in questo non c’è nulla.
+- **Lezioni e decisioni.** Gli errori risolti, e le decisioni con i loro motivi, tornano quando servono.
+- **Cronologia e consumo.** Cosa è successo in quale giorno, e quanti token ha usato ogni progetto.
+- **Scudo dei segreti.** Chiavi, token e password vengono riconosciuti dalla loro forma e nascosti prima di essere salvati.
+- **Comprimere ed eliminare.** I lunghi output degli strumenti si possono accorciare. Ciò che elimini va nel cestino, e prima di eliminare tutto viene fatto un backup.
+- **Gemini.** Claude può fare domande a Gemini, inviargli file e riportare i file che produce. Accedi con il tuo account Google o usi la tua chiave API.
+- **Trovare skill.** `/antimatter-find-skilld` cerca una skill adatta su skillsdirectory.com, la usa e poi la disattiva di nuovo.
+- **App desktop.** Leggi, cerca, correggi ed elimina ciò che Claude ricorda, in 18 lingue. Claude può usare da sé le stesse funzioni, tramite 24 strumenti.
+
+## Cosa non fa
+
+La finestra di contesto del modello non si ingrandisce. Antimatter conserva il testo fuori dalla finestra, e Claude riporta le parti che gli servono. «2 miliardi di token» è la dimensione dell’archivio per cui è progettato, non qualcosa che il modello vede tutto insieme.
+
+## Installazione
+
+1. Scarica `Antimatter_0.1.0_x64-setup.exe` da [Releases](https://github.com/terare42/Antimatter-MCP/releases) ed eseguilo.
+2. Avvia una nuova sessione di Claude Code.
+
+È tutto: il programma di installazione connette ogni app supportata che trova. Il programma di installazione non è firmato con un certificato a pagamento, quindi Windows potrebbe mostrare un avviso.
+
+La versione 0.1.0 è stata compilata e provata su Windows 11. Il codice è scritto anche per macOS e Linux, ma lì non è ancora stato eseguito.
+
+## Cosa viene modificato sul tuo computer
+
+| Dove | Cosa |
+|---|---|
+| `~/.antimatter/` | l’archivio, i backup e il programma |
+| `~/.claude.json` | un server MCP, `Antimatter` |
+| `~/.claude/settings.json` | quattro hook: avvio della sessione, ogni messaggio, strumenti falliti, compattazione |
+| `~/.claude/skills/` | due skill: `antimatter` e `antimatter-find-skilld` |
+| `~/.claude/CLAUDE.md` | un blocco contrassegnato che dice a Claude di usare questa memoria |
+| Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | un server MCP ciascuno, se l’app è installata |
+
+Tutto il resto di quei file resta com’è. Solo le chat di Claude Code vengono archiviate automaticamente; le altre app possono cercare, leggere e aggiungere note.
+
+## Gemini
+
+- **Con Google:** l’accesso passa dal programma di Google, [Antigravity CLI](https://antigravity.google/docs/cli), che installi tu. Antimatter non vede mai la tua password né i tuoi token di accesso.
+- **Con una chiave API:** creane una in [Google AI Studio](https://aistudio.google.com/apikey) e inseriscila nell’app. Viene conservata nel portachiavi del sistema.
+
+Google può usare ciò che viene inviato tramite account personali e il livello gratuito dell’API per migliorare i suoi prodotti, e delle persone possono leggerlo. Non inviare file riservati in questo modo.
+
+I file esterni al progetto aperto vengono inviati a Gemini solo dopo una seconda chiamata confermata, così Claude può prima chiederti. Le conversazioni con Gemini sono conservate a parte, in `~/.antimatter/gemini/`; lo scudo dei segreti e l'eliminazione totale non le comprendono.
+
+## Privacy
+
+- L’archivio resta sul tuo computer. Antimatter usa Internet solo per gli aggiornamenti, per trovare skill e per Gemini, e solo quando lo chiedete tu o Claude.
+- Ciò che Claude consulta diventa parte della conversazione e va al modello come qualsiasi altro testo.
+- Lo scudo dei segreti intercetta i tipi di segreti più comuni, non tutti.
+- L’archivio non è cifrato. Chiunque possa leggere i tuoi file può leggerlo.
+- L’eliminazione non modifica i backup fatti in precedenza né i file propri di Claude Code. Lo spazio su disco si libera quando si svuota il cestino.
+
+## Comandi
+
+| Comando | |
+|---|---|
+| `antimatter install` | connette a Claude Code |
+| `antimatter uninstall` | disconnette; l’archivio resta |
+| `antimatter apps` | le app supportate e quali sono connesse |
+| `antimatter connect all` | connette tutte le app trovate |
+| `antimatter disconnect all` | rimuove tutte le connessioni |
+| `antimatter status` | dimensione e stato dell’archivio |
+
+Il programma è `~/.antimatter/bin/antimatter`. Scrivi le tue regole per Claude in `~/.antimatter/rules.md`; hanno la precedenza su quelle integrate.
+
+## Rimozione
+
+Disinstalla Antimatter dalle impostazioni di Windows. Le connessioni vengono rimosse e l’archivio resta. Per eliminare anche l’archivio, elimina `~/.antimatter/`.
+
+## Compilalo da te
+
+Ti servono [Rust](https://rustup.rs) 1.89 o più recente, Python 3 e i [requisiti di Tauri 2](https://v2.tauri.app/start/prerequisites/). Per il programma di installazione serve anche `cargo install tauri-cli`.
+
+```
+python release.py --bundle
+cargo test --workspace
+```
+
+Il risultato è in `dist/`. Altre informazioni per gli sviluppatori (in inglese): [DEVELOPING.md](../DEVELOPING.md).
+
+## Licenza
+
+Apache-2.0. Vedi [LICENSE](../LICENSE).
