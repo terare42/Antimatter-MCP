@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 APP = ROOT / "crates" / "app"
 # What belongs in the source package. Everything else stays here, so nothing private slips in.
 SOURCE = ["Cargo.toml", "Cargo.lock", "rustfmt.toml", "release.py", "LICENSE", "NOTICE", ".gitignore", ".gitattributes",
-          "README.md", "DEVELOPING.md", "PRODUCT.md", "DESIGN.md", "readme", "crates"]
+          "README.md", "DEVELOPING.md", "PRODUCT.md", "DESIGN.md", "readme", "crates", ".github"]
 BUILT = {"target", "dist", "binaries", "gen", "node_modules", "__pycache__", ".impeccable", ".claude"}
 
 

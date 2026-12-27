@@ -34,7 +34,10 @@ The app looks for updates in the GitHub repository named in `crates/net/src/upda
 
 1. Raise `version` in `Cargo.toml`.
 2. Run `python release.py --bundle --update <key file>`.
-3. Attach the four files in `dist/update/` and the installer to a new GitHub release, and publish it only after all of them are attached.
+3. Push a branch `files-v<version>` that holds only the four files in `dist/update/`, the installer and `notes.md` (its first line is the title of the release).
+4. Push the tag `v<version>`. `.github/workflows/release.yml` checks the files, attaches them to a draft and publishes it when all are there. Delete the branch afterwards.
+
+By hand it works too: attach the same five files to a new GitHub release, and publish it only after all of them are attached.
 
 Keep the key file outside this folder and keep a copy. Without it, installed copies cannot be updated any more.
 

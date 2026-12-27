@@ -1,0 +1,31 @@
+# Publishes files that were built and signed on the author's computer.
+# The signing key is never here. The steps are in DEVELOPING.md.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Fetch the signed files
+        run: |
+          git clone --quiet --depth 1 --branch "files-$TAG" "https://github.com/$GH_REPO.git" files
+          cd files
+          test "v$(jq -r .version update.json)" = "$TAG"
+          test -s update.json.sig
+          jq -r '.systems[][] | "\(.sha256)  \(.file)"' update.json | sha256sum --check
+      - name: Publish, once every file is attached
+        run: |
+          cd files
+          title="$(head -n 1 notes.md | sed 's/^# *//')"
+          tail -n +2 notes.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --draft --title "$title" --notes-file "$RUNNER_TEMP/notes.md" update.json update.json.sig *.exe
+          gh release edit "$TAG" --draft=false --latest
