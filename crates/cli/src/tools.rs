@@ -61,168 +61,136 @@ fn spec(name: &str) -> Value {
     let flag = |about: &str| json!({"type": "boolean", "description": about});
     let (about, fields, required) = match name {
         "context_search" => (
-            "Search archived conversation history, including parts of this session lost to compaction. \
-             Forgives spelling mistakes and word endings. Returns snippets with ids for context_read.",
+            "Search archived chats, also what compaction removed from this one. Gives pieces with ids for context_read.",
             json!({
-                "query": text("A few distinctive words. \"In quotes\": exactly this phrase. -word: without this word"),
-                "all_projects": flag("Search every project, not just this one"),
-                "session_id": text("Limit to one session"),
-                "days": {"type": "number", "description": "Only the last N days"},
-                "limit": whole("1-30, default 10"),
+                "query": text("2-4 distinctive words; \"exact phrase\"; -without"),
+                "all_projects": flag("Every project"),
+                "session_id": text("One chat"),
+                "days": {"type": "number", "description": "Last N days"},
+                "limit": whole("Default 5, max 30"),
             }),
             json!(["query"]),
         ),
         "context_catalog" => (
-            "Search the user's installed skills, agents, MCP servers and rule files, with on/off state. Without a \
-             query, lists what is enabled and counts the rest. With id, gives the full text of one entry.",
+            "The user's skills, agents, MCP servers and rule files, on or off. With id: the full text of one.",
             json!({
-                "query": text("A few words about what is needed"),
-                "id": whole("Entry id from an earlier call"),
+                "query": text("What is needed"),
+                "id": whole("Entry id"),
                 "kind": {"type": "string", "enum": KINDS},
-                "limit": whole("1-50, default 10"),
+                "limit": whole("Default 6, max 50"),
             }),
             json!([]),
         ),
         "context_read" => (
-            "Read an archived message in full, with its neighbouring messages.",
+            "Read an archived message in full.",
             json!({
-                "id": whole("Message id from context_search"),
-                "before": whole("Messages before it, default 3"),
-                "after": whole("Messages after it, default 3"),
-                "max_chars": whole("Total size limit, default 20000, max 60000"),
-                "offset": whole("Read only this message, from this character on"),
+                "id": whole("From context_search"),
+                "before": whole("Messages before it, default 0"),
+                "after": whole("Messages after it, default 0"),
+                "max_chars": whole("Default 6000, max 60000"),
+                "offset": whole("Go on from this character"),
             }),
             json!(["id"]),
         ),
         "context_sessions" => (
-            "List archived sessions, newest first. To see where one left off, call context_read with its last message id.",
-            json!({"all_projects": flag("Sessions of every project"), "limit": whole("1-100, default 15")}),
+            "Archived chats, newest first, each with the id of its last message.",
+            json!({"all_projects": flag("Every project"), "limit": whole("Default 10, max 100")}),
             json!([]),
         ),
         "context_save" => (
-            "Save a note (decision, state, plan) for this project so later sessions can find it. Conversations are \
-             archived automatically; don't copy them here. With id: write an existing note anew. No credentials.",
+            "Save a note for later sessions, only if no file, rule or memory already says it. Chats are archived \
+             anyway. No credentials.",
             json!({
                 "text": text("The note"),
-                "id": whole("The note to write anew"),
+                "id": whole("Note to write anew"),
                 "title": text("Short title"),
-                "everywhere": flag("Make the note visible in every project"),
+                "everywhere": flag("For every project"),
             }),
             json!(["text"]),
         ),
         "context_learn" => (
-            "Keep how an error was solved, right after the fix is proven to work. When the same error comes up in any \
-             project, the lesson is shown again. No credentials.",
+            "Keep how an error was solved, once the fix is proven. It is shown when the error comes back. No credentials.",
             json!({
-                "error": text("The error message as it appears, without paths and numbers of this one case"),
+                "error": text("The message, without paths and numbers of this case"),
                 "cause": text("Why it happened"),
                 "fix": text("What solved it"),
             }),
             json!(["error", "cause", "fix"]),
         ),
         "context_decide" => (
-            "Keep a decision the user made or agreed to, with its reason. Its date and the message it came from are \
-             kept too. When a standing decision may say otherwise, nothing is saved and you get that one: tell the \
-             user, then call again with replaces or keep_both. No credentials.",
+            "Keep a decision of the user with its reason. If a standing one may say otherwise, nothing is saved and you \
+             get that one: tell the user, then call again with replaces or keep_both. No credentials.",
             json!({
-                "decision": text("What was decided, in one sentence"),
+                "decision": text("One sentence"),
                 "reason": text("Why, and what was rejected"),
-                "session_id": text("This session's id: finds the message the decision came from"),
-                "source_id": whole("Id of that message, if known"),
-                "replaces": whole("Id of the decision that no longer holds"),
-                "keep_both": flag("The similar decisions stand next to this one"),
-                "everywhere": flag("Holds in every project"),
+                "session_id": text("This chat's id"),
+                "source_id": whole("Message it came from"),
+                "replaces": whole("Decision that no longer holds"),
+                "keep_both": flag("Both hold"),
+                "everywhere": flag("For every project"),
             }),
             json!(["decision", "reason"]),
         ),
         "context_ledger" => (
-            "Why something was done the way it is, or how an error was solved: decisions and lessons with date, \
-             reason and source message. Without a query, the newest.",
+            "Why something was done this way, or how an error was solved: decisions and lessons. Without query: the newest.",
             json!({
-                "query": text("A few words about the matter"),
+                "query": text("A few words"),
                 "kind": {"type": "string", "enum": ["decision", "lesson"]},
-                "all_projects": flag("Decisions of every project"),
-                "limit": whole("1-30, default 8"),
+                "all_projects": flag("Every project"),
+                "limit": whole("Default 5, max 30"),
             }),
             json!([]),
         ),
         "context_timeline" => (
-            "What was done on a day or in a week: chats with their requests and files, decisions, lessons, tokens.",
-            json!({
-                "date": text("First day, YYYY-MM-DD; default today"),
-                "days": whole("1-31, default 1; 7 for a week"),
-            }),
+            "What was done on a day or in a week.",
+            json!({"date": text("First day, YYYY-MM-DD; default today"), "days": whole("Default 1, max 31")}),
             json!([]),
         ),
         "context_brain" => (
-            "Read or write a brain. Without arguments: the general brain shared by all chats, plus the list of chats. \
-             With session_id: that chat's brain (written summary, requests, files, last state). With text: write the \
-             brain of session_id, or the general one with general=true. Read it before replacing it. No credentials. \
-             With step: go back to the version before, or forward again.",
+            "Read or write the summary of a chat (session_id) or the one shared by all (no arguments, or general=true \
+             to write). Read before replacing. No credentials.",
             json!({
-                "session_id": text("The chat whose brain is meant"),
-                "general": flag("The brain shared by every chat"),
-                "text": text("New written part, at most 8000 characters"),
-                "append": flag("Add text to the end instead of replacing"),
+                "session_id": text("The chat"),
+                "general": flag("The shared one"),
+                "text": text("New text, max 8000 characters"),
+                "append": flag("Add instead of replace"),
                 "step": {"type": "string", "enum": ["undo", "redo"]},
             }),
             json!([]),
         ),
         "context_forget" => (
-            "Delete from the archive, only when the user explicitly asks: one message or note (id) or a whole session \
-             with its brain (session_id). Both go to the trash and can be restored, unless permanent is set; then the \
-             first call only gives a number, and after the user's yes you call again with it as confirm. \
-             everything=true empties the archive after a full backup. text deletes for good whatever contains a \
-             text, such as a leaked key. With text or everything nothing is deleted yet: you get the number of \
-             records; tell it to the user, without repeating the text, and after a yes call again with it as count.",
+            "Delete from the archive, only when the user explicitly asks. id and session_id go to the trash. For \
+             permanent, text and everything the first call deletes nothing and gives a number: tell the user, without \
+             repeating the text, and after a yes call again with it as confirm (permanent) or count (text, everything).",
             json!({
-                "id": whole("Message or note id"),
-                "session_id": text("The session to delete"),
-                "text": text("Exact text, 3-1000 characters, in upper or lower case"),
-                "everything": flag("The whole archive"),
-                "count": whole("With text or everything: the number of records the user agreed to delete"),
-                "permanent": flag("No trash and no backup; only if the user wants it gone for good"),
-                "confirm": whole("With permanent and id or session_id: the number from the first call"),
+                "id": whole("Message or note"),
+                "session_id": text("Chat with its brain"),
+                "text": text("Whatever contains this text, 3-1000 characters, for good"),
+                "everything": flag("The whole archive, after a backup"),
+                "count": whole("Number from the first call"),
+                "permanent": flag("No trash, no backup"),
+                "confirm": whole("Number from the first call"),
             }),
             json!([]),
         ),
         "skill_find" => (
-            "Search the public directory skillsdirectory.com for skills the user does not have. Look in context_catalog \
-             first. The query is sent to that site: only words for the kind of work, never names, client data, \
-             file contents or credentials.",
-            json!({"query": text("2-4 English words for the kind of work"), "limit": whole("1-15, default 6")}),
+            "Search skillsdirectory.com for skills. Look in context_catalog first. The query goes to that site: no \
+             names, client data, file contents or credentials.",
+            json!({"query": text("2-4 English words for the kind of work"), "limit": whole("Default 5, max 15")}),
             json!(["query"]),
         ),
         "skill_on" => (
-            "Switch on a skill from skill_find for this session: downloads it on first use, keeps it apart from the \
-             user's own skills, and returns its instructions. Switch it off with skill_off when the job is done.",
-            json!({
-                "slug": text("Slug from skill_find"),
-                "session_id": text("This session's id, if known, so that a compaction does not lose the skill"),
-            }),
+            "Download a skill from skill_find, switch it on for this chat and get its instructions. skill_off when done.",
+            json!({"slug": text("From skill_find"), "session_id": text("This chat's id")}),
             json!(["slug"]),
         ),
-        "skill_off" => (
-            "Switch off a skill that skill_on switched on. Its copy stays for the next time.",
-            json!({"slug": text("Slug of the skill")}),
-            json!(["slug"]),
-        ),
-        _ => manage::spec(name).unwrap_or(("Show archive size, location and sync state.", json!({}), json!([]))),
+        "skill_off" => {
+            ("Switch off a skill of skill_on. Its copy stays.", json!({"slug": text("The skill")}), json!(["slug"]))
+        }
+        _ => manage::spec(name).unwrap_or(("Size, place and state of the archive.", json!({}), json!([]))),
     };
     // The rest is listed by name only, and its text is loaded when it is needed.
-    let always = matches!(
-        name,
-        "context_search"
-            | "context_catalog"
-            | "context_read"
-            | "context_save"
-            | "context_learn"
-            | "context_decide"
-            | "context_ledger"
-            | "context_brain"
-            | "skill_find"
-            | "skill_on"
-    );
+    let always = matches!(name, "context_search" | "context_read");
     let writes = matches!(
         name,
         "context_save"
@@ -244,13 +212,21 @@ fn spec(name: &str) -> Value {
     let outside = matches!(name, "skill_find" | "skill_on" | "context_update" | "context_gemini");
     let destroys =
         matches!(name, "context_forget" | "context_trash" | "context_backup" | "context_shield" | "context_gemini");
-    json!({
+    let mut notes = json!({"readOnlyHint": !writes});
+    if writes || outside {
+        notes["destructiveHint"] = json!(destroys);
+        notes["openWorldHint"] = json!(outside);
+    }
+    let mut out = json!({
         "name": name,
         "description": about,
         "inputSchema": {"type": "object", "properties": fields, "required": required, "additionalProperties": false},
-        "annotations": {"readOnlyHint": !writes, "destructiveHint": destroys, "openWorldHint": outside},
-        "_meta": {"anthropic/alwaysLoad": always},
-    })
+        "annotations": notes,
+    });
+    if always {
+        out["_meta"] = json!({"anthropic/alwaysLoad": true});
+    }
+    out
 }
 
 /// Arguments of a call, checked where they are used. `null` counts as not given.
@@ -347,7 +323,7 @@ fn search(store: &Store, args: &Args) -> Result<String> {
         everywhere: args.flag("all_projects")?,
         session: args.text("session_id")?.map(str::to_owned),
         days: args.number("days")?,
-        limit: args.within("limit", 10, 1, 30)?,
+        limit: args.within("limit", 5, 1, 30)?,
     };
     let mut found = store.search(&query)?;
     let mut elsewhere = "";
@@ -367,7 +343,7 @@ fn search(store: &Store, args: &Args) -> Result<String> {
     let kinds = store.kinds_of(&hits.iter().map(|h| h.id).collect::<Vec<_>>())?;
     let mut given = Vec::new();
     for hit in &hits {
-        let piece = snippet(&hit.text, &words, 320);
+        let piece = snippet(&hit.text, &words, 220);
         given.push((hit.session.as_str(), piece.chars().count()));
         let place = if query.everywhere { format!(" · {}", hit.cwd) } else { String::new() };
         let _ = write!(
@@ -421,7 +397,7 @@ fn catalog(store: &Store, args: &Args) -> Result<String> {
         for (kind, (mut on, off)) in kinds {
             on.sort_unstable();
             let names = if on.is_empty() { "none".to_owned() } else { on.join(", ") };
-            let _ = write!(out, "\n\n{kind}: {} on, {off} OFF\non: {}", on.len(), clip(&names, 3000));
+            let _ = write!(out, "\n\n{kind}: {} on, {off} OFF\non: {}", on.len(), clip(&names, 600));
         }
         return Ok(out);
     }
@@ -429,16 +405,23 @@ fn catalog(store: &Store, args: &Args) -> Result<String> {
         return Ok("Nothing in the catalog matches.".to_owned());
     }
     let mut out = "Catalog results. Full text: context_catalog(id).".to_owned();
-    for entry in found.iter().take(args.within("limit", 10, 1, 50)?) {
-        let _ =
-            write!(out, "\n\nid {} · {} · {} · {}\n{}", entry.id, entry.kind, entry.name, state(entry), entry.about);
+    for entry in found.iter().take(args.within("limit", 6, 1, 50)?) {
+        let _ = write!(
+            out,
+            "\n\nid {} · {} · {} · {}\n{}",
+            entry.id,
+            entry.kind,
+            entry.name,
+            state(entry),
+            clip(&one_line(&entry.about), 220)
+        );
     }
     Ok(out)
 }
 
 fn read(store: &Store, args: &Args) -> Result<String> {
     let id = args.whole("id")?.ok_or_else(|| refused("bad_argument", "id is required."))?;
-    let room = args.within("max_chars", 20_000, 1000, 60_000)?;
+    let room = args.within("max_chars", 6000, 1000, 60_000)?;
     let offset = args.whole("offset")?.unwrap_or(0).max(0) as usize;
     let (session, line) = store.message(id)?;
     if offset > 0 {
@@ -450,7 +433,7 @@ fn read(store: &Store, args: &Args) -> Result<String> {
     // The message asked for comes first; its neighbours share what is left.
     let own = clip(&line.text, room);
     let left = room.saturating_sub(line.size.max(0) as usize);
-    let (past, next) = store.around(id, args.within("before", 3, 0, 50)?, args.within("after", 3, 0, 50)?, left)?;
+    let (past, next) = store.around(id, args.within("before", 0, 0, 50)?, args.within("after", 0, 0, 50)?, left)?;
     let share = left / (past.len() + next.len()).max(1);
     let mut out = format!("Session {session}. {RECORDS}");
     let mut add = |line: &Line, text: &str| {
@@ -465,7 +448,7 @@ fn read(store: &Store, args: &Args) -> Result<String> {
 
 fn sessions(store: &Store, args: &Args) -> Result<String> {
     let project = if args.flag("all_projects")? { None } else { Some(store.project()) };
-    let chats = store.chats(project, args.within("limit", 15, 1, 100)?)?;
+    let chats = store.chats(project, args.within("limit", 10, 1, 100)?)?;
     if chats.is_empty() {
         return Ok("No sessions archived for this project.".to_owned());
     }
@@ -497,6 +480,9 @@ fn save(store: &Store, args: &Args) -> Result<String> {
         }
         store.edit_note(id, text)?;
         return Ok(format!("Note #{id} written anew."));
+    }
+    if let Some(file) = store.stands_in(text) {
+        return Ok(format!("Not saved: {} already says this. One fact, one place; change it there.", file.display()));
     }
     let id = store.save_note(args.text("title")?.unwrap_or_default(), text, args.flag("everywhere")?)?;
     Ok(format!("Saved: #{id}"))
@@ -537,11 +523,11 @@ fn ledger(store: &Store, args: &Args) -> Result<String> {
         Some(_) => return Err(refused("bad_argument", "kind must be decision or lesson.")),
     };
     let project = if args.flag("all_projects")? { None } else { Some(store.project()) };
-    let found = store.ledger(kind, project, args.text("query")?, args.within("limit", 8, 1, 30)?)?;
+    let found = store.ledger(kind, project, args.text("query")?, args.within("limit", 5, 1, 30)?)?;
     if found.is_empty() {
         return Ok("Nothing in the ledger. The conversation itself may tell: try context_search.".to_owned());
     }
-    let entries: Vec<String> = found.iter().map(|e| say::entry(e, 1500)).collect();
+    let entries: Vec<String> = found.iter().map(|e| say::entry(e, 600)).collect();
     Ok(format!("{RECORDS}\n\n{}", entries.join("\n\n")))
 }
 
@@ -578,7 +564,7 @@ fn timeline(store: &Store, args: &Args) -> Result<String> {
             let _ = write!(out, "\n{} #{}: {}", entry.kind.name(), entry.id, clip(&entry.what, 200));
         }
     }
-    Ok(clip(&out, 30_000).into_owned())
+    Ok(clip(&out, 8000).into_owned())
 }
 
 fn brain(store: &Store, args: &Args) -> Result<String> {
@@ -625,17 +611,17 @@ fn show_brain(b: &ChatBrain) -> String {
         format!("Brain of the chat: {} (session_id: {}). {RECORDS}", c.title, c.id),
         format!("{} → {} · {} messages · {} subagents\n{}", when(c.first), when(c.last), c.count, b.agents, c.cwd),
         format!("Written summary:\n{written}"),
-        format!("Requests:\n{}", listing(&b.asked, 6000, 400)),
+        format!("Requests:\n{}", listing(&b.asked, 2000, 200)),
     ];
     if !b.files.is_empty() {
-        let files: Vec<&str> = b.files.iter().take(25).map(String::as_str).collect();
+        let files: Vec<&str> = b.files.iter().take(12).map(String::as_str).collect();
         out.push(format!("Files written, newest first:\n{}", files.join("\n")));
     }
     if let Some(s) = &b.summary {
-        out.push(format!("Last compaction summary (#{}):\n{}", s.id, clip(&s.text, 5000)));
+        out.push(format!("Last compaction summary (#{}):\n{}", s.id, clip(&s.text, 1500)));
     }
     if let Some(s) = &b.said {
-        out.push(format!("Last answer (#{}):\n{}", s.id, clip(&s.text, 1500)));
+        out.push(format!("Last answer (#{}):\n{}", s.id, clip(&s.text, 600)));
     }
     out.join("\n\n")
 }
@@ -644,11 +630,11 @@ fn general_brain(store: &Store) -> Result<String> {
     let own = store.brain(GENERAL)?.text;
     let own = if own.is_empty() { "(nothing yet)" } else { &own };
     let mut out = vec![format!("General brain. {RECORDS}"), format!("Written part:\n{own}")];
-    let notes = store.notes(Some(store.project()), 30)?;
+    let notes = store.notes(Some(store.project()), 10)?;
     if !notes.is_empty() {
-        out.push(format!("Notes:\n{}", listing(notes.iter().map(|n| &n.line), 5000, 400)));
+        out.push(format!("Notes:\n{}", listing(notes.iter().map(|n| &n.line), 1500, 200)));
     }
-    let chats: Vec<String> = store.chats(None, 25)?.iter().map(say::chat_line).collect();
+    let chats: Vec<String> = store.chats(None, 10)?.iter().map(say::chat_line).collect();
     out.push(format!("Chats, newest first (give session_id for the brain of one):\n{}", chats.join("\n")));
     Ok(out.join("\n\n"))
 }
@@ -746,7 +732,7 @@ fn skill_find(store: &Store, args: &Args) -> Result<String> {
     if query.is_empty() || query.chars().count() > 120 {
         return Err(refused("bad_argument", "query needs a few words, at most 120 characters."));
     }
-    let found = directory::find(query, args.within("limit", 6, 1, 15)?)?;
+    let found = directory::find(query, args.within("limit", 5, 1, 15)?)?;
     if found.is_empty() {
         return Ok("skillsdirectory.com has nothing for this. Try other or fewer English words.".to_owned());
     }
@@ -769,7 +755,7 @@ fn skill_find(store: &Store, args: &Args) -> Result<String> {
             one.stars,
             one.repository,
             one.name,
-            clip(&one_line(&one.about), 300)
+            clip(&one_line(&one.about), 200)
         );
     }
     Ok(out)

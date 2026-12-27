@@ -12,6 +12,7 @@ use serde::Serialize;
 
 use crate::error::{Error, Result, refused};
 use crate::ingest::is_notice;
+use crate::known::Runs;
 use crate::spelling::{Words, forgiven, near};
 use crate::store::{GENERAL, Role, Store, body, reader};
 use crate::text::{fold_mapped, head, now, snippet_at, stem, strip_reminders, terms};
@@ -563,7 +564,8 @@ impl Store {
             .collect();
         let mut stems = stems(&words);
         stems.truncate(16);
-        if stems.len() < 2 {
+        // A short question says too little to find the right record, and a wrong one only costs tokens.
+        if stems.len() < 3 {
             return Ok(Vec::new());
         }
         let until = Instant::now() + RECALL_TIME;
@@ -574,7 +576,7 @@ impl Store {
             stems.iter().zip(common).map(|(t, n)| (t.as_str(), (1.0 + total as f64 / n.max(1.0)).ln())).collect();
         let mut by_weight: Vec<&str> = stems.iter().map(String::as_str).collect();
         by_weight.sort_by(|a, b| weight[b].total_cmp(&weight[a]));
-        let need = 0.55 * by_weight.iter().take(6).map(|t| weight[t]).sum::<f64>();
+        let need = 0.6 * by_weight.iter().take(6).map(|t| weight[t]).sum::<f64>();
         let rare = &by_weight[..by_weight.len().min(3)];
 
         // Everything after the last summary is still in Claude's context; without one, the whole session is.
@@ -584,7 +586,8 @@ impl Store {
             .optional()?;
         let (own, live) = live.unwrap_or((0, 0));
         let mut filter = Filter::default();
-        filter.add("m.role IN (1,2,4,6,7) AND s.kind<>5", []);
+        // Summaries are left out: they repeat messages that are here themselves.
+        filter.add("m.role IN (1,2,6,7) AND s.kind<>5", []);
         self.only_project(&mut filter, project)?;
         filter.add("s.id NOT IN ('brain:*', ?)", [format!("brain:{session}").into()]);
         filter.add("m.id NOT IN (SELECT id FROM ledger WHERE replaced>0)", []);
@@ -595,20 +598,31 @@ impl Store {
             .iter()
             .map(|r| format!("(\"{r}\"* AND ({}))", any_of(by_weight.iter().copied().filter(|t| t != r))))
             .collect();
+        let together = if stems.len() > 3 { 3 } else { 2 };
         let mut good = Vec::new();
         for id in self.best(&pairs.join(" OR "), &filter, 40, Some(until))? {
             let Some(hit) = self.hit(id)? else { continue };
-            if let Some((score, at)) = fit(&hit.text, &weight, rare, need) {
-                let piece = snippet_at(&hit.text, at, 380);
+            if let Some((score, at)) = fit(&hit.text, &weight, rare, need, together) {
+                let piece = snippet_at(&hit.text, at, 220);
                 good.push((score, hit, piece));
             }
         }
-        // A summary repeats messages that are here themselves; it only helps when they were not found.
-        if good.iter().any(|g| g.1.role != Role::Summary) {
-            good.retain(|g| g.1.role != Role::Summary);
-        }
         good.sort_by(|a, b| b.0.total_cmp(&a.0));
-        good.truncate(3);
+        if !good.is_empty() {
+            // Not what Claude has in front of it already, and not the same thing twice.
+            let mut seen: Vec<Runs> = self.known().into_iter().map(|(_, runs)| runs).collect();
+            seen.push(Runs::of(prompt));
+            let mut kept = 0;
+            good.retain(|(_, _, piece)| {
+                let own = Runs::of(piece);
+                let new = kept < RECALLED && seen.iter().all(|s| own.within(s) < 0.3);
+                if new {
+                    kept += 1;
+                    seen.push(own);
+                }
+                new
+            });
+        }
         if good.is_empty() {
             return Ok(Vec::new()); // nothing to note, so no need to wait for the right to write
         }
@@ -627,9 +641,12 @@ impl Store {
     }
 }
 
+/// The most old records offered with one request.
+const RECALLED: usize = 2;
+
 /// How well the best 600 letters of `text` cover the words, and where they start.
-/// `None` unless two words, one of them rare, stand close together: a long text matches anything.
-fn fit(text: &str, weight: &HashMap<&str, f64>, rare: &[&str], need: f64) -> Option<(f64, usize)> {
+/// `None` unless `together` words, one of them rare, stand close together: a long text matches anything.
+fn fit(text: &str, weight: &HashMap<&str, f64>, rare: &[&str], need: f64, together: usize) -> Option<(f64, usize)> {
     const NEAR: usize = 600;
     let (low, from) = fold_mapped(text);
     let mut at: Vec<(usize, &str)> = Vec::new();
@@ -651,7 +668,7 @@ fn fit(text: &str, weight: &HashMap<&str, f64>, rare: &[&str], need: f64) -> Opt
             end += 1;
         }
         let here = |w: &&str| counts.get(*w).is_some_and(|n| *n > 0);
-        let words = if low.len() > LONG { 3 } else { 2 };
+        let words = if low.len() > LONG { 3 } else { together };
         let enough = sum >= need && counts.values().filter(|n| **n > 0).count() >= words && rare.iter().any(here);
         if enough && best.is_none_or(|b| sum > b.0 + 1e-9) {
             best = Some((sum, from[*start] as usize));

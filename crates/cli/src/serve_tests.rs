@@ -66,6 +66,16 @@ fn greets_lists_its_tools_and_ignores_notifications() {
     assert!(replies[0]["result"]["instructions"].as_str().unwrap().len() <= 2048);
     assert_eq!(replies[1]["id"], "x");
     assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 24);
+    // What every session pays for, whether it uses Antimatter or not. Grow these only for a good reason.
+    let tools = replies[1]["result"]["tools"].as_array().unwrap();
+    let size = |t: &serde_json::Value| t.to_string().chars().count();
+    let always: usize = tools.iter().filter(|t| t["_meta"].is_object()).map(size).sum();
+    let all: usize = tools.iter().map(size).sum();
+    let rules = replies[0]["result"]["instructions"].as_str().unwrap().chars().count();
+    println!("tools {all}, always loaded {always}, instructions {rules}");
+    assert!(all <= 14_000, "all tools: {all}");
+    assert!(always <= 1_600, "always loaded: {always}");
+    assert!(rules <= 800, "instructions: {rules}");
     assert_eq!(replies[2], json!([{"jsonrpc": "2.0", "id": 2, "result": {}}]));
 }
 
@@ -95,8 +105,10 @@ fn finds_and_reads_messages() {
     let (found, bad) = tool(&paths, "context_search", json!({"query": "xylophonist", "limit": "5"}));
     assert!(!bad && found.contains("2 results") && found.contains(CHAT), "{found}");
     let id: i64 = found.split("\n\n#").nth(1).unwrap().split(' ').next().unwrap().parse().unwrap();
-    let (read, _) = tool(&paths, "context_read", json!({"id": id}));
+    let (read, _) = tool(&paths, "context_read", json!({"id": id, "before": 3, "after": 3}));
     assert_eq!(read.matches("\n--- #").count(), 3, "{read}");
+    let (one, _) = tool(&paths, "context_read", json!({"id": id}));
+    assert_eq!(one.matches("\n--- #").count(), 1, "{one}");
     let (part, _) = tool(&paths, "context_read", json!({"id": id, "offset": 4}));
     assert!(part.contains("characters 4-"), "{part}");
     let (list, _) = tool(&paths, "context_sessions", json!({}));

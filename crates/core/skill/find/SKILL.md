@@ -1,6 +1,6 @@
 ---
 name: antimatter-find-skilld
-description: Finds a fitting skill in the public directory skillsdirectory.com, downloads it into Antimatter's own shelf, uses it for the task and switches it off afterwards. Use for /antimatter-find-skilld, when the user asks to find or add a skill (Turkish - "skill bul", "skill yükle", "uygun skill var mı"), or when a task needs special knowledge that no installed skill covers.
+description: Finds a skill in the public directory skillsdirectory.com, uses it for the task and switches it off afterwards. Use for /antimatter-find-skilld, "find a skill" (skill bul, skill yükle), or when no installed skill covers the task.
 ---
 
 # Find a skill, use it, put it away

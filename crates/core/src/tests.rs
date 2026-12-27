@@ -279,6 +279,30 @@ fn recall_brings_old_words_once_and_never_the_present_chat() {
 }
 
 #[test]
+fn recall_stays_silent_when_it_would_only_cost() {
+    let w = World::new();
+    let project = w.store.project().to_owned();
+    for i in 0..30 {
+        w.say(&format!("f{i}"), "assistant", &format!("ordinary talk number {i}"));
+    }
+    let rule = "Kubernetes releases always need a signed wildcard certificate from the platform team.";
+    w.say("a", "assistant", rule);
+    w.sync();
+    // Too short to tell what is meant.
+    assert!(w.store.recall("other", &project, "kubernetes certificate?").unwrap().is_empty());
+    // Already in the rules Claude reads in every session.
+    let ask = "which wildcard certificate do kubernetes releases need when signed";
+    let file = w.store.paths.claude.join("CLAUDE.md");
+    std::fs::create_dir_all(&w.store.paths.claude).unwrap();
+    std::fs::write(&file, format!("# Rules\n- {rule}\n")).unwrap();
+    assert!(w.store.recall("other", &project, ask).unwrap().is_empty());
+    assert_eq!(w.store.stands_in(rule), Some(file.clone()));
+    assert_eq!(w.store.stands_in("The staging cluster moved to Frankfurt last week."), None);
+    std::fs::remove_file(&file).unwrap();
+    assert_eq!(w.store.recall("other", &project, ask).unwrap().len(), 1);
+}
+
+#[test]
 fn a_very_long_text_is_recalled_only_for_three_words() {
     let w = World::new();
     let project = w.store.project().to_owned();

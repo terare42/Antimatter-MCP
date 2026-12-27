@@ -25,14 +25,21 @@ Une mémoire permanente pour Claude Code. Antimatter conserve toutes les convers
 
 La fenêtre de contexte du modèle ne s’agrandit pas. Antimatter stocke le texte en dehors de la fenêtre, et Claude rapporte les parties dont il a besoin. « 2 milliards de tokens » est la taille d’archive pour laquelle il est conçu, pas quelque chose que le modèle voit d’un seul coup.
 
+## Nouveautés de la version 2
+
+- **Beaucoup moins de tokens.** Dans notre essai sur une archive réelle, le texte ajouté au début de la session est passé de 3 008 à 701 caractères, après la compaction de 7 068 à 2 097, et sur 25 questions de 31 762 à 12 198. Le coût n’est pas nul pour autant.
+- **Des rappels plus discrets.** Les anciens éléments ne s’affichent que s’ils correspondent bien au message, et pas si ton `CLAUDE.md` dit déjà la même chose.
+- **Tout connecter.** Un bouton connecte toutes les applications trouvées.
+- **Mettre à jour.** Un bouton vérifie, télécharge et installe.
+
 ## Installation
 
-1. Télécharge `Antimatter_0.1.0_x64-setup.exe` depuis [Releases](https://github.com/terare42/Antimatter-MCP/releases) et lance-le.
+1. Télécharge `Antimatter_2.0.0_x64-setup.exe` depuis [Releases](https://github.com/terare42/Antimatter-MCP/releases) et lance-le.
 2. Démarre une nouvelle session Claude Code.
 
 C’est tout : l’installateur connecte toutes les applications prises en charge qu’il trouve. L’installateur n’est pas signé avec un certificat payant, Windows peut donc afficher un avertissement.
 
-La version 0.1.0 a été compilée et essayée sous Windows 11. Le code est aussi écrit pour macOS et Linux, mais il n’y a pas encore été exécuté.
+La version 2.0.0 a été compilée et essayée sous Windows 11. Le code est aussi écrit pour macOS et Linux, mais il n’y a pas encore été exécuté.
 
 ## Ce qui est modifié sur ton ordinateur
 

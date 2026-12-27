@@ -35,7 +35,7 @@ pub fn run(paths: &Paths) {
     }
     let text = answer(paths, event, &data).unwrap_or_else(|e| {
         eprintln!("antimatter: hook {event}: {e}");
-        let lost = format!("{}\n\nThe archive cannot be read right now: {e}", say::rules(&paths.home));
+        let lost = format!("The Antimatter archive cannot be read right now: {e}");
         if event == "SessionStart" { lost } else { String::new() }
     });
     if !text.is_empty() {
@@ -100,8 +100,8 @@ fn lessons(store: &Store, session: &str, error: &str) -> Result<String> {
     if found.is_empty() {
         return Ok(String::new());
     }
-    let lines: Vec<String> = found.iter().map(|e| say::entry(e, 1500)).collect();
-    Ok(format!("An error like this one was solved before. {}\n\n{}", say::RECORDS, lines.join("\n\n")))
+    let lines: Vec<String> = found.iter().map(|e| say::entry(e, 600)).collect();
+    Ok(format!("This error was solved before. {}\n\n{}", say::RECORDS, lines.join("\n\n")))
 }
 
 fn recall(store: &Store, session: &str, project: &str, prompt: &str) -> Result<String> {
@@ -117,9 +117,5 @@ fn recall(store: &Store, session: &str, project: &str, prompt: &str) -> Result<S
             format!("#{} · {} · {kind}: {piece}", hit.id, when(hit.ts))
         })
         .collect();
-    Ok(format!(
-        "The archive has records that may matter for this request. {} Full text: context_read(id).\n{}",
-        say::RECORDS,
-        lines.join("\n")
-    ))
+    Ok(format!("Earlier records on this. {} Whole: context_read(id).\n{}", say::RECORDS, lines.join("\n")))
 }

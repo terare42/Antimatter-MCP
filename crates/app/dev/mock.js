@@ -64,7 +64,7 @@
     switch: ({paused, recall}) => { if (paused != null) state.paused = paused; if (recall != null) state.recall = recall; },
     skip: ({id, skip}) => { chats.find(c => c.id === id).skip = skip; },
     backup: async () => { await wait(1500); return 'C:/Users/someone/.antimatter/backups/archive-20261227.db'; },
-    connect: ({app}) => { link(app, true); }, disconnect: ({app}) => { link(app, false); }, update: () => { state.outdated = false; },
+    connect: ({app}) => { link(app, true); }, connect_all: async () => { await wait(600); const some = state.apps.filter(a => a.found); some.forEach(a => link(a.id, true)); return some.map(a => a.name); }, disconnect: ({app}) => { link(app, false); }, update: () => { state.outdated = false; },
     update_state: () => state.getting ?? null,
     update_check: () => q.has('nosource') ? refuse('no_update_source') : q.has('newest') ? null : {version: '3.1.0', size: 734003200},
     update_get: async () => { for (let i = 0; i <= 20; i++) { state.getting = {done: 36700160 * i, size: 734003200}; await wait(200); } state.getting = null; if (q.has('badupdate')) refuse('bad_update'); },

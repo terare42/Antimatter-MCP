@@ -678,7 +678,8 @@ const VIEWS = {
         return h('li.row', {'data-app': app.id}, h('div.grow', {}, h('b', {}, app.name), state), (app.found || app.connected) && toggle(app.connected, app.name, change));
       };
       const fresh = h('button.btn.main', {onclick: press(async () => { await ask('update'); toast(t('update_done')); await renew(); })}, t('update'));
-      link.replaceChildren(h('h2', {}, t('connections')), h('p.soft', {}, t('connections_about')),
+      const all = h('button.btn.main', {onclick: press(async () => { all.textContent = t('working'); try { toast(t('app_ready', (await ask('connect_all')).join(', '))); } finally { await renew(); hold($('button', link)); } })}, t('connect_all'));
+      link.replaceChildren(line(t('connections'), t('connections_about'), info.apps.some(a => a.found && !a.connected) && all),
         ...(info.outdated ? [h('div.row.stale', {}, h('p.grow', {}, t('outdated')), fresh)] : []), h('ul.apps', {}, info.apps.map(row)));
     }
     async function renew(id) { info = await ask('overview'); showGauge(); connections(); if (id) hold($(`[data-app=${id}] button`, link)); }
@@ -698,11 +699,17 @@ const VIEWS = {
         if (!renewal.isConnected) return;
       }
     }
-    function updates(newer) {
-      const go = newer
-        ? h('button.btn.main', {onclick: press(async () => { const got = ask('update_get'); follow().catch(() => {}); try { await got; } finally { updates(newer); hold($('button', renewal)); } })}, t('update'))
-        : h('button.btn', {onclick: press(async () => { go.textContent = t('working'); try { const found = await ask('update_check'); if (found) { updates(found); hold($('button', renewal)); } else toast(t('update_none')); } finally { go.textContent = t('update_check'); } })}, t('update_check'));
-      renewal.replaceChildren(line(t('updates'), newer ? t('update_new', newer.version, size(newer.size)) : t('updates_about'), go));
+    function updates() {
+      const button = h('button.btn.main', {onclick: press(async () => {
+        button.textContent = t('working');
+        try {
+          if (!await ask('update_check')) return toast(t('update_none'));
+          const got = ask('update_get');
+          follow().catch(() => {});
+          await got;
+        } finally { updates(); hold($('button', renewal)); }
+      })}, t('update'));
+      renewal.replaceChildren(line(t('updates'), t('updates_about'), button));
     }
     const store = storage(line), gemini = geminiCard(line);
     const guard = h('div');

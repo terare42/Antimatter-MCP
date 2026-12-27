@@ -25,14 +25,21 @@ Claude Code üçün daimi yaddaş. Antimatter hər söhbəti öz kompüterindək
 
 Modelin kontekst pəncərəsi böyümür. Antimatter mətni pəncərədən kənarda saxlayır, Claude isə lazım olan hissələri geri gətirir. "2 milyard token" arxivin nəzərdə tutulduğu ölçüdür, modelin bir dəfəyə gördüyü deyil.
 
+## 2-ci versiyada yeniliklər
+
+- **Xeyli az token.** Bir real arxivdə apardığımız sınaqda sessiyanın əvvəlində əlavə olunan mətn 3008 simvoldan 701-ə, sıxılmadan sonra 7068-dən 2097-yə, 25 sualda isə cəmi 31762-dən 12198-ə düşdü. Sərfiyyat azaldı, sıfır olmadı.
+- **Daha səssiz xatırlama.** Köhnə qeydlər yalnız mesaja yaxşı uyğun gələndə göstərilir; `CLAUDE.md` faylın eyni şeyi deyirsə, göstərilmir.
+- **Hamısını qoş.** Bir düymə tapılan bütün tətbiqləri qoşur.
+- **Yenilə.** Bir düymə yoxlayır, endirir və quraşdırır.
+
 ## Quraşdırma
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) səhifəsindən `Antimatter_0.1.0_x64-setup.exe` faylını endir və işə sal.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) səhifəsindən `Antimatter_2.0.0_x64-setup.exe` faylını endir və işə sal.
 2. Yeni Claude Code sessiyası başlat.
 
 Vəssalam: quraşdırıcı tapdığı hər dəstəklənən tətbiqi qoşur. Quraşdırıcı pullu sertifikatla imzalanmayıb, ona görə Windows xəbərdarlıq göstərə bilər.
 
-0.1.0 versiyası Windows 11-də yığılıb və sınaqdan keçirilib. Kod macOS və Linux üçün də yazılıb, lakin orada hələ işə salınmayıb.
+2.0.0 versiyası Windows 11-də yığılıb və sınaqdan keçirilib. Kod macOS və Linux üçün də yazılıb, lakin orada hələ işə salınmayıb.
 
 ## Kompüterində nə dəyişir
 

@@ -35,6 +35,7 @@
     "allow-usage",
     "allow-backup",
     "allow-connect",
+    "allow-connect-all",
     "allow-disconnect",
     "allow-update",
     "allow-update-state",

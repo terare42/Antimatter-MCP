@@ -25,14 +25,21 @@ Claude Code için kalıcı hafıza. Antimatter her sohbeti kendi bilgisayarında
 
 Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında saklar, Claude da gereken parçayı geri getirir. "2 milyar token", modelin bir anda gördüğü değil, arşivin tasarlandığı büyüklüktür.
 
+## Sürüm 2'deki yenilikler
+
+- **Çok daha az token.** Gerçek bir arşivdeki denememizde oturum başında eklenen metin 3.008 karakterden 701'e, sıkıştırmadan sonra eklenen 7.068'den 2.097'ye, 25 soruda eklenen toplam 31.762'den 12.198'e indi. Harcama azaldı, sıfır olmadı.
+- **Daha sessiz hatırlama.** Eski kayıtlar yalnız mesaja iyi uyduğunda gösterilir; `CLAUDE.md` dosyan aynı şeyi zaten söylüyorsa gösterilmez.
+- **Hepsini bağla.** Tek düğme, bulunan bütün uygulamaları bağlar.
+- **Güncelle.** Tek düğme denetler, indirir ve kurar.
+
 ## Kurulum
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_0.1.0_x64-setup.exe` dosyasını indir ve çalıştır.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.0.0_x64-setup.exe` dosyasını indir ve çalıştır.
 2. Yeni bir Claude Code oturumu başlat.
 
 Hepsi bu: kurulum, bulduğu desteklenen her uygulamayı bağlar. Kurulum dosyası ücretli bir sertifikayla imzalı değil, bu yüzden Windows uyarı gösterebilir.
 
-0.1.0 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
+2.0.0 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
 
 ## Bilgisayarında ne değişir
 

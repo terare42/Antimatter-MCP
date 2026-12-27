@@ -29,6 +29,7 @@ const COMMANDS: &[&str] = &[
     "usage",
     "backup",
     "connect",
+    "connect_all",
     "disconnect",
     "update",
     "update_state",

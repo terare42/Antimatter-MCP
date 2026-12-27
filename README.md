@@ -25,14 +25,21 @@ Permanent memory for Claude Code. Antimatter keeps every conversation in one arc
 
 The model's context window does not grow. Antimatter stores text outside the window, and Claude brings back the parts it needs. "2 billion tokens" is the size of archive it is built for, not something the model sees at once.
 
+## New in version 2
+
+- **Far fewer tokens.** In our test on one real archive, the text added at session start fell from 3,008 to 701 characters, after compaction from 7,068 to 2,097, and over 25 questions from 31,762 to 12,198. It still costs something: it is not zero.
+- **Quieter recall.** Old records are shown only when they fit the message well, and not when your `CLAUDE.md` already says the same.
+- **Connect all.** One button connects every app that was found.
+- **Update.** One button checks, downloads and installs.
+
 ## Install
 
-1. Download `Antimatter_0.1.0_x64-setup.exe` from [Releases](https://github.com/terare42/Antimatter-MCP/releases) and run it.
+1. Download `Antimatter_2.0.0_x64-setup.exe` from [Releases](https://github.com/terare42/Antimatter-MCP/releases) and run it.
 2. Start a new Claude Code session.
 
 That is all: the installer connects every supported app it finds. The installer is not signed with a paid certificate, so Windows may show a warning.
 
-Version 0.1.0 was built and tried on Windows 11. The code is written for macOS and Linux too, but it has not been run there yet.
+Version 2.0.0 was built and tried on Windows 11. The code is written for macOS and Linux too, but it has not been run there yet.
 
 ## What gets changed on your computer
 

@@ -1,6 +1,6 @@
 ---
 name: antimatter
-description: Brings back earlier conversations, details that compaction removed, and the catalog of installed skills, agents and MCP servers (also those switched off) from the user's local Antimatter archive. Use when the user says "remember", "last time", "earlier", "where were we" or "save this" (Turkish - "hatırla", "geçen sefer", "daha önce", "nerede kalmıştık", "bunu kaydet"), refers to earlier work, when a detail is missing from the context, or when a fitting skill, agent or MCP server is needed.
+description: Finds earlier conversations, details lost to compaction, and installed skills, agents and MCP servers in the local Antimatter archive. Use for "remember", "last time", "where were we", "save this" (hatırla, geçen sefer, nerede kalmıştık, kaydet) or a missing detail.
 ---
 
 # Antimatter
@@ -11,9 +11,9 @@ The user's own rules are in `~/.antimatter/rules.md`, if that file exists. They 
 
 Four hooks run in every session:
 
-- **At the start:** the general brain, notes, the latest chats and this chat's session_id. After a compaction: this chat's brain, the user's messages and the last exchange.
+- **At the start:** the session_id, the beginning of the brains and the titles of the 3 latest chats. After a compaction: the beginning of this chat's brain and the user's last messages. The rest is found by searching.
 - **Just before a compaction:** the conversation is archived up to its last line, and the summary is told what to keep.
-- **With each request:** up to 3 old records that seem related. None arriving does not mean the archive has none.
+- **With each request:** at most 2 short pieces of old records, only if they clearly fit and say something new. Usually none; that does not mean the archive has none.
 - **When a command or tool fails:** how the same error was solved before, if a lesson about it exists.
 
 If a tool named here is not listed, load it first with ToolSearch: `select:mcp__Antimatter__context_search,mcp__Antimatter__context_read`. The rarely used ones are always loaded this way.
@@ -30,7 +30,7 @@ If a tool named here is not listed, load it first with ToolSearch: `select:mcp__
 | "Why did we do it this way" | `context_ledger(query)`; answer with the date and the source message |
 | An error took more than one try to solve | `context_learn`: error, cause, fix. Only after the fix is proven |
 | "What did I do last Tuesday", a weekly summary | `context_timeline(date, days)` |
-| Another fact later sessions need | `context_save`; `everywhere: true` if every project needs it |
+| Another fact later sessions need | `context_save`; `everywhere: true` if every project needs it. One fact, one place: not what a CLAUDE.md, the project or your own memory already says |
 | A skill, agent or MCP server is needed | `context_catalog`; full text with `context_catalog(id)` |
 | The catalog has no fitting skill | The skill `antimatter-find-skilld`: finds one in a public directory, and switches it off after the work |
 | The user wants something forgotten | `context_forget`, after showing what will be deleted. It goes to the trash first; `context_trash` brings it back or empties the trash. For a text such as a leaked key: `text` alone counts, `text` with `count` deletes for good |
@@ -52,7 +52,7 @@ Each chat has a brain, and one general brain stands above them all. Requests, fi
 
 - Use 2-4 distinctive words: a name, file name, number or error text. No sentences.
 - Nothing found: try a synonym, then `all_projects: true`.
-- When `context_read` cuts a long message, go on with the `offset` it names.
+- `context_read` gives the message alone, up to 6,000 characters. Ask for neighbours with `before` and `after` only when they matter. When it cuts a long message, go on with the `offset` it names.
 
 ## Tools that are switched off
 

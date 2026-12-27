@@ -10,6 +10,7 @@ pub mod brain;
 pub mod catalog;
 pub mod ingest;
 pub mod keeper;
+mod known;
 pub mod ledger;
 pub mod legacy;
 mod memo;

@@ -334,6 +334,20 @@ async fn connect(desk: Desktop<'_>, app: String) -> Answer<()> {
     run(desk, move |desk| apps::connect(&desk.paths, App::from_id(&app)?, &desk.shipped()?)).await
 }
 
+/// Connects every app found here and returns their names. One that refuses is an error only when none worked.
+#[tauri::command]
+async fn connect_all(desk: Desktop<'_>) -> Answer<Vec<&'static str>> {
+    run(desk, |desk| {
+        let done = apps::connect_found(&desk.paths, &desk.shipped()?)?;
+        let ready: Vec<_> = done.iter().filter(|(_, result)| result.is_ok()).map(|(app, _)| app.name()).collect();
+        match done.into_iter().find_map(|(_, result)| result.err()) {
+            Some(e) if ready.is_empty() => Err(e),
+            _ => Ok(ready),
+        }
+    })
+    .await
+}
+
 #[tauri::command]
 async fn disconnect(desk: Desktop<'_>, app: String) -> Answer<()> {
     run(desk, move |desk| apps::disconnect(&desk.paths, App::from_id(&app)?)).await
@@ -437,6 +451,7 @@ pub fn all() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         usage,
         backup,
         connect,
+        connect_all,
         disconnect,
         update,
         update_state,

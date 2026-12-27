@@ -41,3 +41,7 @@ Keep the key file outside this folder and keep a copy. Without it, installed cop
 ## Measurements
 
 On one Windows 11 desktop computer, with a test archive of 2 billion tokens (3.6 million messages, 7.7 GB), the slowest everyday operation took about 0.3 seconds. Looking for a text in the whole archive to delete it took 11 seconds the first time and 5 the second.
+
+`cargo run --release --example accuracy -- <antimatter folder> <project folder> <questions file>` measures the search: each line of the file holds the words to search for, a tab, and a text that only the right record contains. On the author's own archive (about 24,000 messages) with 25 questions, 20 had the right record in first place and 23 among the first five. The author's helper wrote the questions knowing the answers, so expect less from vague ones.
+
+`crates/cli/src/serve_tests.rs` holds a budget for the tool definitions. A new tool or a longer description that breaks it has to save the characters elsewhere.
