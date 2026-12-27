@@ -4,6 +4,7 @@
 use std::fmt::Write;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 use std::time::Duration;
 
 use antimatter_core::apps::{self, App};
@@ -389,7 +390,20 @@ fn newer(store: &Store, args: &Args) -> Result<String> {
         .ok_or_else(|| refused("no_program", "The app was not found. Let the user open it and press Update there."))?;
     source.fetch(&store.paths, &found, &|_| {})?;
     update::install(&store.paths, &found, &folder)?;
-    apps::update(&store.paths, &folder.join(format!("antimatter{}", std::env::consts::EXE_SUFFIX)))?;
+    // The new program renews the connections: this one would write its own, older texts. Its output must not
+    // get into the MCP answer.
+    let renewed = Command::new(folder.join(format!("antimatter{}", std::env::consts::EXE_SUFFIX)))
+        .arg("setup")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()?;
+    if !renewed.success() {
+        return Err(refused(
+            "not_renewed",
+            "The new version is there, but the connected apps still use the old one. Let the user press Update in the app's settings.",
+        ));
+    }
     Ok(format!("Antimatter {} is installed. It is used from the next session on.", found.version))
 }
 
