@@ -36,12 +36,12 @@ La fenêtre de contexte du modèle ne s’agrandit pas. Antimatter stocke le tex
 
 ## Installation
 
-1. Télécharge `Antimatter_2.1.0_x64-setup.exe` depuis [Releases](https://github.com/terare42/Antimatter-MCP/releases) et lance-le.
+1. Télécharge `Antimatter_2.1.1_x64-setup.exe` depuis [Releases](https://github.com/terare42/Antimatter-MCP/releases) et lance-le.
 2. Démarre une nouvelle session Claude Code.
 
 C’est tout : l’installateur connecte toutes les applications prises en charge qu’il trouve. L’installateur n’est pas signé avec un certificat payant, Windows peut donc afficher un avertissement.
 
-La version 2.1.0 a été compilée et essayée sous Windows 11. Le code est aussi écrit pour macOS et Linux, mais il n’y a pas encore été exécuté.
+La version 2.1.1 a été compilée et essayée sous Windows 11. Le code est aussi écrit pour macOS et Linux, mais il n’y a pas encore été exécuté.
 
 ## Ce qui est modifié sur ton ordinateur
 

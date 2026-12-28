@@ -1,5 +1,18 @@
 /* What is new, newest first. The first entry is the version in Cargo.toml when a release is made (release.py checks it). Languages without their own text show English. */
 const NOTES = [
+  {version: '2.1.1',
+    tr: ['Güvenlik sürümü: programa kendimiz saldırdık, bulduğumuz açıkları kapattık. Bu sürüme geçmeni öneririz.',
+      'Parola ve anahtarların çok daha fazla biçimi arşive yazılmadan önce gizleniyor. Kısa parolalar hâlâ gözden kaçabilir.',
+      'Görünmez harfler ve uygulama mesajı taklidi yapan etiketler, arşiv metni Claude’a gösterilmeden önce etkisizleştiriliyor.',
+      'Kalıcı silme için istenen onay numarası artık tahmin edilemiyor ve yalnız bir kez geçerli.',
+      'Gemini’ye gönderilecek dosyalarda daha fazla gizli dosya türü tanınıyor; başka bilgisayardaki dosyalar açılmıyor.',
+      'Skill dizininden gelen adlar ve dosya boyutları sınırlandı.'],
+    en: ['A security release: we attacked the program ourselves and closed the holes we found. We recommend this version to everyone.',
+      'Many more kinds of passwords and keys are hidden before anything is written to the archive. Short passwords can still slip through.',
+      'Invisible letters and tags that imitate messages of the app are made harmless before archived text is shown to Claude.',
+      'The number asked for before deleting for good can no longer be guessed and works only once.',
+      'More kinds of secret files are recognised before a file goes to Gemini, and files on another computer are not opened.',
+      'Names and file sizes that come from the skill directory are limited.']},
   {version: '2.1.0',
     tr: ['Güncelle düğmesi artık sol altta, hafıza göstergesinin üstünde. Bir kez basman yeter; ilerleme de orada görünür.',
       'Güncelleme notları eklendi. Güncellemeden sonra bir kez kendiliğinden açılır, istediğin zaman yeniden okuyabilirsin.',

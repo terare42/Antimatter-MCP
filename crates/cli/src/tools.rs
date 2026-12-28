@@ -444,7 +444,7 @@ fn read(store: &Store, args: &Args) -> Result<String> {
         let part: String = line.text.chars().skip(offset).take(room).collect();
         let end = offset + part.chars().count();
         store.note_served(&[(session.as_str(), end - offset)]);
-        return Ok(format!("#{id} · characters {offset}-{end} of {}. {RECORDS}\n\n{part}", line.size));
+        return Ok(format!("#{id} · characters {offset}-{end} of {}. {RECORDS}\n\n{}", line.size, say::body(&part)));
     }
     // The message asked for comes first; its neighbours share what is left.
     let own = clip(&line.text, room);
@@ -685,6 +685,8 @@ fn forget(store: &Store, args: &Args) -> Result<String> {
         (Some(id), None, None, None) => return Ok(in_trash(store.trash_message(id)?.count)),
         (None, Some(session), None, None) => return Ok(in_trash(store.trash_session(session)?.count)),
         (None, None, Some(text), None) => return traces(store, text),
+        // The first call must have named this number: text from elsewhere could guess that a rare word occurs once.
+        (None, None, Some(text), Some(count)) if !manage::agreed(("text", text), count) => return traces(store, text),
         (None, None, Some(text), Some(count)) => store.forget_text(text, usize::try_from(count).unwrap_or(0))?,
         _ => return Err(refused("bad_argument", "Give either id, session_id, text or everything.")),
     };
@@ -705,9 +707,11 @@ fn in_trash(count: usize) -> String {
 
 /// Empties the archive, but only with the number of records the user has seen.
 fn everything(store: &Store, count: Option<i64>, permanent: bool) -> Result<String> {
-    let Some(count) = count else {
+    let asked = ("everything", permanent);
+    let Some(count) = count.filter(|count| manage::agreed(asked, *count)) else {
         let backup = if permanent { "No backup would be made." } else { "A full backup would be made first." };
         let count = store.everything()?;
+        manage::offer(asked, count);
         return Ok(format!(
             "Nothing is deleted yet. The archive holds {count} records. {backup} Tell the user, and after a yes call \
              again with everything=true and count={count}."
@@ -731,6 +735,7 @@ fn traces(store: &Store, text: &str) -> Result<String> {
     if found.count == 0 {
         return Ok("Nothing in the archive contains this text.".to_owned());
     }
+    manage::offer(("text", text), i64::try_from(found.count).unwrap_or(i64::MAX));
     let mut out = format!("{} records contain this text. Nothing is deleted yet.", found.count);
     if found.kept > 0 {
         let _ = write!(out, " {} are brains or summaries, which lose only the text itself.", found.kept);

@@ -36,12 +36,12 @@ Jendela konteks model tidak bertambah besar. Antimatter menyimpan teks di luar j
 
 ## Instalasi
 
-1. Unduh `Antimatter_2.1.0_x64-setup.exe` dari [Releases](https://github.com/terare42/Antimatter-MCP/releases) lalu jalankan.
+1. Unduh `Antimatter_2.1.1_x64-setup.exe` dari [Releases](https://github.com/terare42/Antimatter-MCP/releases) lalu jalankan.
 2. Mulai sesi Claude Code baru.
 
 Sudah selesai: penginstal menghubungkan setiap aplikasi yang didukung yang ditemukannya. Penginstal tidak ditandatangani dengan sertifikat berbayar, jadi Windows mungkin menampilkan peringatan.
 
-Versi 2.1.0 dibuat dan dicoba di Windows 11. Kodenya juga ditulis untuk macOS dan Linux, tetapi belum pernah dijalankan di sana.
+Versi 2.1.1 dibuat dan dicoba di Windows 11. Kodenya juga ditulis untuk macOS dan Linux, tetapi belum pernah dijalankan di sana.
 
 ## Yang diubah di komputermu
 

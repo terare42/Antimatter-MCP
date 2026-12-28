@@ -36,12 +36,12 @@ Das Kontextfenster des Modells wird nicht größer. Antimatter speichert Text au
 
 ## Installation
 
-1. Lade `Antimatter_2.1.0_x64-setup.exe` von [Releases](https://github.com/terare42/Antimatter-MCP/releases) herunter und führe die Datei aus.
+1. Lade `Antimatter_2.1.1_x64-setup.exe` von [Releases](https://github.com/terare42/Antimatter-MCP/releases) herunter und führe die Datei aus.
 2. Starte eine neue Claude-Code-Sitzung.
 
 Das ist alles: Das Installationsprogramm verbindet jede unterstützte App, die es findet. Es ist nicht mit einem kostenpflichtigen Zertifikat signiert, deshalb zeigt Windows möglicherweise eine Warnung an.
 
-Version 2.1.0 wurde unter Windows 11 gebaut und ausprobiert. Der Code ist auch für macOS und Linux geschrieben, wurde dort aber noch nicht ausgeführt.
+Version 2.1.1 wurde unter Windows 11 gebaut und ausprobiert. Der Code ist auch für macOS und Linux geschrieben, wurde dort aber noch nicht ausgeführt.
 
 ## Was auf deinem Computer geändert wird
 

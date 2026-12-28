@@ -36,12 +36,12 @@ La finestra di contesto del modello non si ingrandisce. Antimatter conserva il t
 
 ## Installazione
 
-1. Scarica `Antimatter_2.1.0_x64-setup.exe` da [Releases](https://github.com/terare42/Antimatter-MCP/releases) ed eseguilo.
+1. Scarica `Antimatter_2.1.1_x64-setup.exe` da [Releases](https://github.com/terare42/Antimatter-MCP/releases) ed eseguilo.
 2. Avvia una nuova sessione di Claude Code.
 
 È tutto: il programma di installazione connette ogni app supportata che trova. Il programma di installazione non è firmato con un certificato a pagamento, quindi Windows potrebbe mostrare un avviso.
 
-La versione 2.1.0 è stata compilata e provata su Windows 11. Il codice è scritto anche per macOS e Linux, ma lì non è ancora stato eseguito.
+La versione 2.1.1 è stata compilata e provata su Windows 11. Il codice è scritto anche per macOS e Linux, ma lì non è ancora stato eseguito.
 
 ## Cosa viene modificato sul tuo computer
 

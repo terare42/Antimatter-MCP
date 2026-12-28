@@ -7,8 +7,10 @@ use std::path::{Component, Path, PathBuf};
 use std::time::SystemTime;
 
 use antimatter_core::error::{Result, refused};
+use antimatter_core::map::on_this_computer;
 use antimatter_core::paths::Paths;
 use antimatter_core::shield::holds_secret;
+use antimatter_core::text::unseen;
 
 use crate::is_device;
 
@@ -64,6 +66,7 @@ fn look_at(paths: &Paths, files: &[PathBuf]) -> Result<Vec<Checked>> {
     let mut checked = Vec::new();
     for named in files {
         let shown = named.display();
+        on_this_computer(&paths.project.join(named))?;
         // Links are followed first, so that the checks see the file that would be sent.
         let path = fs::canonicalize(paths.project.join(named))
             .map_err(|e| refused("gemini_file", format!("{shown} cannot be read ({e}).")))?;
@@ -140,8 +143,11 @@ fn private(path: &Path) -> bool {
         _ => false,
     });
     let name = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
-    let env =
-        name == ".env" || (name.starts_with(".env.") && !name.ends_with(".example") && !name.ends_with(".sample"));
+    let env = matches!(name.as_str(), ".env" | ".envrc")
+        || name.ends_with(".env")
+        || (name.starts_with(".env.") && !name.ends_with(".example") && !name.ends_with(".sample"))
+        || ((name.starts_with("service-account") || name.starts_with("service_account")) && name.ends_with(".json"))
+        || name.contains(".tfstate");
     let known = [
         ".credentials.json",
         "credentials.json",
@@ -173,6 +179,14 @@ fn private(path: &Path) -> bool {
         "consolehost_history.txt",
         ".pgpass",
         ".my.cnf",
+        ".htpasswd",
+        ".vault-token",
+        ".terraformrc",
+        "terraform.tfvars",
+        "secrets.json",
+        "secrets.yml",
+        "secrets.yaml",
+        "secrets.toml",
     ];
     let ending = [".pem", ".key", ".p12", ".pfx", ".ppk", ".jks", ".keystore", ".kdbx", ".ovpn"];
     inside
@@ -288,7 +302,13 @@ fn safe_name(name: &str) -> String {
     let last = name.rsplit(['/', '\\']).next().unwrap_or_default();
     let clean: String = last
         .chars()
-        .map(|c| if c.is_control() || r#"<>:"|?*"#.contains(c) || is_hidden(c) { '_' } else { c })
+        .map(|c| {
+            if c.is_control() || r#"<>:"|?*"#.contains(c) || unseen(c) || matches!(c, '\u{200c}' | '\u{200d}') {
+                '_'
+            } else {
+                c
+            }
+        })
         .collect();
     let clean = clean.trim().trim_start_matches('.').trim_end_matches(['.', ' ']);
     // The ending says what the file is, so a long name is shortened in front of it.
@@ -305,11 +325,6 @@ fn safe_name(name: &str) -> String {
     } else {
         short
     }
-}
-
-/// Characters that turn a name around on screen, so that `exe.pdf` reads as something else.
-fn is_hidden(c: char) -> bool {
-    matches!(c, '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{feff}')
 }
 
 /// The type the API wants with a file; `None` for one it cannot read.
@@ -355,5 +370,19 @@ pub fn ending(mime: &str) -> &'static str {
         "application/pdf" => "pdf",
         "text/plain" => "txt",
         _ => "bin",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn places_for_credentials_are_known_by_name() {
+        for name in ["prod.env", ".envrc", "secrets.json", "service-account-1.json", "terraform.tfstate.backup"] {
+            assert!(private(Path::new(name)), "{name}");
+        }
+        assert!(!private(Path::new(".env.example")) && !private(Path::new("environment.md")));
+        assert_eq!(safe_name("a\u{202e}b\u{200d}c\u{3164}.txt"), "a_b_c_.txt");
     }
 }

@@ -215,7 +215,7 @@ pub struct Overview {
 
 impl Map {
     pub fn of(folder: &Path) -> Result<Self> {
-        let folder = &on_this_computer(folder)?;
+        let folder = &folder_here(folder)?;
         // Compared without links and other spellings of the same place.
         let real = fs::canonicalize(folder)?;
         let home = std::env::home_dir().and_then(|home| fs::canonicalize(home).ok());
@@ -509,17 +509,25 @@ fn is_common(name: &str) -> bool {
     name.chars().all(|c| c.is_lowercase())
 }
 
-/// The whole path of a folder. A path to another computer is refused before anything looks at it:
+/// The whole path of a file or folder. A path to another computer is refused before anything looks at it:
 /// Windows would sign in there by itself, and whoever runs that computer would get the user's login.
-fn on_this_computer(folder: &Path) -> Result<PathBuf> {
-    let no = || refused("map_folder", format!("{} is not a folder on this computer.", folder.display()));
-    let full = std::path::absolute(folder).map_err(|_| no())?;
+pub fn on_this_computer(path: &Path) -> Result<PathBuf> {
+    let no = || refused("elsewhere", format!("{} is not on this computer.", path.display()));
+    let full = std::path::absolute(path).map_err(|_| no())?;
     if let Some(Component::Prefix(prefix)) = full.components().next()
         && !matches!(prefix.kind(), Prefix::Disk(_) | Prefix::VerbatimDisk(_))
     {
         return Err(no());
     }
-    if full.is_dir() { Ok(full) } else { Err(no()) }
+    Ok(full)
+}
+
+fn folder_here(folder: &Path) -> Result<PathBuf> {
+    let full = on_this_computer(folder)?;
+    if !full.is_dir() {
+        return Err(refused("map_folder", format!("{} is not a folder on this computer.", folder.display())));
+    }
+    Ok(full)
 }
 
 /// The lines of a `.gitignore` that name a file or folder plainly, or all files with one ending.

@@ -36,12 +36,12 @@ Claude Code のための永続メモリです。Antimatter はすべての会話
 
 ## インストール
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) から `Antimatter_2.1.0_x64-setup.exe` をダウンロードして実行します。
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) から `Antimatter_2.1.1_x64-setup.exe` をダウンロードして実行します。
 2. Claude Code の新しいセッションを開始します。
 
 これで完了です。インストーラーは、対応しているアプリを見つけるとすべて接続します。インストーラーは有料の証明書で署名されていないため、Windows が警告を表示することがあります。
 
-バージョン 2.1.0 は Windows 11 でビルドして試しました。コードは macOS と Linux 向けにも書かれていますが、まだそれらの上では実行していません。
+バージョン 2.1.1 は Windows 11 でビルドして試しました。コードは macOS と Linux 向けにも書かれていますが、まだそれらの上では実行していません。
 
 ## コンピューターで変更されるもの
 

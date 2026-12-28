@@ -36,12 +36,12 @@
 
 ## التثبيت
 
-1. نزّل `Antimatter_2.1.0_x64-setup.exe` من [Releases](https://github.com/terare42/Antimatter-MCP/releases) وشغّله.
+1. نزّل `Antimatter_2.1.1_x64-setup.exe` من [Releases](https://github.com/terare42/Antimatter-MCP/releases) وشغّله.
 2. ابدأ جلسة Claude Code جديدة.
 
 هذا كل شيء: يوصّل برنامج التثبيت كل تطبيق مدعوم يجده. برنامج التثبيت غير موقّع بشهادة مدفوعة، لذلك قد يعرض Windows تحذيرًا.
 
-بُني الإصدار 2.1.0 وجُرّب على Windows 11. الشيفرة مكتوبة لنظامي macOS وLinux أيضًا، لكنها لم تُشغَّل عليهما بعد.
+بُني الإصدار 2.1.1 وجُرّب على Windows 11. الشيفرة مكتوبة لنظامي macOS وLinux أيضًا، لكنها لم تُشغَّل عليهما بعد.
 
 ## ما الذي يتغير على حاسوبك
 

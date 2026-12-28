@@ -36,12 +36,12 @@ Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst bui
 
 ## Installeren
 
-1. Download `Antimatter_2.1.0_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
+1. Download `Antimatter_2.1.1_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
 2. Start een nieuwe sessie in Claude Code.
 
 Dat is alles: het installatieprogramma verbindt elke ondersteunde app die het vindt. Het installatieprogramma is niet ondertekend met een betaald certificaat, dus Windows kan een waarschuwing tonen.
 
-Versie 2.1.0 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macOS en Linux geschreven, maar is daar nog niet uitgevoerd.
+Versie 2.1.1 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macOS en Linux geschreven, maar is daar nog niet uitgevoerd.
 
 ## Wat er op je computer verandert
 

@@ -77,7 +77,7 @@ pub fn listing<'a>(lines: impl IntoIterator<Item = &'a Line>, mut room: usize, e
 
 /// A message body must not be able to look like the next message of the list it stands in.
 pub fn body(text: &str) -> String {
-    let text = text.replace("\n--- #", "\n  --- #");
+    let text = text.replace("\n--- #", "\n  --- #").replace("\n[Antimatter]", "\n  [Antimatter]");
     if text.starts_with("--- #") { format!("  {text}") } else { text }
 }
 

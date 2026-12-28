@@ -36,12 +36,12 @@ Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında sakl
 
 ## Kurulum
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.1.0_x64-setup.exe` dosyasını indir ve çalıştır.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.1.1_x64-setup.exe` dosyasını indir ve çalıştır.
 2. Yeni bir Claude Code oturumu başlat.
 
 Hepsi bu: kurulum, bulduğu desteklenen her uygulamayı bağlar. Kurulum dosyası ücretli bir sertifikayla imzalı değil, bu yüzden Windows uyarı gösterebilir.
 
-2.1.0 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
+2.1.1 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
 
 ## Bilgisayarında ne değişir
 

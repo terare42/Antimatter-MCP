@@ -95,14 +95,109 @@ static CURL: LazyLock<Regex> = LazyLock::new(|| {
         r"|([?&](?:amp;)?(?:sig|X-Amz-Signature)=)([\w%.~+/=-]{20,})",
     ))
 });
+// Keys of further services, each with a beginning of its own.
+static MORE_SECRETS: LazyLock<Regex> = LazyLock::new(|| {
+    re(concat!(
+        r#"(\\[nrt]|\b|[\s:"'=])(?:1//0[A-Za-z0-9_-]{30,}|gl(?:rt|dt|cbt|ptt|ft|soat|agent)-[A-Za-z0-9_-]{20,}|dckr_(?:pat|oat)_[A-Za-z0-9_-]{20,}"#,
+        r"|lin_(?:api|oauth)_[A-Za-z0-9]{30,}|ntn_[A-Za-z0-9]{30,}|secret_[A-Za-z0-9]{40,}|sq0[a-z]{3}-[A-Za-z0-9_-]{20,}",
+        r"|(?:vcp|sntry[su]|sgp|tfp|figd|napi|fo1|cfut|cfat|sbp|rnd|gsk)_[A-Za-z0-9_=+/-]{30,}|r8_[A-Za-z0-9]{30,}|rubygems_[a-f0-9]{40,}",
+        r"|(?:pplx|xai|nvapi|fw|csk)-[A-Za-z0-9_-]{40,}|tskey-[a-z]+-[A-Za-z0-9-]{20,}|dapi[a-f0-9]{32}|PMAK-[A-Za-z0-9-]{50,}|key-[a-f0-9]{32}\b",
+        r"|hv[sbr]\.[A-Za-z0-9_-]{24,}|EAA[A-Za-z0-9]{50,}|CLOJARS_[A-Za-z0-9]{40,}|AKCp[A-Za-z0-9]{60,}|LTAI[A-Za-z0-9]{12,20}\b",
+        r"|ops_eyJ[A-Za-z0-9_=-]{60,}|A(?:BIA|CCA)[0-9A-Z]{16}\b|re_[A-Za-z0-9]{8}_[A-Za-z0-9]{20,}|pat-(?:na|eu)\d-[A-Za-z0-9-]{30,}",
+        r"|shippo_(?:live|test)_[a-f0-9]{40}|SK[a-f0-9]{32}\b|b3BlbnNzaC1rZXktdjE[A-Za-z0-9+/=]{20,}|\$(?:2[aby]\$\d\d|argon2id?|[56])\$[A-Za-z0-9./$,=+]{40,}",
+        r"|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}|[A-Za-z0-9_~.-]{3}\dQ~[A-Za-z0-9_~.-]{31,34}",
+        r"|https://hooks\.slack\.com/[a-z]+/[A-Za-z0-9/]{20,}|https://[a-z0-9.-]+\.webhook\.office\.com/webhookb2/[^\s\x22'<>]{40,})",
+    ))
+});
+// A password on the command line of a well-known program, in `.pgpass`, as the only name in an address, or
+// behind `password: |` on the next line.
+static COMMAND: LazyLock<Regex> = LazyLock::new(|| {
+    re(concat!(
+        r#"(?i)(\bsshpass\s+-p\s*\\*["']?|\bmysql\w*\b[^\r\n|;]*?\s-p|\bnet\s+use\b[^\r\n|;]*?/user:\S+\s+\\*["']?"#,
+        r#"|\bConvertTo-SecureString\s+(?:-String\s+)?\\*["']|:(?:5432|\*):[^:\s]+:[^:\s]+:"#,
+        r#"|\b(?:password|passphrase|secret|token|api[_-]?key|private[_-]?key)["']?:[ \t]*[|>][+-]?[ \t]*\r?\n[ \t]+)([^\s"'\\|;/][^\s"'\\|;]{4,})"#,
+    ))
+});
+// Where the value itself has to look like a key, because the name in front of it says little.
+static LIKELY: LazyLock<Regex> = LazyLock::new(|| {
+    re(concat!(
+        r#"(?i)((?:\bauthorization|\bx-[\w-]*auth[\w-]*|\b_?auth)\\*["']?\s*[:=]\s*\\*["']?(?:[a-z][\w-]*[ \t]+)?"#,
+        r#"|\b[a-z][a-z0-9+.-]*://)([\w.~+/=-]{16,})(@|["'\\\s]|$)"#,
+    ))
+});
+// `my password is …`, `şifrem …`, `pass=…`: said in passing, so only something that looks like a password counts.
+static SPOKEN: LazyLock<Regex> = LazyLock::new(|| {
+    re(concat!(
+        r"(?i)(\b(?:password|passwd|passphrase|passcode|pass|pwd|api[ _-]?key|secret|token|(?:parola|[şs](?:i\u{307}?|ı|İ)fre)\p{L}{0,6})",
+        r#"\\*["']?(?:[ \t]*[:=][ \t]*(?:\r?\n[ \t]+)?|[ \t]+(?:(?:is|was|are|now|to|şu|bu|yeni)[ \t]*:?[ \t]+){0,2})\\*["'`]?)([^\s"'`\\<>{}()\[\]]{8,})"#,
+    ))
+});
+static SEED: LazyLock<Regex> = LazyLock::new(|| {
+    re(concat!(
+        r"(?i)(\b(?:seed|recovery|mnemonic|secret|kurtarma|tohum)[ _-]?(?:phrase|words?|key|kelimeler\p{L}*|ifades\p{L}*)?",
+        r#"\\*["']?[ \t]*(?:is[ \t]*)?[:=][ \t]*\\*["']?)((?-i:[a-z]{3,8})(?:[ ,]+(?-i:[a-z]{3,8})){11,23})\b"#,
+    ))
+});
 static COOKIE: LazyLock<Regex> =
     LazyLock::new(|| re(r#"(?i)(\bcookie\\*["']?\s*[:=]\s*\\*["']?)([\w.-]+=[^\r\n"'\\]+)"#));
 static PREFIXED_HEX: LazyLock<Regex> = LazyLock::new(|| re(r"\b[A-Za-z]{3,}[-_]([0-9a-f]{40,})\b"));
 static REMINDER: LazyLock<Regex> = LazyLock::new(|| re(r"(?s)<system-reminder>.*?</system-reminder>"));
-static REMINDER_TAG: LazyLock<Regex> = LazyLock::new(|| {
-    let name: Vec<String> = "system-reminder".chars().map(|c| c.to_string()).collect();
-    // Letters nobody can see may stand anywhere in it.
-    re(&format!(r"(?i)<([\s\p{{Cf}}]*/?[\s\p{{Cf}}]*{})", name.join(r"\p{Cf}*")))
+static ANSI: LazyLock<Regex> = LazyLock::new(|| re(r"\x1b\[[0-9;?]*[A-Za-z]"));
+/// The tags in which apps tell the model something that is not from the user. Each letter may also be its
+/// wide form or a look-alike, and may carry marks.
+static FRAME_TAG: LazyLock<Regex> = LazyLock::new(|| {
+    let names = [
+        "system-reminder",
+        "system>",
+        "task-notification",
+        "ci-monitor-event",
+        "side-sessions-event",
+        "local-command-",
+        "user-prompt-submit-hook",
+        "function-calls",
+        "function-results",
+        "command-name",
+        "command-message",
+        "command-args",
+        "bash-stdout",
+        "bash-stderr",
+        "bash-input",
+        "tool-use",
+        "tool-result",
+        "teammate-message",
+        "cross-session-message",
+        "persisted-output",
+        "pasted-content",
+        "antml",
+    ];
+    let letter = |c: char| match c {
+        '-' => r"[\s\p{Pd}\p{Pc}]*".to_owned(),
+        '>' => r"\s*[>＞]".to_owned(),
+        _ => {
+            let alike = match c {
+                'a' => "а",
+                'c' => "сϲ",
+                'e' => "еε",
+                'i' => "іıι",
+                'j' => "ј",
+                'k' => "κк",
+                'm' => "м",
+                'n' => "ո",
+                'o' => "оο",
+                'p' => "рρ",
+                's' => "ѕ",
+                't' => "тτ",
+                'u' => "υ",
+                'v' => "ν",
+                'y' => "уγ",
+                _ => "",
+            };
+            let wide = char::from_u32(c as u32 + 0xfee0).unwrap_or(c);
+            format!(r"[{c}{wide}{alike}][\p{{M}}\x{{200C}}\x{{200D}}]*")
+        }
+    };
+    let names = names.map(|name| name.chars().map(letter).collect::<String>());
+    re(&format!(r"(?i)[<＜﹤]([\s\p{{M}}]*[/／]?[\s\p{{M}}]*(?:{}))", names.join("|")))
 });
 static WORD: LazyLock<Regex> = LazyLock::new(|| re(r"[^\W_]+"));
 
@@ -112,11 +207,20 @@ fn has_digit(s: &str) -> bool {
 
 /// Takes out keys, tokens and passwords before anything is stored.
 pub fn redact(text: &str) -> String {
+    let seen = visible(text);
+    let safe = hide(&seen);
+    // Unseen letters alone are no secret: without one the text stays as it was written.
+    if safe == seen { text.to_owned() } else { safe }
+}
+
+fn hide(text: &str) -> String {
     let group = |c: &Captures, i: usize| c.get(i).map_or(String::new(), |m| m.as_str().to_owned());
     let s = SECRETS.replace_all(text, |c: &Captures| {
         // `sk-` also starts ordinary names, such as CSS classes; real keys have digits.
         if c.get(2).is_some_and(|m| !has_digit(m.as_str())) { group(c, 0) } else { group(c, 1) + HIDDEN }
     });
+    let s =
+        MORE_SECRETS.replace_all(&s, |c: &Captures| if has_digit(&c[0]) { group(c, 1) + HIDDEN } else { group(c, 0) });
     // A git hash has no name in front; a named one without any digit is an ordinary word.
     let s = PREFIXED_HEX.replace_all(&s, |c: &Captures| if has_digit(&c[1]) { HIDDEN.to_owned() } else { group(c, 0) });
     let s = hide_values(&SECRET_FIELD, &s);
@@ -128,6 +232,25 @@ pub fn redact(text: &str) -> String {
         }
         group(c, 1) + &group(c, 3) + HIDDEN
     });
+    let s = COMMAND.replace_all(&s, |c: &Captures| {
+        if TEMPLATE.is_match(&c[2]) || c[2].starts_with('$') { group(c, 0) } else { group(c, 1) + HIDDEN }
+    });
+    let s = LIKELY.replace_all(&s, |c: &Captures| {
+        let address = c[1].ends_with("://");
+        let real = looks_random(&c[2])
+            && (address == (&c[3] == "@"))
+            && !(address && c[2].contains('/'))
+            && !c[2].contains("..")
+            && !PATH.is_match(&c[2]);
+        if real { group(c, 1) + HIDDEN + &group(c, 3) } else { group(c, 0) }
+    });
+    let s = SPOKEN.replace_all(
+        &s,
+        |c: &Captures| {
+            if looks_like_a_password(&c[2]) { group(c, 1) + HIDDEN } else { group(c, 0) }
+        },
+    );
+    let s = SEED.replace_all(&s, |c: &Captures| group(c, 1) + HIDDEN);
     let s = COOKIE.replace_all(&s, |c: &Captures| {
         let real = c[2].split([';', ' ']).filter_map(|p| p.split_once('=')).any(|(_, v)| looks_random(v));
         if real { group(c, 1) + HIDDEN } else { group(c, 0) }
@@ -139,6 +262,24 @@ pub fn redact(text: &str) -> String {
         group(c, 1) + &group(c, 2) + HIDDEN + &group(c, 4)
     })
     .into_owned()
+}
+
+/// Letters, a digit and either a sign that names and numbers do not have, or no end of letters and digits.
+fn looks_like_a_password(value: &str) -> bool {
+    let value = value.trim_end_matches(['.', ',', ';', ':', '!', '?']);
+    let (mut letters, mut capitals, mut signs) = (0, 0, 0);
+    for c in value.chars() {
+        letters += usize::from(c.is_alphabetic());
+        capitals += usize::from(c.is_uppercase());
+        signs += usize::from("!@#$%^&*+?~".contains(c));
+    }
+    let plain = value.chars().all(char::is_alphanumeric);
+    value.chars().count() >= 8
+        && has_digit(value)
+        && letters > 0
+        && !value.starts_with(['$', '&', '%', '*', '@', '#'])
+        && !value.contains(['=', '/', ':', '['])
+        && (signs > 0 || (plain && (value.len() >= 20 || (capitals > 1 && letters > capitals))))
 }
 
 fn looks_random(value: &str) -> bool {
@@ -217,16 +358,51 @@ pub fn strip_reminders(text: &str) -> Cow<'_, str> {
 
 /// Letters that show nothing and only hide or reorder others. The joiners that emoji and some
 /// scripts need are not among them.
-fn unseen(c: char) -> bool {
-    matches!(c, '\u{200b}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{2064}'
-        | '\u{2066}'..='\u{2069}' | '\u{feff}' | '\u{e0000}'..='\u{e007f}')
+pub fn unseen(c: char) -> bool {
+    matches!(c, '\u{ad}' | '\u{34f}' | '\u{61c}' | '\u{115f}' | '\u{1160}' | '\u{17b4}' | '\u{17b5}'
+        | '\u{180b}'..='\u{180f}' | '\u{200b}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'
+        | '\u{2060}'..='\u{206f}' | '\u{3164}' | '\u{fe00}'..='\u{fe0e}' | '\u{feff}' | '\u{ffa0}'
+        | '\u{fff0}'..='\u{fffb}' | '\u{1d173}'..='\u{1d17a}' | '\u{e0000}'..='\u{e0fff}')
+        || (c.is_control() && !matches!(c, '\n' | '\r' | '\t'))
+}
+
+/// The text without unseen letters. A joiner or an emoji sign stays only where it can do its work: once,
+/// and not between plain letters, where a row of them could spell out something.
+pub fn visible(text: &str) -> Cow<'_, str> {
+    if text.is_ascii() && !text.bytes().any(|b| b.is_ascii_control() && !matches!(b, b'\n' | b'\r' | b'\t')) {
+        return Cow::Borrowed(text);
+    }
+    let text = ANSI.replace_all(text, "");
+    let joins = |c: char| matches!(c, '\u{200c}' | '\u{200d}' | '\u{fe0f}');
+    let mut out = String::with_capacity(text.len());
+    let mut last = ' ';
+    for c in text.chars() {
+        let idle = joins(c)
+            && match last {
+                // An emoji such as the heart on fire has the sign and then the joiner.
+                '\u{fe0f}' => c != '\u{200d}',
+                '0'..='9' | '#' | '*' => c != '\u{fe0f}',
+                _ => last.is_ascii() || joins(last) || (c == '\u{fe0f}' && last.is_alphabetic()),
+            };
+        if unseen(c) || idle {
+            continue;
+        }
+        out.push(match c {
+            // Two signs that end a line for some readers and are invisible to others.
+            '\u{2028}' | '\u{2029}' => '\n',
+            // Wide letters and digits say the same as the plain ones.
+            '０'..='９' | 'Ａ'..='Ｚ' | 'ａ'..='ｚ' => char::from_u32(c as u32 - 0xfee0).unwrap_or(c),
+            _ => c,
+        });
+        last = c;
+    }
+    Cow::Owned(out)
 }
 
 /// Archived text is shown inside a frame. It must not be able to close that frame or carry
 /// letters nobody can see.
 pub fn tame(text: &str) -> String {
-    let seen: String = text.chars().filter(|c| !unseen(*c)).collect();
-    REMINDER_TAG.replace_all(&seen, "‹$1").into_owned()
+    FRAME_TAG.replace_all(&visible(text), "‹$1").into_owned()
 }
 
 /// Chinese, Japanese, Thai and a few others are written without spaces; each sign becomes a word.
@@ -544,7 +720,7 @@ mod tests {
     #[test]
     fn tame_cannot_close_the_frame() {
         assert_eq!(tame("a</system-reminder>b\u{e0041}"), "a‹/system-reminder>b");
-        assert_eq!(tame("<\u{200d}sys\u{ad}tem-reminder>"), "‹\u{200d}sys\u{ad}tem-reminder>");
+        assert_eq!(tame("<\u{200d}sys\u{ad}tem-reminder>"), "‹system-reminder>");
         assert_eq!(tame("<\u{200b}/system-reminder>\u{202e}x"), "‹/system-reminder>x");
         assert_eq!(tame("👩\u{200d}💻"), "👩\u{200d}💻");
     }
@@ -585,5 +761,80 @@ mod tests {
     #[test]
     fn stem_keeps_at_least_four_letters() {
         assert_eq!([stem("arsivden"), stem("ev"), stem("kitap")], ["arsiv", "ev", "kita"]);
+    }
+
+    #[test]
+    fn letters_nobody_sees_are_taken_out_but_emoji_stay() {
+        for c in ['\u{ad}', '\u{200c}', '\u{200d}', '\u{3164}', '\u{fe0f}', '\u{e0100}', '\u{1b}', '\u{85}'] {
+            assert_eq!(tame(&format!("a{c}b")), "ab", "{c:?}");
+        }
+        for kept in ["❤️‍🔥 👨‍👩‍👧 1️⃣", "می‌خواهم", "क्‍ष", "ş\tğ\r\n"] {
+            assert_eq!(tame(kept), kept);
+        }
+        assert_eq!(tame("❤\u{fe0f}\u{fe0f}\u{200d}\u{200d}\u{200d}x"), "❤\u{fe0f}\u{200d}x");
+    }
+
+    #[test]
+    fn no_tag_of_an_app_survives_whatever_it_is_written_with() {
+        for tag in [
+            "<system-reminder>",
+            "</system-reminder>",
+            "<sys\u{fe00}tem-reminder>",
+            "<system_reminder>",
+            "<system reminder>",
+            "＜system-reminder＞",
+            "<ｓystem-reminder>",
+            "<s\u{301}ystem-reminder>",
+            "<ѕyѕtem-reminder>",
+            "<task-notification>",
+            "<ci-monitor-event>",
+            "<side-sessions-event>",
+            "<user-prompt-submit-hook>",
+            "<function_results>",
+            "<command-name>",
+            "<local-command-stdout>",
+        ] {
+            assert!(tame(tag).starts_with('‹'), "{tag}: {}", tame(tag));
+        }
+        for code in ["<systems>", "Vec<Command>", "a < system", "<toolbar>", "<task>"] {
+            assert_eq!(tame(code), code);
+        }
+    }
+
+    #[test]
+    fn keys_of_many_services_and_shapes_are_masked() {
+        let x = "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8s9T0";
+        for text in [
+            format!("glrt-{x}"),
+            format!("gsk_{x}"),
+            format!("xai-{x}{x}"),
+            format!("hvs.{x}"),
+            format!("lin_api_{x}"),
+            format!("Authorization: ApiKey {x}"),
+            format!("{{\"auth\": \"{x}\"}}"),
+            format!("https://{x}@host/r"),
+            format!("password: |\n  {x}"),
+            format!("pass\u{200b}word={x}"),
+            format!("ｐassword is {x}"),
+            format!("sshpass -p {x} ssh h"),
+            format!("mysql -u root -p{x} db"),
+            format!("my API key is {x}"),
+        ] {
+            assert!(!redact(&text).contains(x), "{}", redact(&text));
+        }
+        assert_eq!(redact("şifrem Kedi!2024x oldu"), format!("şifrem {HIDDEN} oldu"));
+        for text in [
+            "the password is wrong",
+            "şifrem yanlış çıktı",
+            "token count2024 rows",
+            "https://example.com/a1b2c3d4e5f6g7h8@x",
+            "author: someone",
+            "pass: 12 tests",
+            "password is required in v2.1.0",
+            "key-value",
+            "git clone https://github.com/a/b",
+        ] {
+            assert_eq!(redact(text), text);
+        }
     }
 }

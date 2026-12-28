@@ -9,7 +9,7 @@ use crate::store::{Store, body, leave_index, pack, rewrite, unpack};
 use crate::text::{now, redact};
 
 /// Raised whenever `redact` learns new shapes, so that the app can suggest another look.
-pub(crate) const SHAPES: u32 = 3;
+pub(crate) const SHAPES: u32 = 4;
 const CHECKED: &str = "shield_checked";
 
 /// The records with secrets in them. Says where they are, never what they are.

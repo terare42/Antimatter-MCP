@@ -36,12 +36,12 @@ Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑
 
 ## 安装
 
-1. 从 [Releases](https://github.com/terare42/Antimatter-MCP/releases) 下载 `Antimatter_2.1.0_x64-setup.exe` 并运行。
+1. 从 [Releases](https://github.com/terare42/Antimatter-MCP/releases) 下载 `Antimatter_2.1.1_x64-setup.exe` 并运行。
 2. 开始一个新的 Claude Code 会话。
 
 这样就完成了：安装程序会连接它找到的每个受支持的应用。安装程序没有用付费证书签名，因此 Windows 可能会显示警告。
 
-2.1.0 版本在 Windows 11 上构建并试用过。代码也是为 macOS 和 Linux 编写的，但尚未在这些系统上运行过。
+2.1.1 版本在 Windows 11 上构建并试用过。代码也是为 macOS 和 Linux 编写的，但尚未在这些系统上运行过。
 
 ## 会对你的电脑做哪些改动
 

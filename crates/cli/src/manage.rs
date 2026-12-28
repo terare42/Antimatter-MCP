@@ -1,10 +1,12 @@
 //! The tools with which Claude runs Antimatter itself: trash, backups, settings, connections, Gemini.
 //! Whatever cannot be taken back is done in two steps: first a number or a preview, then a call that names it.
 
+use std::collections::HashMap;
 use std::fmt::Write;
-use std::hash::{DefaultHasher, Hash, Hasher};
+use std::hash::{BuildHasher, Hash, RandomState};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::{LazyLock, Mutex, PoisonError};
 use std::time::Duration;
 
 use antimatter_core::apps::{self, App};
@@ -135,15 +137,31 @@ pub fn traces_left(done: &Forgotten) -> &'static str {
 /// The first of two calls for what cannot be taken back. Answers what would happen and a number that belongs
 /// to exactly this state; `None` once the call brings that number.
 pub fn unconfirmed(args: &Args, state: impl Hash, what: &str) -> Result<Option<String>> {
-    let mut hasher = DefaultHasher::new();
-    state.hash(&mut hasher);
-    let number = i64::try_from(1_000 + hasher.finish() % 9_000).unwrap_or_default();
-    if args.whole("confirm")? == Some(number) {
+    let given = args.whole("confirm")?;
+    if given.is_some_and(|number| agreed(&state, number)) {
         return Ok(None);
     }
+    // Chance decides, so that text from elsewhere cannot name the number before the user was asked.
+    let number = i64::try_from(100_000 + RandomState::new().hash_one(&state) % 900_000).unwrap_or_default();
+    offer(&state, number);
     Ok(Some(format!(
         "Nothing was done yet. {what} Tell the user, and only after their yes call again with confirm={number}."
     )))
+}
+
+/// The numbers given out by this process and not used yet, each under what it is for.
+static OFFERED: LazyLock<(RandomState, Mutex<HashMap<u64, i64>>)> = LazyLock::new(Default::default);
+
+/// Remembers that the user is being asked about `state`; `number` is the answer that means yes.
+pub fn offer(state: impl Hash, number: i64) {
+    let (key, offered) = &*OFFERED;
+    offered.lock().unwrap_or_else(PoisonError::into_inner).insert(key.hash_one(&state), number);
+}
+
+/// Whether `number` was given out for `state`. Right or wrong, it is used up: a guess has one try.
+pub fn agreed(state: impl Hash, number: i64) -> bool {
+    let (key, offered) = &*OFFERED;
+    offered.lock().unwrap_or_else(PoisonError::into_inner).remove(&key.hash_one(&state)) == Some(number)
 }
 
 fn megabytes(bytes: u64) -> String {

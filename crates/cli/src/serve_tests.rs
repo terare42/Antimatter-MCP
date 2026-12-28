@@ -178,7 +178,10 @@ fn what_cannot_be_taken_back_takes_two_calls() {
     tool(&paths, "context_forget", json!({"session_id": CHAT}));
     let number = confirm(&tool(&paths, "context_trash", json!({"empty_all": true})).0);
     let (wrong, _) = tool(&paths, "context_trash", json!({"empty_all": true, "confirm": number + 1}));
-    assert_eq!(confirm(&wrong), number);
+    assert!(wrong.contains("confirm="));
+    // A wrong guess uses the number up, so the right one no longer works either.
+    let (late, _) = tool(&paths, "context_trash", json!({"empty_all": true, "confirm": number}));
+    let number = confirm(&late);
     assert!(!tool(&paths, "context_trash", json!({})).0.contains("empty."));
     tool(&paths, "context_trash", json!({"empty_all": true, "confirm": number}));
     assert!(tool(&paths, "context_trash", json!({})).0.contains("The trash is empty"));
@@ -214,7 +217,8 @@ fn everything_goes_only_with_the_number_and_can_be_brought_back() {
     let count: i64 = shown.split("count=").nth(1).unwrap().trim_end_matches('.').parse().unwrap();
     assert!(shown.contains("Nothing is deleted yet") && count > 0, "{shown}");
     assert!(tool(&paths, "context_forget", json!({"everything": true, "id": 1})).1);
-    assert!(tool(&paths, "context_forget", json!({"everything": true, "count": count + 5000})).1);
+    let (again, _) = tool(&paths, "context_forget", json!({"everything": true, "count": count + 5000}));
+    assert!(again.contains("Nothing is deleted yet"));
     let (gone, bad) = tool(&paths, "context_forget", json!({"everything": true, "count": count}));
     assert!(!bad && gone.contains("backup"), "{gone}");
     assert!(tool(&paths, "context_search", json!({"query": "xylophonist"})).0.contains("No results"));
@@ -258,12 +262,16 @@ fn the_app_can_be_run_from_a_chat() {
 fn a_text_is_only_deleted_with_the_number_that_was_shown() {
     let dir = tempfile::tempdir().unwrap();
     let paths = world(dir.path());
+    // A number nobody was shown deletes nothing, even when it is right.
+    let (guess, _) = tool(&paths, "context_forget", json!({"text": "xylophonist", "count": 1}));
+    assert!(guess.contains("Nothing is deleted yet"), "{guess}");
     let (shown, bad) = tool(&paths, "context_forget", json!({"text": "xylophonist"}));
     assert!(!bad && shown.contains("Nothing is deleted yet") && !shown.contains("xylophonist"), "{shown}");
     let count = shown.split("count=").nth(1).and_then(|s| s.split('.').next()).unwrap();
     let count: usize = count.parse().unwrap();
     assert!(!tool(&paths, "context_search", json!({"query": "xylophonist"})).0.contains("No results"));
-    assert!(tool(&paths, "context_forget", json!({"text": "xylophonist", "count": count + 1})).1);
+    let (again, _) = tool(&paths, "context_forget", json!({"text": "xylophonist", "count": count + 1}));
+    assert!(again.contains("Nothing is deleted yet"));
     assert!(tool(&paths, "context_forget", json!({"count": count})).1);
     let (gone, bad) = tool(&paths, "context_forget", json!({"text": "xylophonist", "count": count}));
     assert!(!bad && gone.contains("deleted"), "{gone}");

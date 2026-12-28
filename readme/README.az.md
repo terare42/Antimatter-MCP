@@ -36,12 +36,12 @@ Modelin kontekst pəncərəsi böyümür. Antimatter mətni pəncərədən kəna
 
 ## Quraşdırma
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) səhifəsindən `Antimatter_2.1.0_x64-setup.exe` faylını endir və işə sal.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) səhifəsindən `Antimatter_2.1.1_x64-setup.exe` faylını endir və işə sal.
 2. Yeni Claude Code sessiyası başlat.
 
 Vəssalam: quraşdırıcı tapdığı hər dəstəklənən tətbiqi qoşur. Quraşdırıcı pullu sertifikatla imzalanmayıb, ona görə Windows xəbərdarlıq göstərə bilər.
 
-2.1.0 versiyası Windows 11-də yığılıb və sınaqdan keçirilib. Kod macOS və Linux üçün də yazılıb, lakin orada hələ işə salınmayıb.
+2.1.1 versiyası Windows 11-də yığılıb və sınaqdan keçirilib. Kod macOS və Linux üçün də yazılıb, lakin orada hələ işə salınmayıb.
 
 ## Kompüterində nə dəyişir
 
