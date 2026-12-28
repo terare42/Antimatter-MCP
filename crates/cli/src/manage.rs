@@ -142,8 +142,7 @@ pub fn unconfirmed(args: &Args, state: impl Hash, what: &str) -> Result<Option<S
         return Ok(None);
     }
     Ok(Some(format!(
-        "Nothing was done yet. {what} This cannot be undone. Tell the user, and only after their yes call again with \
-         confirm={number}."
+        "Nothing was done yet. {what} Tell the user, and only after their yes call again with confirm={number}."
     )))
 }
 
@@ -169,7 +168,10 @@ fn trash(store: &Store, args: &Args) -> Result<String> {
             if !found.is_empty() {
                 let numbers: Vec<_> = found.iter().map(|t| (t.n, t.count)).collect();
                 let records: i64 = found.iter().map(|t| t.count).sum();
-                let what = format!("{} entries with {records} records would be deleted for good.", found.len());
+                let what = format!(
+                    "{} entries with {records} records would be deleted for good. This cannot be undone.",
+                    found.len()
+                );
                 if let Some(first) = unconfirmed(args, ("trash", numbers), &what)? {
                     return Ok(first);
                 }
@@ -236,7 +238,10 @@ fn backup(store: &Store, args: &Args) -> Result<String> {
         }
         (false, None, Some(name)) => {
             if let Some(copy) = store.backups()?.iter().find(|b| b.name == name) {
-                let what = format!("The backup {name} ({}) would be deleted for good.", megabytes(copy.bytes));
+                let what = format!(
+                    "The backup {name} ({}) would be deleted for good. This cannot be undone.",
+                    megabytes(copy.bytes)
+                );
                 if let Some(first) = unconfirmed(args, ("backup", name, copy.bytes), &what)? {
                     return Ok(first);
                 }
@@ -422,8 +427,9 @@ fn talk(store: &Store, args: &Args) -> Result<String> {
         if let Some(known) = gemini::chats(&store.paths)?.iter().find(|c| c.id == chat) {
             let title = one_line(&known.title);
             let title = clip(&title, 120);
-            let what =
-                format!("The Gemini conversation \"{title}\" and its files would be deleted from this computer.");
+            let what = format!(
+                "The Gemini conversation \"{title}\" and its files would be deleted from this computer. This cannot be undone."
+            );
             if let Some(first) = unconfirmed(args, ("gemini", chat, known.turns), &what)? {
                 return Ok(first);
             }
@@ -449,7 +455,7 @@ fn talk(store: &Store, args: &Args) -> Result<String> {
         for (file, size) in &outside {
             let _ = write!(what, "\n{} ({size} bytes)", show(file));
         }
-        what.push('\n');
+        what.push_str("\nWhat is sent cannot be taken back.");
         if let Some(first) = unconfirmed(args, ("send", &outside), &what)? {
             return Ok(first);
         }

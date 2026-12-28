@@ -1,0 +1,21 @@
+/* What is new, newest first. The first entry is the version in Cargo.toml when a release is made (release.py checks it). Languages without their own text show English. */
+const NOTES = [
+  {version: '2.1.0',
+    tr: ['Güncelle düğmesi artık sol altta, hafıza göstergesinin üstünde. Bir kez basman yeter; ilerleme de orada görünür.',
+      'Güncelleme notları eklendi. Güncellemeden sonra bir kez kendiliğinden açılır, istediğin zaman yeniden okuyabilirsin.',
+      'Harita: bir proje klasöründeki dosyaları ve aralarındaki bağlantıları gösterir. Claude da aynı haritaya sorabilir.',
+      'MCP sunucuları: herkese açık kayıtta ara, ne çalıştıracağını gör, uygulamana ekle ya da kaldır. Bilgisayarında çalışan bir sunucuyu Claude kendi başına ekleyemez; onu yalnız sen, bu pencereden eklersin.',
+      'Sohbetten yapılan güncelleme artık bağlantıları, kuralları ve skill metinlerini de yeniliyor.'],
+    en: ['The Update button now sits at the bottom left, above the memory gauge. One press is enough, and the progress shows there too.',
+      'Update notes were added. They open once by themselves after an update, and you can read them again at any time.',
+      'Map: shows the files of a project folder and how they are linked. Claude can ask the same map.',
+      'MCP servers: search the public registry, see what will run, then add it to your app or remove it. Claude cannot add a server that runs on your computer by itself; only you can, in this window.',
+      'An update started from a chat now also renews the connections, the rules and the skill texts.']},
+  {version: '2.0.0',
+    tr: ['Çok daha az token harcar: oturum başında, sıkıştırmadan sonra ve gündelik mesajlarda eklenen metin ölçümlerde yaklaşık %70–77 kısaldı.',
+      'Hepsini bağla: bulunan bütün uygulamalar tek tuşla bağlanır.',
+      'Yeni sürümler uygulamanın içinden, imzası denetlenerek indirilir ve kurulur.'],
+    en: ['Uses far fewer tokens: the text added at the start of a session, after a compaction and to everyday messages became about 70–77% shorter in our measurements.',
+      'Connect all: one press connects every app that was found.',
+      'New versions are downloaded and installed inside the app, after their signature is checked.']},
+];

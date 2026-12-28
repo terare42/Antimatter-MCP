@@ -24,6 +24,8 @@
 [data-place=timeline] { --place: #4f97e6; }
 [data-place=ledger] { --place: #ff8f7a; }
 [data-place=usage] { --place: #3fb98a; }
+[data-place=map] { --place: #5fc9c0; }
+[data-place=servers] { --place: #d9a441; }
 [data-place=settings] { --place: var(--silver); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -63,9 +65,9 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: s
   .field .btn.main:hover:not(:disabled) { background: color-mix(in srgb, var(--navy) 86%, #fff); }
   .link:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
-input[type=search], input[type=password], input[type=date], select, textarea { background: var(--box); color: var(--ink); border: 1px solid var(--edge); border-radius: 5px; padding: 0 12px; }
-input[type=search], input[type=password], input[type=date], select { height: 38px; }
-input[type=search], input[type=password] { width: 100%; }
+input[type=search], input[type=text], input[type=password], input[type=date], select, textarea { background: var(--box); color: var(--ink); border: 1px solid var(--edge); border-radius: 5px; padding: 0 12px; }
+input[type=search], input[type=text], input[type=password], input[type=date], select { height: 38px; }
+input[type=search], input[type=text], input[type=password] { width: 100%; }
 ::placeholder { color: var(--soft); opacity: 1; }
 .switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--edge); transition: background-color 180ms ease; }
 .switch::after { content: ""; position: absolute; inset-inline-start: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 180ms var(--move); }
@@ -103,7 +105,10 @@ i.c4 { background: var(--c4); } i.c5 { background: var(--c5); } i.c6 { backgroun
 #places button[aria-current][data-place=general] { color: var(--on-deep); }
 #places .dot { width: 9px; height: 9px; margin-inline: auto 6px; border-radius: 50%; background: light-dark(#e07b00, #ffa02e); box-shadow: 0 0 0 2px var(--rail); }
 @media (hover: hover) and (pointer: fine) { #places button:not([aria-current]):hover { background: var(--line); } }
-#gauge { margin-top: auto; padding: 20px 6px 0; display: grid; gap: 8px; font-size: 12.5px; color: var(--soft); }
+#renew { margin-top: auto; padding: 20px 6px 0; display: grid; gap: 8px; justify-items: start; font-size: 12.5px; color: var(--soft); }
+#renew .btn, #renew .bar { width: 100%; }
+#renew .num { font: 600 13px/1.3 var(--sign); color: var(--ink); }
+#gauge { padding: 16px 6px 0; display: grid; gap: 8px; font-size: 12.5px; color: var(--soft); }
 #gauge .num { font: 600 14px/1.2 var(--sign); color: var(--ink); }
 #gauge b { color: var(--bad); }
 .bar { height: 8px; background: var(--line); overflow: hidden; }
@@ -229,7 +234,7 @@ mark { background: var(--mark); color: inherit; padding: 1px 2px; }
 /* notes, catalog, settings */
 .noteform { display: grid; gap: 10px; }
 .noteform textarea { width: 100%; min-height: 84px; padding: 11px 13px; resize: vertical; }
-.field .noteform textarea, .field input[type=search], .field select, .field input[type=date] { border-color: var(--navy); }
+.field .noteform textarea, .field input[type=search], .field input[type=text], .field select, .field input[type=date] { border-color: var(--navy); }
 .field .btn:not(.main) { background: rgb(255 255 255 / .42); color: var(--navy); }
 @media (hover: hover) and (pointer: fine) { .field .btn:not(.main):hover:not(:disabled) { background: rgb(255 255 255 / .62); } }
 .field .btn.main { background: var(--navy); color: #fff; }
@@ -293,6 +298,28 @@ details thead th { color: var(--soft); border: 0; }
 details tr > :first-child { text-align: start; }
 summary { cursor: pointer; }
 
+/* The map of a project: flat blocks on the deep band, one colour for each folder. */
+.map { display: block; width: 100%; height: auto; background: var(--deep); border-radius: 4px; }
+.map line { stroke: #7f9db6; stroke-opacity: .38; transition: stroke-opacity 140ms ease; }
+.map rect { cursor: pointer; transition: opacity 140ms ease; }
+.map text { fill: var(--on-deep); font: 600 12px/1 var(--sign); pointer-events: none; transition: opacity 140ms ease; }
+.map.chosen line { stroke-opacity: .08; }
+.map.chosen line.near { stroke: #fff; stroke-opacity: .8; }
+.map.chosen :is(rect, text):not(.near) { opacity: .22; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 0; }
+.map-out > * + * { margin-top: 28px; }
+.section .legend li { border: 0; padding: 0; display: flex; align-items: center; gap: 7px; }
+.legend i, .legend span { overflow-wrap: anywhere; }
+.legend i { flex: none; width: 10px; height: 10px; box-shadow: 0 0 0 1px light-dark(rgb(3 20 36 / .35), transparent); }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 28px; }
+.sides h4 { margin-top: 10px; }
+.sides button { display: block; width: 100%; padding: 6px 0; text-align: start; overflow-wrap: anywhere; }
+.sides button + button { border-top: 1px solid var(--line); }
+@media (hover: hover) and (pointer: fine) { .sides button:hover { color: var(--link); } }
+.runs { display: block; padding: 12px 14px; background: var(--wash); border-radius: 4px; font: 13px/1.5 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; user-select: text; }
+.offer { display: grid; gap: 16px; }
+.offer label { display: grid; gap: 5px; }
+
 /* A window over the page: stays centred, so it grows from its own middle. */
 dialog { width: min(820px, calc(100vw - 64px)); max-height: calc(100vh - 72px); padding: 0; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); flex-direction: column; box-shadow: 0 24px 64px rgb(3 20 36 / .4); overflow: hidden; }
 dialog[open] { display: flex; }
@@ -308,6 +335,9 @@ dialog header .soft { color: var(--ink); }
 dialog header { display: flex; gap: 12px; align-items: center; padding: 16px 20px; background: var(--tint); }
 [data-place=general] dialog header { background: var(--wash); }
 dialog .body { overflow: auto; padding: 20px; }
+.note + .note { margin-top: 24px; }
+.note h3 { margin: 0 0 8px; font: 600 16px/1.3 var(--sign); }
+.note ul { margin: 0; padding-inline-start: 20px; list-style: disc; display: grid; gap: 6px; max-width: 68ch; }
 
 #toasts { position: fixed; z-index: 10; inset-inline-end: 20px; bottom: 20px; display: grid; gap: 8px; justify-items: end; }
 .toast { display: flex; align-items: center; gap: 14px; max-width: 420px; padding: 11px 16px; border-radius: 5px; background: light-dark(#06223b, #e9f1f7); color: light-dark(#fff, #06223b); overflow-wrap: anywhere; box-shadow: 0 8px 24px rgb(3 20 36 / .28); transition: opacity 280ms ease, transform 280ms var(--out); }

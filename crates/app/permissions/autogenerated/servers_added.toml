@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-servers-added"
+description = "Enables the servers_added command without any pre-configured scope."
+commands.allow = ["servers_added"]
+
+[[permission]]
+identifier = "deny-servers-added"
+description = "Denies the servers_added command without any pre-configured scope."
+commands.deny = ["servers_added"]

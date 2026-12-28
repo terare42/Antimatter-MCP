@@ -31,15 +31,17 @@ Okno kontekstu modelu się nie powiększa. Antimatter przechowuje tekst poza okn
 - **Dyskretniejsze przypominanie.** Stare zapisy pojawiają się tylko wtedy, gdy dobrze pasują do wiadomości, i nie pojawiają się, gdy twój `CLAUDE.md` mówi już to samo.
 - **Połącz wszystko.** Jeden przycisk łączy wszystkie znalezione aplikacje.
 - **Aktualizuj.** Jeden przycisk sprawdza, pobiera i instaluje.
+- **Mapa.** Pokazuje pliki w folderze projektu i powiązania między nimi; Claude też może z niej korzystać.
+- **Serwery MCP.** Szukaj w publicznym rejestrze, zobacz, co zostanie uruchomione, a potem dodaj to do aplikacji lub usuń.
 
 ## Instalacja
 
-1. Pobierz `Antimatter_2.0.0_x64-setup.exe` z [Releases](https://github.com/terare42/Antimatter-MCP/releases) i uruchom go.
+1. Pobierz `Antimatter_2.1.0_x64-setup.exe` z [Releases](https://github.com/terare42/Antimatter-MCP/releases) i uruchom go.
 2. Rozpocznij nową sesję Claude Code.
 
 To wszystko: instalator łączy każdą obsługiwaną aplikację, którą znajdzie. Instalator nie jest podpisany płatnym certyfikatem, więc Windows może wyświetlić ostrzeżenie.
 
-Wersja 2.0.0 została zbudowana i wypróbowana w systemie Windows 11. Kod jest napisany także dla macOS i Linux, ale nie był tam jeszcze uruchamiany.
+Wersja 2.1.0 została zbudowana i wypróbowana w systemie Windows 11. Kod jest napisany także dla macOS i Linux, ale nie był tam jeszcze uruchamiany.
 
 ## Co zmienia się na twoim komputerze
 
@@ -65,7 +67,7 @@ Pliki spoza otwartego projektu trafiają do Gemini dopiero po drugim, potwierdzo
 
 ## Prywatność
 
-- Archiwum zostaje na twoim komputerze. Antimatter korzysta z internetu tylko do aktualizacji, do szukania skilli i do Gemini, i tylko wtedy, gdy ty lub Claude o to poprosicie.
+- Archiwum zostaje na twoim komputerze. Antimatter korzysta z internetu tylko do aktualizacji, do szukania skilli i serwerów MCP i do Gemini, i tylko wtedy, gdy ty lub Claude o to poprosicie.
 - To, co Claude wyszukuje, staje się częścią rozmowy i trafia do modelu jak każdy inny tekst.
 - Tarcza sekretów wychwytuje popularne rodzaje sekretów, nie wszystkie.
 - Archiwum nie jest zaszyfrowane. Każdy, kto może czytać twoje pliki, może je przeczytać.

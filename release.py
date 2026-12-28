@@ -64,6 +64,9 @@ def main() -> None:
         rest = sys.argv[sys.argv.index("--update") + 1:]
         if not rest or not Path(rest[0]).is_file():
             sys.exit("--update needs the file with the secret key.")
+        newest = (APP / "ui" / "notes.js").read_text(encoding="utf-8").split("version: '", 1)[1].split("'")[0]
+        if newest != version():
+            sys.exit(f"The update notes begin with {newest}, but this is version {version()}: crates/app/ui/notes.js.")
         key = Path(rest[0]).resolve()
 
     rustc = subprocess.run(["rustc", "-vV"], check=True, capture_output=True, text=True).stdout

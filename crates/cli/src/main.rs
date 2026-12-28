@@ -2,6 +2,7 @@
 
 mod hook;
 mod manage;
+mod more;
 mod say;
 mod serve;
 mod tools;

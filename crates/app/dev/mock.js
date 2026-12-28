@@ -21,6 +21,7 @@
   ];
   const link = (id, on) => { state.apps.find(a => a.id === id).connected = on; if (id === 'claude-code') state.connected = on; };
   if (q.has('empty')) Object.assign(state, {messages: 0, chars: 0, chats: 0, agents: 0, bytes: 90112});
+  let added = [{app: 'claude-code', name: 'context7', origin: 'io.github.upstash/context7', version: '1.0.0', runs: 'npx -y @upstash/context7-mcp@1.0.0', added: Date.now()}];
   const refuse = (code, text) => { throw {code, text: text ?? code}; };
   const put = (id, text) => brains[id] = {text, saved: Date.now(), undo: 2, redo: 0};
   let broken = q.has('broken');
@@ -30,7 +31,7 @@
   const gem = {program: !q.has('noagy'), signed_in: false, key: null, chosen: null, way: null, model: null};
   let talks = q.has('empty') ? [] : [{id: 'g1', title: 'Draw a logo for the bakery', ts: T - 5e6, turns: 3}];
   const api = {
-    start: () => ({version: '3.0.0', language: q.get('lang') ?? localStorage.language ?? '', drafts: localStorage.drafts ?? '', general: '*'}),
+    start: () => ({version: '3.0.0', language: q.get('lang') ?? localStorage.language ?? '', drafts: localStorage.drafts ?? '', general: '*', updated: q.has('updated')}),
     overview: () => { if (broken) { broken = false; refuse('failed', 'unable to open database file: C:/Users/someone/.antimatter/archive.db'); } return {...state}; },
     chats: ({limit}) => chats.slice(0, limit),
     chat: ({id}) => { const c = chats.find(c => c.id === id) ?? refuse('no_session'); return {chat: c, brain: brainOf(id), agents: 3, asked: [0, 9, 18, 27].filter(i => i < c.count).map(i => line(i, c)), said: null, summary: c.compactions ? line(96, c) : null, files: ['C:/work/shop/src/login.rs', 'C:/work/shop/tests/login.rs']}; },
@@ -68,6 +69,16 @@
     update_state: () => state.getting ?? null,
     update_check: () => q.has('nosource') ? refuse('no_update_source') : q.has('newest') ? null : {version: '3.1.0', size: 734003200},
     update_get: async () => { for (let i = 0; i <= 20; i++) { state.getting = {done: 36700160 * i, size: 734003200}; await wait(200); } state.getting = null; if (q.has('badupdate')) refuse('bad_update'); },
+    servers_find: async ({query}) => { await wait(400); return query === 'xyz' ? [] : [
+      {origin: 'io.github.microsoft/playwright-mcp', version: '0.0.86', about: 'Playwright Tools for MCP: opens pages, clicks, fills in forms and takes pictures.', repository: 'https://github.com/microsoft/playwright-mcp', problem: null, name: 'playwright', runs: 'npx -y @playwright/mcp@0.0.86', address: false, keys: []},
+      {origin: 'io.github.someone/postgres', version: '1.4.2', about: 'Reads a PostgreSQL database.', repository: 'https://github.com/someone/postgres', problem: null, name: 'postgres', runs: 'npx -y @someone/postgres@1.4.2', address: false, keys: [{name: 'DATABASE_URL', about: 'Connection address of the database', required: true, secret: true}, {name: 'SCHEMA', about: '', required: false, secret: false}]},
+      {origin: 'com.example/remote', version: '2.0.0', about: 'A server on the web.', repository: '', problem: null, name: 'remote', runs: 'https://mcp.example.com/mcp', address: true, keys: []},
+      {origin: 'org.example/container', version: '0.3.0', about: 'Runs in a container.', repository: '', problem: 'server_kind', name: '', runs: '', address: false, keys: []}]; },
+    servers_added: () => added, server_add: async ({origin, app, shown}) => { await wait(400); if (q.has('changed')) refuse('server_changed'); const name = origin.split('/')[1].replace('-mcp', ''); if (added.some(s => s.name === name && s.app === app)) refuse('server_taken'); added.push({app, name, origin, version: '1', runs: shown, added: Date.now()}); },
+    server_remove: ({app, name}) => { added = added.filter(s => s.app !== app || s.name !== name); },
+    project_map: async ({folder}) => { await wait(500); if (folder === 'x') refuse('map_folder'); const at = ['core', 'net', 'cli', 'app/src', 'app/ui', 'tests', 'docs/tools', 'scripts'], nodes = Array.from({length: q.has('empty') ? 0 : 40}, (_, i) => ({path: `crates/${at[i % 8]}/${['store', 'search', 'main', 'tools', 'view', 'paths', 'update', 'a-long-file-name'][(i * 5) % 8]}${i}.rs`, lines: 100 + i * 7, links: Math.max(1, 30 - i), defines: ['open', 'Store', 'find'].map(name => ({name: name + i, kind: 'function', line: 4, used: 3}))}));
+      return {folder, files: 212, lines: 48210, definitions: 3120, links: 940, cut: q.has('cut'), languages: [['Rust', 180]], nodes, edges: nodes.flatMap((_, i) => i ? [[i, Math.floor(i / 3), 1 + i % 9], ...(i % 4 ? [] : [[i, (i * 7) % 40, 2]])] : [])}; },
+    map_about: ({words}) => words === 'xyz' ? [] : [{name: words, kind: 'file', place: words, uses: [{name: 'Store', place: 'crates/core/store0.rs:14'}, {name: 'find', place: 'crates/core/search1.rs:80'}], used_by: [{name: 'main', place: 'crates/cli/main2.rs:9'}]}],
     keep_language: ({code}) => { localStorage.language = code; },
     keep_drafts: ({text}) => { localStorage.drafts = text; }, show_folder: () => {},
     trash: () => bin, restore: ({n}) => { bin = bin.filter(x => x.n !== n); return {count: 1, left: n === 2 ? 3 : 0}; }, empty_trash: ({n}) => { bin = n == null ? [] : bin.filter(x => x.n !== n); return true; },

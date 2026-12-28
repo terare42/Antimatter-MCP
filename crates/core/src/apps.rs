@@ -83,7 +83,7 @@ impl App {
     }
 
     /// The settings file that lists the MCP servers.
-    fn file(self, paths: &Paths) -> PathBuf {
+    pub(crate) fn file(self, paths: &Paths) -> PathBuf {
         let apps = &paths.apps;
         match self {
             App::ClaudeCode => paths.claude_json.clone(),
@@ -104,7 +104,7 @@ impl App {
     }
 
     /// The key under which the settings file lists the servers.
-    fn servers(self) -> &'static str {
+    pub(crate) fn servers(self) -> &'static str {
         match self {
             App::Codex => "mcp_servers",
             App::OpenCode => "mcp",
@@ -212,12 +212,12 @@ pub fn disconnect(paths: &Paths, app: App) -> Result<()> {
     if file.is_new() { Ok(()) } else { file.save(&without_server(&file, app)?) }
 }
 
-fn parse_toml(file: &SettingsFile) -> Result<DocumentMut> {
+pub(crate) fn parse_toml(file: &SettingsFile) -> Result<DocumentMut> {
     file.text()?.parse().map_err(|e: toml_edit::TomlError| file.damaged("TOML", &e.message()))
 }
 
 /// Keeps comments and layout. Gemini CLI and OpenCode allow comments in their JSON.
-fn parse_json(file: &SettingsFile) -> Result<(CstRootNode, CstObject)> {
+pub(crate) fn parse_json(file: &SettingsFile) -> Result<(CstRootNode, CstObject)> {
     let root = CstRootNode::parse(file.text()?, &ParseOptions::default()).map_err(|e| file.damaged("JSON", &e))?;
     let object = root.object_value_or_create().ok_or_else(|| file.damaged("JSON", &"not an object"))?;
     Ok((root, object))
@@ -274,22 +274,27 @@ fn with_server(file: &SettingsFile, app: App, command: &str) -> Result<String> {
 }
 
 fn without_server(file: &SettingsFile, app: App) -> Result<String> {
+    without(file, app, SERVER)
+}
+
+/// The settings without the server of that name.
+pub(crate) fn without(file: &SettingsFile, app: App, name: &str) -> Result<String> {
     if app == App::Codex {
         let mut document = parse_toml(file)?;
         if let Some(servers) = document.get_mut(app.servers()).and_then(Item::as_table_like_mut) {
-            servers.remove(SERVER);
+            servers.remove(name);
         }
         return Ok(document.to_string());
     }
     let (root, settings) = parse_json(file)?;
-    if let Some(entry) = settings.object_value(app.servers()).and_then(|s| s.get(SERVER)) {
+    if let Some(entry) = settings.object_value(app.servers()).and_then(|s| s.get(name)) {
         entry.remove();
     }
     Ok(root.to_string())
 }
 
 /// The object under `key`, made when it is missing or null.
-fn object(file: &SettingsFile, parent: &CstObject, key: &str) -> Result<CstObject> {
+pub(crate) fn object(file: &SettingsFile, parent: &CstObject, key: &str) -> Result<CstObject> {
     if parent.get(key).and_then(|p| p.value()).is_some_and(|v| v.as_null_keyword().is_some()) {
         return Ok(parent.object_value_or_set(key));
     }
@@ -306,14 +311,14 @@ fn put(entry: &CstObject, key: &str, value: CstInputValue) {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use std::fs;
 
     use super::*;
     use crate::paths::AppFolders;
 
     /// A computer with every app on it, none of them connected.
-    fn computer(root: &Path) -> (Paths, PathBuf) {
+    pub(crate) fn computer(root: &Path) -> (Paths, PathBuf) {
         let user = root.join("user");
         let paths = Paths {
             home: root.join("home"),

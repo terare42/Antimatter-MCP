@@ -20,7 +20,7 @@ use tauri::ipc::Invoke;
 use tauri::{AppHandle, State, Wry};
 
 use crate::desk::{Desk, Progress};
-use crate::{gemini, storage};
+use crate::{extend, gemini, storage};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const RESULTS: usize = 60;
@@ -480,5 +480,11 @@ pub fn all() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         gemini::gemini_chats,
         gemini::gemini_delete,
         gemini::gemini_page,
+        extend::servers_find,
+        extend::servers_added,
+        extend::server_add,
+        extend::server_remove,
+        extend::project_map,
+        extend::map_about,
     ]
 }

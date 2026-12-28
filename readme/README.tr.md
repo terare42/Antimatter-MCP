@@ -31,15 +31,17 @@ Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında sakl
 - **Daha sessiz hatırlama.** Eski kayıtlar yalnız mesaja iyi uyduğunda gösterilir; `CLAUDE.md` dosyan aynı şeyi zaten söylüyorsa gösterilmez.
 - **Hepsini bağla.** Tek düğme, bulunan bütün uygulamaları bağlar.
 - **Güncelle.** Tek düğme denetler, indirir ve kurar.
+- **Harita.** Bir proje klasöründeki dosyaları ve aralarındaki bağlantıları gösterir; Claude da ona sorabilir.
+- **MCP sunucuları.** Herkese açık kayıtta ara, ne çalıştıracağını gör, sonra uygulamalarına ekle ya da kaldır.
 
 ## Kurulum
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.0.0_x64-setup.exe` dosyasını indir ve çalıştır.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.1.0_x64-setup.exe` dosyasını indir ve çalıştır.
 2. Yeni bir Claude Code oturumu başlat.
 
 Hepsi bu: kurulum, bulduğu desteklenen her uygulamayı bağlar. Kurulum dosyası ücretli bir sertifikayla imzalı değil, bu yüzden Windows uyarı gösterebilir.
 
-2.0.0 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
+2.1.0 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
 
 ## Bilgisayarında ne değişir
 
@@ -65,7 +67,7 @@ Açık projenin dışındaki dosyalar ancak ikinci, onaylı bir çağrıyla Gemi
 
 ## Gizlilik
 
-- Arşiv bilgisayarında kalır. Antimatter interneti yalnız güncelleme, skill bulma ve Gemini için, yalnız sen ya da Claude istediğinde kullanır.
+- Arşiv bilgisayarında kalır. Antimatter interneti yalnız güncelleme, skill ve MCP sunucusu bulma ve Gemini için, yalnız sen ya da Claude istediğinde kullanır.
 - Claude'un arayıp bulduğu metin sohbetin parçası olur ve diğer metinler gibi modele gider.
 - Gizli bilgi kalkanı yaygın türleri yakalar, hepsini değil.
 - Arşiv şifreli değildir. Dosyalarını okuyabilen herkes onu da okuyabilir.

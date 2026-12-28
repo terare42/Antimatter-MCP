@@ -65,7 +65,7 @@ fn greets_lists_its_tools_and_ignores_notifications() {
     assert_eq!(replies[0]["result"]["protocolVersion"], "2025-06-18");
     assert!(replies[0]["result"]["instructions"].as_str().unwrap().len() <= 2048);
     assert_eq!(replies[1]["id"], "x");
-    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 24);
+    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 28);
     // What every session pays for, whether it uses Antimatter or not. Grow these only for a good reason.
     let tools = replies[1]["result"]["tools"].as_array().unwrap();
     let size = |t: &serde_json::Value| t.to_string().chars().count();
@@ -73,7 +73,7 @@ fn greets_lists_its_tools_and_ignores_notifications() {
     let all: usize = tools.iter().map(size).sum();
     let rules = replies[0]["result"]["instructions"].as_str().unwrap().chars().count();
     println!("tools {all}, always loaded {always}, instructions {rules}");
-    assert!(all <= 14_000, "all tools: {all}");
+    assert!(all <= 16_500, "all tools: {all}");
     assert!(always <= 1_600, "always loaded: {always}");
     assert!(rules <= 800, "instructions: {rules}");
     assert_eq!(replies[2], json!([{"jsonrpc": "2.0", "id": 2, "result": {}}]));
@@ -315,4 +315,21 @@ fn an_added_skill_is_switched_on_and_off_and_listed_apart() {
     assert!(look().contains("added-skill · pdf-kit · OFF"), "{}", look());
     assert!(!say::after_compaction(&store, CHAT).unwrap().contains("jo-pdf-kit"));
     assert!(tool(&paths, "skill_on", json!({"slug": "../jo"})).1);
+}
+
+#[test]
+fn maps_the_project_and_guards_servers() {
+    let root = tempfile::tempdir().unwrap();
+    let paths = world(root.path());
+    let work = root.path().join("work");
+    fs::create_dir_all(&work).unwrap();
+    fs::write(work.join("oven.py"), "def bake_bread():\n    return 1\n").unwrap();
+    fs::write(work.join("shop.py"), "from oven import bake_bread\n\ndef open_shop():\n    bake_bread()\n").unwrap();
+
+    let (text, bad) = tool(&paths, "project_map", json!({"about": "bake_bread"}));
+    assert!(!bad && text.contains("oven.py") && text.contains("shop.py"), "{text}");
+    assert!(tool(&paths, "project_map", json!({"folder": root.path().join("nowhere")})).1);
+    assert!(!tool(&paths, "mcp_find", json!({})).1);
+    assert!(tool(&paths, "mcp_remove", json!({"name": "unknown"})).1);
+    assert!(tool(&paths, "mcp_add", json!({"name": "io.example/kit", "app": "no-such-app"})).1);
 }

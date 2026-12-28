@@ -31,15 +31,17 @@ La ventana de contexto del modelo no crece. Antimatter guarda el texto fuera de 
 - **Recuerdos más discretos.** Los registros antiguos solo aparecen cuando encajan bien con el mensaje, y no si tu `CLAUDE.md` ya dice lo mismo.
 - **Conectar todo.** Un botón conecta todas las aplicaciones encontradas.
 - **Actualizar.** Un botón comprueba, descarga e instala.
+- **Mapa.** Muestra los archivos de una carpeta de proyecto y cómo se enlazan; Claude también puede consultarlo.
+- **Servidores MCP.** Busca en el registro público, mira qué se ejecutará y añádelo a tus aplicaciones o quítalo.
 
 ## Instalación
 
-1. Descarga `Antimatter_2.0.0_x64-setup.exe` de [Releases](https://github.com/terare42/Antimatter-MCP/releases) y ejecútalo.
+1. Descarga `Antimatter_2.1.0_x64-setup.exe` de [Releases](https://github.com/terare42/Antimatter-MCP/releases) y ejecútalo.
 2. Inicia una nueva sesión de Claude Code.
 
 Eso es todo: el instalador conecta todas las aplicaciones compatibles que encuentra. El instalador no está firmado con un certificado de pago, así que Windows puede mostrar una advertencia.
 
-La versión 2.0.0 se compiló y se probó en Windows 11. El código también está escrito para macOS y Linux, pero todavía no se ha ejecutado allí.
+La versión 2.1.0 se compiló y se probó en Windows 11. El código también está escrito para macOS y Linux, pero todavía no se ha ejecutado allí.
 
 ## Qué cambia en tu equipo
 
@@ -65,7 +67,7 @@ Los archivos de fuera del proyecto abierto solo se envían a Gemini tras una seg
 
 ## Privacidad
 
-- El archivo se queda en tu equipo. Antimatter usa internet solo para las actualizaciones, para buscar skills y para Gemini, y solo cuando tú o Claude lo pedís.
+- El archivo se queda en tu equipo. Antimatter usa internet solo para las actualizaciones, para buscar skills y servidores MCP y para Gemini, y solo cuando tú o Claude lo pedís.
 - Lo que Claude consulta pasa a formar parte de la conversación y va al modelo como cualquier otro texto.
 - El escudo de secretos detecta los tipos de secretos habituales, no todos.
 - El archivo no está cifrado. Cualquiera que pueda leer tus ficheros puede leerlo.

@@ -31,15 +31,17 @@ The model's context window does not grow. Antimatter stores text outside the win
 - **Quieter recall.** Old records are shown only when they fit the message well, and not when your `CLAUDE.md` already says the same.
 - **Connect all.** One button connects every app that was found.
 - **Update.** One button checks, downloads and installs.
+- **Map.** Shows the files of a project folder and how they are linked; Claude can ask it too.
+- **MCP servers.** Search the public registry, see what will run, then add it to your apps or remove it.
 
 ## Install
 
-1. Download `Antimatter_2.0.0_x64-setup.exe` from [Releases](https://github.com/terare42/Antimatter-MCP/releases) and run it.
+1. Download `Antimatter_2.1.0_x64-setup.exe` from [Releases](https://github.com/terare42/Antimatter-MCP/releases) and run it.
 2. Start a new Claude Code session.
 
 That is all: the installer connects every supported app it finds. The installer is not signed with a paid certificate, so Windows may show a warning.
 
-Version 2.0.0 was built and tried on Windows 11. The code is written for macOS and Linux too, but it has not been run there yet.
+Version 2.1.0 was built and tried on Windows 11. The code is written for macOS and Linux too, but it has not been run there yet.
 
 ## What gets changed on your computer
 
@@ -65,7 +67,7 @@ Files from outside the open project go to Gemini only after a second, confirmed 
 
 ## Privacy
 
-- The archive stays on your computer. Antimatter uses the internet only for updates, for finding skills and for Gemini, and only when you or Claude ask for it.
+- The archive stays on your computer. Antimatter uses the internet only for updates, for finding skills and MCP servers and for Gemini, and only when you or Claude ask for it.
 - What Claude looks up becomes part of the conversation and goes to the model like any other text.
 - The secret shield catches the common kinds of secrets, not every one.
 - The archive is not encrypted. Anyone who can read your files can read it.

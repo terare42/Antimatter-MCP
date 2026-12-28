@@ -31,15 +31,17 @@ Jendela konteks model tidak bertambah besar. Antimatter menyimpan teks di luar j
 - **Ingatan yang lebih tenang.** Catatan lama hanya muncul bila cocok dengan pesan, dan tidak muncul bila `CLAUDE.md` milikmu sudah mengatakan hal yang sama.
 - **Hubungkan semua.** Satu tombol menghubungkan semua aplikasi yang ditemukan.
 - **Perbarui.** Satu tombol memeriksa, mengunduh, dan memasang.
+- **Peta.** Menampilkan file dalam folder proyek dan keterkaitannya; Claude juga bisa menanyakannya.
+- **Server MCP.** Cari di registri publik, lihat apa yang akan dijalankan, lalu tambahkan ke aplikasimu atau hapus.
 
 ## Instalasi
 
-1. Unduh `Antimatter_2.0.0_x64-setup.exe` dari [Releases](https://github.com/terare42/Antimatter-MCP/releases) lalu jalankan.
+1. Unduh `Antimatter_2.1.0_x64-setup.exe` dari [Releases](https://github.com/terare42/Antimatter-MCP/releases) lalu jalankan.
 2. Mulai sesi Claude Code baru.
 
 Sudah selesai: penginstal menghubungkan setiap aplikasi yang didukung yang ditemukannya. Penginstal tidak ditandatangani dengan sertifikat berbayar, jadi Windows mungkin menampilkan peringatan.
 
-Versi 2.0.0 dibuat dan dicoba di Windows 11. Kodenya juga ditulis untuk macOS dan Linux, tetapi belum pernah dijalankan di sana.
+Versi 2.1.0 dibuat dan dicoba di Windows 11. Kodenya juga ditulis untuk macOS dan Linux, tetapi belum pernah dijalankan di sana.
 
 ## Yang diubah di komputermu
 
@@ -65,7 +67,7 @@ File dari luar proyek yang terbuka baru dikirim ke Gemini setelah panggilan kedu
 
 ## Privasi
 
-- Arsip tetap berada di komputermu. Antimatter memakai internet hanya untuk pembaruan, untuk mencari skill, dan untuk Gemini, dan hanya saat kamu atau Claude memintanya.
+- Arsip tetap berada di komputermu. Antimatter memakai internet hanya untuk pembaruan, untuk mencari skill dan server MCP, dan untuk Gemini, dan hanya saat kamu atau Claude memintanya.
 - Yang dicari dan dibaca Claude menjadi bagian dari percakapan dan dikirim ke model seperti teks lainnya.
 - Perisai rahasia menangkap jenis rahasia yang umum, tidak semuanya.
 - Arsip tidak dienkripsi. Siapa pun yang bisa membaca file-mu bisa membacanya.

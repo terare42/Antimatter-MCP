@@ -63,6 +63,12 @@
     "allow-gemini-sign-out",
     "allow-gemini-chats",
     "allow-gemini-delete",
-    "allow-gemini-page"
+    "allow-gemini-page",
+    "allow-servers-find",
+    "allow-servers-added",
+    "allow-server-add",
+    "allow-server-remove",
+    "allow-project-map",
+    "allow-map-about"
   ]
 }

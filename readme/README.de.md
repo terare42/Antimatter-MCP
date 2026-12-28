@@ -31,15 +31,17 @@ Das Kontextfenster des Modells wird nicht größer. Antimatter speichert Text au
 - **Zurückhaltenderes Erinnern.** Alte Einträge erscheinen nur, wenn sie gut zur Nachricht passen, und nicht, wenn deine `CLAUDE.md` dasselbe schon sagt.
 - **Alle verbinden.** Eine Schaltfläche verbindet jede gefundene App.
 - **Aktualisieren.** Eine Schaltfläche prüft, lädt herunter und installiert.
+- **Karte.** Zeigt die Dateien eines Projektordners und ihre Verbindungen; auch Claude kann sie befragen.
+- **MCP-Server.** Im öffentlichen Verzeichnis suchen, sehen, was ausgeführt wird, dann zu deinen Apps hinzufügen oder entfernen.
 
 ## Installation
 
-1. Lade `Antimatter_2.0.0_x64-setup.exe` von [Releases](https://github.com/terare42/Antimatter-MCP/releases) herunter und führe die Datei aus.
+1. Lade `Antimatter_2.1.0_x64-setup.exe` von [Releases](https://github.com/terare42/Antimatter-MCP/releases) herunter und führe die Datei aus.
 2. Starte eine neue Claude-Code-Sitzung.
 
 Das ist alles: Das Installationsprogramm verbindet jede unterstützte App, die es findet. Es ist nicht mit einem kostenpflichtigen Zertifikat signiert, deshalb zeigt Windows möglicherweise eine Warnung an.
 
-Version 2.0.0 wurde unter Windows 11 gebaut und ausprobiert. Der Code ist auch für macOS und Linux geschrieben, wurde dort aber noch nicht ausgeführt.
+Version 2.1.0 wurde unter Windows 11 gebaut und ausprobiert. Der Code ist auch für macOS und Linux geschrieben, wurde dort aber noch nicht ausgeführt.
 
 ## Was auf deinem Computer geändert wird
 
@@ -65,7 +67,7 @@ Dateien von außerhalb des geöffneten Projekts gehen erst nach einem zweiten, b
 
 ## Datenschutz
 
-- Das Archiv bleibt auf deinem Computer. Antimatter nutzt das Internet nur für Updates, für die Suche nach Skills und für Gemini, und nur, wenn du oder Claude darum bittet.
+- Das Archiv bleibt auf deinem Computer. Antimatter nutzt das Internet nur für Updates, für die Suche nach Skills und MCP-Servern und für Gemini, und nur, wenn du oder Claude darum bittet.
 - Was Claude nachschlägt, wird Teil des Gesprächs und geht wie jeder andere Text an das Modell.
 - Der Schutz für Geheimnisse erkennt die gängigen Arten von Geheimnissen, nicht jedes einzelne.
 - Das Archiv ist nicht verschlüsselt. Wer deine Dateien lesen kann, kann auch das Archiv lesen.

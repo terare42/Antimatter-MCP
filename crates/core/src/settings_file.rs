@@ -84,13 +84,28 @@ impl SettingsFile {
         refused("odd_settings", format!("\"{key}\" in {} is not an object.", self.path.display()))
     }
 
+    /// From now on only its owner may read the file. Windows keeps the user's folder private by itself.
+    pub(crate) fn make_private(&self) -> Result<()> {
+        #[cfg(unix)]
+        if !self.is_new() {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&self.path, fs::Permissions::from_mode(0o600))?;
+        }
+        Ok(())
+    }
+
     /// Saves the file, keeping a copy of what it was. Refuses when somebody else changed it meanwhile.
     pub(crate) fn save(&self, text: &str) -> Result<()> {
+        self.save_with(text, true)
+    }
+
+    /// `copy` is false when the file may hold keys that must not live on in the copy.
+    pub(crate) fn save_with(&self, text: &str, copy: bool) -> Result<()> {
         if self.before.as_deref() == Some(text.as_bytes()) {
             return Ok(());
         }
         self.unchanged()?;
-        if let Some(before) = &self.before {
+        if let Some(before) = self.before.as_ref().filter(|_| copy) {
             let mut name = self.path.clone().into_os_string();
             name.push(".antimatter-backup");
             let backup = Path::new(&name);

@@ -31,15 +31,17 @@ Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst bui
 - **Rustiger herinneren.** Oude gegevens verschijnen alleen als ze goed bij het bericht passen, en niet als je `CLAUDE.md` hetzelfde al zegt.
 - **Alles verbinden.** Eén knop verbindt elke gevonden app.
 - **Bijwerken.** Eén knop controleert, downloadt en installeert.
+- **Kaart.** Toont de bestanden van een projectmap en hoe ze samenhangen; Claude kan er ook naar vragen.
+- **MCP-servers.** Zoek in het openbare register, bekijk wat er wordt uitgevoerd en voeg het toe aan je apps of verwijder het.
 
 ## Installeren
 
-1. Download `Antimatter_2.0.0_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
+1. Download `Antimatter_2.1.0_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
 2. Start een nieuwe sessie in Claude Code.
 
 Dat is alles: het installatieprogramma verbindt elke ondersteunde app die het vindt. Het installatieprogramma is niet ondertekend met een betaald certificaat, dus Windows kan een waarschuwing tonen.
 
-Versie 2.0.0 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macOS en Linux geschreven, maar is daar nog niet uitgevoerd.
+Versie 2.1.0 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macOS en Linux geschreven, maar is daar nog niet uitgevoerd.
 
 ## Wat er op je computer verandert
 
@@ -65,7 +67,7 @@ Bestanden van buiten het geopende project gaan pas na een tweede, bevestigde aan
 
 ## Privacy
 
-- Het archief blijft op je computer. Antimatter gebruikt het internet alleen voor updates, voor het zoeken van skills en voor Gemini, en alleen wanneer jij of Claude daarom vraagt.
+- Het archief blijft op je computer. Antimatter gebruikt het internet alleen voor updates, voor het zoeken van skills en MCP-servers en voor Gemini, en alleen wanneer jij of Claude daarom vraagt.
 - Wat Claude opzoekt, wordt deel van het gesprek en gaat naar het model zoals elke andere tekst.
 - Het geheimenschild vangt de gangbare soorten geheimen, niet elk geheim.
 - Het archief is niet versleuteld. Iedereen die je bestanden kan lezen, kan het lezen.

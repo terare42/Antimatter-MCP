@@ -31,15 +31,17 @@ La finestra di contesto del modello non si ingrandisce. Antimatter conserva il t
 - **Ricordi più discreti.** I vecchi elementi compaiono solo quando si adattano bene al messaggio, e non se il tuo `CLAUDE.md` dice già la stessa cosa.
 - **Collega tutto.** Un pulsante collega tutte le app trovate.
 - **Aggiorna.** Un pulsante controlla, scarica e installa.
+- **Mappa.** Mostra i file di una cartella di progetto e i loro legami; anche Claude può consultarla.
+- **Server MCP.** Cerca nel registro pubblico, guarda che cosa verrà eseguito, poi aggiungilo alle tue app o rimuovilo.
 
 ## Installazione
 
-1. Scarica `Antimatter_2.0.0_x64-setup.exe` da [Releases](https://github.com/terare42/Antimatter-MCP/releases) ed eseguilo.
+1. Scarica `Antimatter_2.1.0_x64-setup.exe` da [Releases](https://github.com/terare42/Antimatter-MCP/releases) ed eseguilo.
 2. Avvia una nuova sessione di Claude Code.
 
 È tutto: il programma di installazione connette ogni app supportata che trova. Il programma di installazione non è firmato con un certificato a pagamento, quindi Windows potrebbe mostrare un avviso.
 
-La versione 2.0.0 è stata compilata e provata su Windows 11. Il codice è scritto anche per macOS e Linux, ma lì non è ancora stato eseguito.
+La versione 2.1.0 è stata compilata e provata su Windows 11. Il codice è scritto anche per macOS e Linux, ma lì non è ancora stato eseguito.
 
 ## Cosa viene modificato sul tuo computer
 
@@ -65,7 +67,7 @@ I file esterni al progetto aperto vengono inviati a Gemini solo dopo una seconda
 
 ## Privacy
 
-- L’archivio resta sul tuo computer. Antimatter usa Internet solo per gli aggiornamenti, per trovare skill e per Gemini, e solo quando lo chiedete tu o Claude.
+- L’archivio resta sul tuo computer. Antimatter usa Internet solo per gli aggiornamenti, per trovare skill e server MCP e per Gemini, e solo quando lo chiedete tu o Claude.
 - Ciò che Claude consulta diventa parte della conversazione e va al modello come qualsiasi altro testo.
 - Lo scudo dei segreti intercetta i tipi di segreti più comuni, non tutti.
 - L’archivio non è cifrato. Chiunque possa leggere i tuoi file può leggerlo.

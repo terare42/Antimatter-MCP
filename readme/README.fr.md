@@ -31,15 +31,17 @@ La fenêtre de contexte du modèle ne s’agrandit pas. Antimatter stocke le tex
 - **Des rappels plus discrets.** Les anciens éléments ne s’affichent que s’ils correspondent bien au message, et pas si ton `CLAUDE.md` dit déjà la même chose.
 - **Tout connecter.** Un bouton connecte toutes les applications trouvées.
 - **Mettre à jour.** Un bouton vérifie, télécharge et installe.
+- **Carte.** Montre les fichiers d’un dossier de projet et leurs liens ; Claude peut aussi l’interroger.
+- **Serveurs MCP.** Cherche dans le registre public, vois ce qui sera exécuté, puis ajoute-le à tes applications ou retire-le.
 
 ## Installation
 
-1. Télécharge `Antimatter_2.0.0_x64-setup.exe` depuis [Releases](https://github.com/terare42/Antimatter-MCP/releases) et lance-le.
+1. Télécharge `Antimatter_2.1.0_x64-setup.exe` depuis [Releases](https://github.com/terare42/Antimatter-MCP/releases) et lance-le.
 2. Démarre une nouvelle session Claude Code.
 
 C’est tout : l’installateur connecte toutes les applications prises en charge qu’il trouve. L’installateur n’est pas signé avec un certificat payant, Windows peut donc afficher un avertissement.
 
-La version 2.0.0 a été compilée et essayée sous Windows 11. Le code est aussi écrit pour macOS et Linux, mais il n’y a pas encore été exécuté.
+La version 2.1.0 a été compilée et essayée sous Windows 11. Le code est aussi écrit pour macOS et Linux, mais il n’y a pas encore été exécuté.
 
 ## Ce qui est modifié sur ton ordinateur
 
@@ -65,7 +67,7 @@ Les fichiers situés hors du projet ouvert ne partent vers Gemini qu'après un s
 
 ## Confidentialité
 
-- L’archive reste sur ton ordinateur. Antimatter n’utilise Internet que pour les mises à jour, pour trouver des skills et pour Gemini, et seulement quand toi ou Claude le demandez.
+- L’archive reste sur ton ordinateur. Antimatter n’utilise Internet que pour les mises à jour, pour trouver des skills et des serveurs MCP et pour Gemini, et seulement quand toi ou Claude le demandez.
 - Ce que Claude consulte devient une partie de la conversation et part vers le modèle comme n’importe quel autre texte.
 - Le bouclier des secrets repère les types de secrets courants, pas tous.
 - L’archive n’est pas chiffrée. Quiconque peut lire tes fichiers peut la lire.

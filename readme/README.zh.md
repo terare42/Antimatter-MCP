@@ -31,15 +31,17 @@ Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑
 - **回忆更安静。** 旧记录只有在与消息很吻合时才显示；如果你的 `CLAUDE.md` 已经写了同样的内容，就不会显示。
 - **全部连接。** 一个按钮连接找到的所有应用。
 - **更新。** 一个按钮完成检查、下载和安装。
+- **地图。**显示项目文件夹中的文件及其关联；Claude 也可以查询。
+- **MCP 服务器。**在公共注册表中搜索，查看将运行什么，然后添加到你的应用或移除。
 
 ## 安装
 
-1. 从 [Releases](https://github.com/terare42/Antimatter-MCP/releases) 下载 `Antimatter_2.0.0_x64-setup.exe` 并运行。
+1. 从 [Releases](https://github.com/terare42/Antimatter-MCP/releases) 下载 `Antimatter_2.1.0_x64-setup.exe` 并运行。
 2. 开始一个新的 Claude Code 会话。
 
 这样就完成了：安装程序会连接它找到的每个受支持的应用。安装程序没有用付费证书签名，因此 Windows 可能会显示警告。
 
-2.0.0 版本在 Windows 11 上构建并试用过。代码也是为 macOS 和 Linux 编写的，但尚未在这些系统上运行过。
+2.1.0 版本在 Windows 11 上构建并试用过。代码也是为 macOS 和 Linux 编写的，但尚未在这些系统上运行过。
 
 ## 会对你的电脑做哪些改动
 
@@ -65,7 +67,7 @@ Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑
 
 ## 隐私
 
-- 存档保留在你的电脑上。Antimatter 只在更新、查找技能和使用 Gemini 时联网，而且只在你或 Claude 提出要求时。
+- 存档保留在你的电脑上。Antimatter 只在更新、查找技能和 MCP 服务器和使用 Gemini 时联网，而且只在你或 Claude 提出要求时。
 - Claude 查到的内容会成为对话的一部分，像其他文本一样发送给模型。
 - 机密护盾能拦截常见类型的机密，但不是全部。
 - 存档没有加密。任何能读取你文件的人都能读取它。

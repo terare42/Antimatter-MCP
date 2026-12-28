@@ -58,6 +58,12 @@ const COMMANDS: &[&str] = &[
     "gemini_chats",
     "gemini_delete",
     "gemini_page",
+    "servers_find",
+    "servers_added",
+    "server_add",
+    "server_remove",
+    "project_map",
+    "map_about",
 ];
 
 fn main() {

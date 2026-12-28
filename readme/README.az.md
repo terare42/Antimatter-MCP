@@ -31,15 +31,17 @@ Modelin kontekst pəncərəsi böyümür. Antimatter mətni pəncərədən kəna
 - **Daha səssiz xatırlama.** Köhnə qeydlər yalnız mesaja yaxşı uyğun gələndə göstərilir; `CLAUDE.md` faylın eyni şeyi deyirsə, göstərilmir.
 - **Hamısını qoş.** Bir düymə tapılan bütün tətbiqləri qoşur.
 - **Yenilə.** Bir düymə yoxlayır, endirir və quraşdırır.
+- **Xəritə.** Layihə qovluğundakı faylları və aralarındakı bağları göstərir; Claude da ondan soruşa bilər.
+- **MCP serverləri.** Açıq reyestrdə axtar, nəyin işə düşəcəyini gör, sonra tətbiqlərinə əlavə et və ya sil.
 
 ## Quraşdırma
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) səhifəsindən `Antimatter_2.0.0_x64-setup.exe` faylını endir və işə sal.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) səhifəsindən `Antimatter_2.1.0_x64-setup.exe` faylını endir və işə sal.
 2. Yeni Claude Code sessiyası başlat.
 
 Vəssalam: quraşdırıcı tapdığı hər dəstəklənən tətbiqi qoşur. Quraşdırıcı pullu sertifikatla imzalanmayıb, ona görə Windows xəbərdarlıq göstərə bilər.
 
-2.0.0 versiyası Windows 11-də yığılıb və sınaqdan keçirilib. Kod macOS və Linux üçün də yazılıb, lakin orada hələ işə salınmayıb.
+2.1.0 versiyası Windows 11-də yığılıb və sınaqdan keçirilib. Kod macOS və Linux üçün də yazılıb, lakin orada hələ işə salınmayıb.
 
 ## Kompüterində nə dəyişir
 
@@ -65,7 +67,7 @@ Açıq layihədən kənardakı fayllar Gemini-yə yalnız ikinci, təsdiqlənmi�
 
 ## Məxfilik
 
-- Arxiv kompüterində qalır. Antimatter internetdən yalnız yeniləmələr, skill tapmaq və Gemini üçün, yalnız sən və ya Claude istəyəndə istifadə edir.
+- Arxiv kompüterində qalır. Antimatter internetdən yalnız yeniləmələr, skill və MCP serveri tapmaq və Gemini üçün, yalnız sən və ya Claude istəyəndə istifadə edir.
 - Claude-un axtarıb tapdığı məlumat söhbətin bir hissəsinə çevrilir və istənilən başqa mətn kimi modelə gedir.
 - Məxfi məlumat qalxanı geniş yayılmış məxfi məlumat növlərini tutur, hamısını yox.
 - Arxiv şifrələnməyib. Fayllarını oxuya bilən hər kəs onu oxuya bilər.

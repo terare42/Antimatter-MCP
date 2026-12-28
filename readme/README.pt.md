@@ -31,15 +31,17 @@ A janela de contexto do modelo não aumenta. O Antimatter guarda o texto fora da
 - **Lembranças mais discretas.** Registros antigos só aparecem quando combinam bem com a mensagem, e não se o seu `CLAUDE.md` já diz o mesmo.
 - **Conectar tudo.** Um botão conecta todos os aplicativos encontrados.
 - **Atualizar.** Um botão verifica, baixa e instala.
+- **Mapa.** Mostra os arquivos de uma pasta de projeto e como eles se ligam; o Claude também pode consultá-lo.
+- **Servidores MCP.** Pesquise no registro público, veja o que será executado e adicione aos seus aplicativos ou remova.
 
 ## Instalação
 
-1. Baixe `Antimatter_2.0.0_x64-setup.exe` em [Releases](https://github.com/terare42/Antimatter-MCP/releases) e execute-o.
+1. Baixe `Antimatter_2.1.0_x64-setup.exe` em [Releases](https://github.com/terare42/Antimatter-MCP/releases) e execute-o.
 2. Inicie uma nova sessão do Claude Code.
 
 É só isso: o instalador conecta todos os aplicativos compatíveis que encontrar. O instalador não é assinado com um certificado pago, por isso o Windows pode mostrar um aviso.
 
-A versão 2.0.0 foi compilada e testada no Windows 11. O código também foi escrito para macOS e Linux, mas ainda não foi executado neles.
+A versão 2.1.0 foi compilada e testada no Windows 11. O código também foi escrito para macOS e Linux, mas ainda não foi executado neles.
 
 ## O que muda no seu computador
 
@@ -65,7 +67,7 @@ Os arquivos de fora do projeto aberto só são enviados ao Gemini após uma segu
 
 ## Privacidade
 
-- O arquivo fica no seu computador. O Antimatter usa a internet somente para atualizações, para encontrar skills e para o Gemini, e somente quando você ou o Claude pedem.
+- O arquivo fica no seu computador. O Antimatter usa a internet somente para atualizações, para encontrar skills e servidores MCP e para o Gemini, e somente quando você ou o Claude pedem.
 - O que o Claude consulta passa a fazer parte da conversa e vai para o modelo como qualquer outro texto.
 - O escudo de segredos pega os tipos comuns de segredos, não todos.
 - O arquivo não é criptografado. Qualquer pessoa que possa ler os seus arquivos pode lê-lo.

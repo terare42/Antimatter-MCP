@@ -2,6 +2,7 @@
 
 mod commands;
 mod desk;
+mod extend;
 mod gemini;
 mod storage;
 

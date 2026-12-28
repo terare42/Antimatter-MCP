@@ -56,7 +56,7 @@ const fold = s => s.toLocaleLowerCase('tr').replaceAll('ı', 'i').normalize('NFD
 const plain = s => s.replace(/\r\n?/g, '\n').trim();
 
 /* ---- asking the native side ---- */
-const PATIENCE = {backup: 0, connect: 0, disconnect: 0, update: 0, update_get: 0, traces: 0, purge: 0, leaks: 0, mask: 0, delete: 0, forget: 0, restore: 0, empty_trash: 0, compressible: 0, compress: 0, everything: 0, forget_everything: 0, restore_backup: 0};
+const PATIENCE = {backup: 0, connect: 0, disconnect: 0, update: 0, update_get: 0, traces: 0, purge: 0, leaks: 0, mask: 0, delete: 0, forget: 0, restore: 0, empty_trash: 0, compressible: 0, compress: 0, everything: 0, forget_everything: 0, restore_backup: 0, project_map: 0, map_about: 0, servers_find: 90, server_add: 90};
 const BRAIN_CHARS = 8000;
 class Trouble extends Error { constructor(code, text) { super(text); this.code = code; } }
 function ask(command, args = {}) {
@@ -70,11 +70,16 @@ function ask(command, args = {}) {
   const late = new Promise((_, no) => { timer = setTimeout(() => no(new Trouble('late', t('timeout', limit))), limit * 1000); });
   return Promise.race([answer, late]).finally(() => clearTimeout(timer));
 }
+const toasts = $('#toasts');
+/** An open dialog covers everything outside it, so messages move into the topmost one. */
+const raise = () => ([...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body).append(toasts);
+document.addEventListener('close', raise, true);
 function toast(text, bad) {
   const go = () => { el.classList.add('going'); setTimeout(() => el.remove(), 220); };
   const el = h('div.toast', {role: bad ? 'alert' : null}, h('span', {}, text), h('button', {onclick: go}, t('close')));
-  $('#toasts').append(el);
-  while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+  raise();
+  toasts.append(el);
+  while (toasts.children.length > 3) toasts.firstChild.remove();
   if (!bad) setTimeout(go, 7000);
 }
 const sorry = e => toast(t('failed', e.message), true);
@@ -104,6 +109,8 @@ const SIGNS = {
   catalog: [['f', 'M3 3h8v8H3ZM3 13h8v8H3ZM13 13h8v8h-8ZM17 1l5.5 5.5L17 12l-5.5-5.5Z']],
   timeline: [['s', 'M2 12h20'], ['f', 'M3 3h6v6H3ZM9 15h6v6H9ZM15 3h6v6h-6Z']],
   ledger: [['f', 'M3 2h18v20H3Z'], ['cut', 'M8 2v20M12 8h5M12 13h5']],
+  servers: [['f', 'M3 2h18v8H3ZM3 14h18v8H3Z'], ['cut', 'M6 6h5M6 18h5'], ['s', 'M12 10v4']],
+  map: [['s', 'M6 6h12v12M6 6l12 12'], ['f', 'M2 2h8v8H2ZM15 3h6v6h-6ZM14 14h8v8h-8Z']],
   usage: [['f', 'M2 13h5v9H2ZM9.5 7h5v15h-5ZM17 2h5v20h-5Z']],
   settings: [['s', 'M2 7h20M2 17h20'], ['f', 'M8 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM16 13a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z']],
 };
@@ -185,10 +192,11 @@ function marked(text, terms) {
   for (const [a, b] of spots) { if (a < from) continue; out.push(text.slice(from, a), h('mark', {}, text.slice(a, b))); from = b; }
   return [...out, text.slice(from)];
 }
-function openText(title, about, text) {
+const openText = (title, about, text) => openBox(title, about, h('pre.code', {}, text));
+function openBox(title, about, ...inside) {
   const box = h('dialog', {'aria-label': title, onclose: () => setTimeout(() => box.remove(), 200), onclick: e => { if (e.target === box) box.close(); }},
     h('header', {}, h('div.grow', {}, h('h2.line1', {}, title), about && h('p.soft.small.line1', {}, about)), h('button.btn', {onclick: () => box.close()}, t('close'))),
-    h('div.body', {tabIndex: 0}, h('pre.code', {}, text)));
+    h('div.body', {tabIndex: 0}, ...inside));
   document.body.append(box); box.showModal();
 }
 
@@ -364,12 +372,58 @@ function editor(id, title, brain, hint) {
   return box;
 }
 
+/* ---- the picture of a project ---- */
+/** Files as blocks: linked ones pull each other close, all others push apart. The same project always gives the same picture. */
+function drawMap({nodes, edges}, go) {
+  const W = 960, H = 560, make = (tag, props) => { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(props)) el.setAttribute(k, v); return el; };
+  const at = nodes.map((n, i) => ({x: Math.cos(i * 2.4) * (30 + 24 * Math.sqrt(i)), y: Math.sin(i * 2.4) * (30 + 24 * Math.sqrt(i))}));
+  for (let step = 0; step < 300; step++) {
+    const heat = 14 * (1 - step / 300) + .4, push = at.map(p => ({x: -p.x * .012, y: -p.y * .02}));
+    for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
+      const x = at[i].x - at[j].x, y = at[i].y - at[j].y, d2 = Math.max(x * x + y * y, 25), f = 5200 / d2 / Math.sqrt(d2);
+      push[i].x += x * f; push[i].y += y * f; push[j].x -= x * f; push[j].y -= y * f;
+    }
+    for (const [a, b] of edges) { const x = at[b].x - at[a].x, y = at[b].y - at[a].y; push[a].x += x * .016; push[a].y += y * .016; push[b].x -= x * .016; push[b].y -= y * .016; }
+    at.forEach((p, i) => { const f = push[i], size = Math.hypot(f.x, f.y) || 1, go = Math.min(size * 4, heat); p.x += f.x / size * go; p.y += f.y / size * go; });
+  }
+  const span = k => [Math.min(...at.map(p => p[k])), Math.max(...at.map(p => p[k]))], [x0, x1] = span('x'), [y0, y1] = span('y');
+  at.forEach(p => { p.x = 80 + (x1 > x0 ? (p.x - x0) / (x1 - x0) : .5) * (W - 160); p.y = 40 + (y1 > y0 ? (p.y - y0) / (y1 - y0) : .5) * (H - 96); });
+  // The folder that tells the files apart: what all of them share is left out.
+  const parts = nodes.map(n => n.path.split('/').slice(0, -1)); let shared = 0;
+  while (parts.every(p => p.length > shared && p[shared] === parts[0][shared])) shared++;
+  const folder = parts.map(p => p.slice(shared, shared + 2).join('/') || '.'), count = {};
+  folder.forEach(f => { count[f] = (count[f] ?? 0) + 1; });
+  const named = Object.keys(count).sort((a, b) => count[b] - count[a] || (a < b ? -1 : 1)).slice(0, 6), colour = f => `var(--c${named.indexOf(f) + 1})`;
+  const most = Math.max(1, ...nodes.map(n => n.links)), size = nodes.map(n => 10 + 20 * Math.sqrt(n.links / most));
+  const svg = make('svg', {viewBox: `0 0 ${W} ${H}`, class: 'map', role: 'img', 'aria-label': t('map_picture', number(nodes.length))});
+  const lines = edges.map(([a, b, n]) => make('line', {x1: at[a].x, y1: at[a].y, x2: at[b].x, y2: at[b].y, 'stroke-width': Math.min(1 + n / 4, 3)}));
+  const blocks = nodes.map((n, i) => {
+    const el = make('rect', {x: at[i].x - size[i] / 2, y: at[i].y - size[i] / 2, width: size[i], height: size[i], rx: 2, stroke: '#003868', 'stroke-width': 2}), title = make('title', {});
+    el.style.fill = colour(folder[i]); title.textContent = n.path; el.append(title); el.addEventListener('click', () => go(n.path)); return el;
+  });
+  const taken = at.map((p, i) => [p.x - size[i] / 2, p.y - size[i] / 2, size[i], size[i]]), free = b => taken.every(o => b[0] + b[2] < o[0] || o[0] + o[2] < b[0] || b[1] + b[3] < o[1] || o[1] + o[3] < b[1]);
+  const labels = nodes.map((n, i) => i).sort((a, b) => nodes[b].links - nodes[a].links).map(i => {
+    const name = nodes[i].path.split('/').at(-1), wide = name.length * 6.6, box = [at[i].x - wide / 2, at[i].y + size[i] / 2 + 3, wide, 13];
+    if (box[0] < 4 || box[0] + wide > W - 4 || !free(box)) return null;
+    taken.push(box); const el = make('text', {x: at[i].x, y: box[1] + 11, 'text-anchor': 'middle'}); el.textContent = name; el.at = i; return el;
+  }).filter(Boolean);
+  svg.append(...lines, ...blocks, ...labels);
+  const mark = f => { const i = h('i'); i.style.background = colour(f); return i; };
+  return {el: svg, legend: h('ul.legend.small', {}, named.map(f => h('li', {}, mark(f), h('span', {dir: 'ltr'}, f))), named.length < Object.keys(count).length && h('li', {}, mark(''), h('span', {}, t('map_others')))),
+    choose(path) {
+      const i = nodes.findIndex(n => n.path === path), near = new Set([i]);
+      svg.classList.toggle('chosen', i >= 0);
+      edges.forEach(([a, b], n) => { const on = a === i || b === i; lines[n].classList.toggle('near', on); if (on) near.add(a).add(b); });
+      blocks.forEach((b, n) => b.classList.toggle('near', near.has(n))); labels.forEach(l => l.classList.toggle('near', near.has(l.at)));
+    }};
+}
+
 /* ---- views ---- */
 /** Each view gives {el, focus?, refresh?, save?, leave?}. `turn` tells an answer that comes too late from one that still counts. */
-const PLACES = ['general', 'chats', 'timeline', 'search', 'notes', 'ledger', 'catalog', 'usage', 'settings'];
+const PLACES = ['general', 'chats', 'timeline', 'search', 'notes', 'ledger', 'catalog', 'servers', 'map', 'usage', 'settings'];
 let place = 'general', view = {}, turn = 0, info = null, list = [];
 const search = {text: '', days: '', found: null, top: 0};
-const filter = {chats: '', catalog: '', kind: '', off: '', ledger: '', entry: ''};
+const filter = {chats: '', catalog: '', kind: '', off: '', ledger: '', entry: '', servers: '', map: ''};
 const period = {last: '', days: 7, usage: 30}; // `last` is empty for today
 let open = null; // the chat on screen: {id, tab, at, role}
 
@@ -385,6 +439,38 @@ function showGauge() {
   bar.style.transform = `scaleX(${Math.min(1, Math.max(n / 2e9, .012))})`;
   $('#gauge').replaceChildren(...[h('div.bar', {'aria-hidden': 'true'}, bar), h('span.num', {}, t('gauge', short(n), short(2e9))), info.paused && h('b', {}, t('paused')),
     !info.connected && h('button.link', {onclick: () => go('settings')}, t('connect') + ': Claude Code')].filter(Boolean));
+}
+/** Above the gauge, in every view: the update button, or how far the download is. */
+let renewing = false;
+const notesLink = () => h('button.link', {onclick: () => showNotes()}, t('update_notes'));
+function showRenewal() {
+  if (!renewing) $('#renew').replaceChildren(h('button.btn.main', {onclick: press(() => getUpdate())}, t('update')), notesLink());
+}
+/** `running`: the native side is already at it, so there is only something to watch. */
+async function getUpdate(running) {
+  if (renewing) return;
+  renewing = true;
+  const bar = h('i'), text = h('span.num', {role: 'status'}, t('working'));
+  bar.style.transform = 'scaleX(0)';
+  $('#renew').replaceChildren(text, h('div.bar', {'aria-hidden': 'true'}, bar), notesLink());
+  const follow = async () => {
+    while (renewing) {
+      const now = await ask('update_state');
+      if (!now && running) return;
+      if (now?.size) { bar.style.transform = `scaleX(${now.done / now.size})`; text.textContent = now.done < now.size ? t('update_busy', size(now.done), size(now.size)) : t('working'); }
+      await new Promise(ok => setTimeout(ok, 400));
+    }
+  };
+  try {
+    if (running) return await follow();
+    if (!await ask('update_check')) return toast(t('update_none'));
+    follow().catch(() => {});
+    await ask('update_get');
+  } finally { renewing = false; showRenewal(); hold($('#renew button')); }
+}
+function showNotes(about = `${t('f_version')}: ${version}`) {
+  const code = locale === 'tr' ? 'tr' : 'en';
+  openBox(t('update_notes'), about, ...NOTES.map(note => h('section.note', {lang: code, dir: 'ltr'}, h('h3', {}, note.version), h('ul', {}, note[code].map(one => h('li', {}, one))))));
 }
 /** Replacing a part of the page drops the focus on the body; this puts it where the reader is. */
 const hold = el => { if (document.activeElement === document.body) el?.focus({preventScroll: true}); };
@@ -575,6 +661,74 @@ const VIEWS = {
     return {el: h('div.place', {}, field('catalog', null, h('div.row.tools', {}, h('div.grow', {}, input), kind, pick([['', t('all')], ['on', t('on')], ['off', t('off')]], filter.off, v => { filter.off = v; run(); }, t('catalog')))), h('div.page', {}, out)), focus: () => { input.focus(); input.select(); }};
   },
 
+  async servers(mine) {
+    const out = h('div.entries'), had = h('section.section');
+    const input = h('input', {type: 'search', value: filter.servers, placeholder: t('servers_hint'), 'aria-label': t('servers'), spellcheck: false, oninput: () => { filter.servers = input.value; }});
+    const find = async () => {
+      const query = input.value.trim(); if (!query) return input.focus();
+      const found = await ask('servers_find', {query}); if (mine !== turn) return;
+      out.replaceChildren(found.length ? h('ul', {}, found.map(s => h('li', {}, h('button', {onclick: () => offer(s)}, h('span', {}, h('b', {}, s.name || s.origin.split('/').at(-1)), h('span.soft.small', {dir: 'ltr'}, s.origin.split('/')[0])),
+        h('span.soft.clamp', {dir: 'auto'}, s.about), h('span.soft.small.num', {}, s.problem ? t('server_not') : s.version))))) : h('p.empty', {}, t('servers_nothing')));
+    };
+    async function own() {
+      const added = await ask('servers_added'), name = id => info.apps.find(a => a.id === id)?.name ?? id;
+      had.replaceChildren(h('h2', {}, t('servers_added')), added.length ? h('ul', {}, added.map(s => h('li.row', {}, h('div.grow', {}, h('b', {}, s.name), h('p.soft.small', {}, name(s.app), ' · ', h('span', {dir: 'ltr'}, s.runs))),
+        remover(t('remove'), t('server_remove_sure'), async () => { await ask('server_remove', {app: s.app, name: s.name}); await own(); }))))
+        : h('p.soft', {}, t('servers_added_none')));
+    }
+    /** Everything that would be written is on screen before the button that writes it. */
+    function offer(s) {
+      const about = [h('p', {dir: 'auto'}, s.about), s.repository && h('p.soft.small', {dir: 'ltr'}, s.repository)];
+      if (s.problem) return openBox(s.origin, s.version, h('div.offer', {}, ...about, h('p', {}, t(s.problem))));
+      const apps = info.apps.filter(a => a.found && !(s.address && a.id === 'claude-desktop'));
+      const into = h('select', {}, apps.map(a => h('option', {value: a.id}, a.name)));
+      const keys = s.keys.map(k => [k, h('input', {type: k.secret ? 'password' : 'text', autocomplete: 'off', spellcheck: false, dir: 'ltr'})]);
+      const add = press(async () => {
+        const empty = keys.find(([k, box]) => k.required && !box.value.trim()); if (empty) { empty[1].focus(); throw new Trouble('server_key', t('server_key')); }
+        await ask('server_add', {origin: s.origin, app: into.value, shown: s.runs, keys: Object.fromEntries(keys.map(([k, box]) => [k.name, box.value.trim()]).filter(([, v]) => v))});
+        keys.forEach(([, box]) => { box.value = ''; }); form.closest('dialog').close();
+        toast(t('server_done', s.name, apps.find(a => a.id === into.value).name)); await own();
+      });
+      const form = h('form.offer', {onsubmit: e => e.preventDefault()}, ...about, h('div', {}, h('h3', {}, t(s.address ? 'server_opens' : 'server_runs')), h('code.runs', {dir: 'ltr'}, s.runs)), h('p', {}, t('server_trust')),
+        ...(apps.length ? [h('label', {}, h('b', {}, t('server_into')), into), ...keys.map(([k, box]) => h('label', {}, h('span', {}, h('b', {dir: 'ltr'}, k.name), k.required && h('span.soft.small', {}, ' ' + t('server_needed'))), k.about && h('span.soft.small', {dir: 'auto'}, k.about), box)),
+          keys.length > 0 && h('p.soft.small', {}, t('server_keys')), h('div.row', {}, h('button.btn.main', {type: 'submit', onclick: add}, t('server_add')))] : [h('p', {}, t('app_missing'))]));
+      openBox(s.origin, s.version, form);
+    }
+    await own();
+    return {el: h('div.place', {}, field('servers', t('servers_about'), h('form.row.tools', {onsubmit: e => e.preventDefault()}, h('div.grow', {}, input), h('button.btn.main', {type: 'submit', onclick: press(find)}, t('search')))), h('div.page', {}, out, had)), focus: () => { input.focus(); input.select(); }};
+  },
+
+  async map(mine) {
+    if (!list.length) await loadChats();
+    const folders = [...new Set(list.filter(c => c.cwd && !c.scratch).map(c => c.cwd))].slice(0, 12), out = h('div.map-out');
+    const input = h('input', {type: 'text', value: filter.map, placeholder: t('map_path'), 'aria-label': t('map_path'), spellcheck: false, dir: 'ltr', oninput: () => { filter.map = input.value; }});
+    const recent = () => out.replaceChildren(...(folders.length ? [h('h2', {}, t('map_recent')), h('div.entries', {}, h('ul', {}, folders.map(f => h('li', {}, h('button', {onclick: press(async () => { input.value = filter.map = f; await draw(); })}, h('span', {}, h('b', {}, project({cwd: f}))), h('span.soft.small', {dir: 'ltr'}, f))))))] : []));
+    async function draw() {
+      const folder = input.value.trim().replace(/^"|"$/g, ''); if (!folder) return input.focus();
+      const map = await ask('project_map', {folder}); if (mine !== turn) return;
+      if (!map.nodes.length) return out.replaceChildren(h('p.empty', {}, t('map_empty')));
+      const said = h('div', {'aria-live': 'polite'}), words = h('input', {type: 'search', placeholder: t('map_ask'), 'aria-label': t('map_ask'), spellcheck: false, oninput: () => soon()});
+      const picture = drawMap(map, path => { words.value = path; answer(); });
+      let asked = 0;
+      async function answer() {
+        const n = ++asked, text = words.value.trim(); picture.choose(text);
+        if (!text) return said.replaceChildren();
+        try {
+          const found = await ask('map_about', {folder, words: text}); if (n !== asked) return;
+          const side = (title, places) => places.length > 0 && h('div', {}, h('h4', {}, t(title)), places.map(p => h('button', {dir: 'ltr', onclick: () => { words.value = p.name; answer(); words.focus(); }}, p.name, p.place !== p.name && h('span.soft.small', {}, ' ' + p.place))));
+          said.replaceChildren(...(found.length ? found.map(d => h('section.section', {}, h('h3', {dir: 'ltr'}, d.name), h('p.soft.small', {dir: 'ltr'}, d.kind + ' · ' + d.place), h('div.sides', {}, side('map_uses', d.uses), side('map_used_by', d.used_by)))) : [h('p.empty', {}, t('map_none'))]));
+        } catch (e) { if (n === asked) said.replaceChildren(problem(t('failed', e.message), answer)); }
+      }
+      const soon = later(220, () => { if (mine === turn) answer(); });
+      const facts = [['map_files', map.files], ['map_lines', map.lines], ['map_definitions', map.definitions], ['map_links', map.links]];
+      out.replaceChildren(h('section.section', {}, h('h2', {}, project({cwd: map.folder})), h('dl.facts', {}, facts.map(([k, n]) => h('div', {}, h('dt.soft', {}, t(k)), h('dd', {}, number(n))))), map.cut && h('p.soft.small', {}, t('map_cut'))),
+        h('section.section', {}, h('h2', {}, t('map_picture', number(map.nodes.length))), picture.el, picture.legend), h('section.section', {}, words, said),
+        h('div.entries', {}, h('ul', {}, map.nodes.map(n => h('li', {}, h('button', {onclick: () => { words.value = n.path; answer(); words.scrollIntoView({block: 'start'}); words.focus({preventScroll: true}); }}, h('span', {}, h('b', {dir: 'ltr'}, n.path.split('/').at(-1)), h('span.soft.small', {dir: 'ltr'}, n.path.split('/').slice(0, -1).join('/'))), h('span.soft.clamp', {dir: 'ltr'}, n.defines.map(d => d.name).join(', ')), h('span.soft.small.num', {}, t('map_links') + ': ' + number(n.links))))))));
+    }
+    recent();
+    return {el: h('div.place', {}, field('map', t('map_about'), h('form.row.tools', {onsubmit: e => e.preventDefault()}, h('div.grow', {}, input), h('button.btn.main', {type: 'submit', onclick: press(draw)}, t('map_draw')))), h('div.page', {}, out)), focus: () => { input.focus(); input.select(); }};
+  },
+
   async timeline(mine) {
     const out = h('div.days'), today = () => dayOf(Date.now()), last = () => period.last || today();
     const date = h('input', {type: 'date', 'aria-label': t('date'), onchange: () => { if (date.value) choose(date.value); else date.value = last(); }});
@@ -688,29 +842,8 @@ const VIEWS = {
       skipped.replaceChildren(h('h2', {}, t('skipped')), ...(off.length ? [h('ul', {}, off.map(c => h('li.row', {}, h('span.grow.line1', {}, c.title), h('button.btn', {onclick: press(async () => { await ask('skip', {id: c.id, skip: false}); await loadChats(); skips(); })}, t('resume')))))] : [h('p.soft', {}, t('skipped_none'))]));
     }
     const renewal = h('div.section');
-    // The download goes on while another view is open, so what is shown comes from the native side.
-    async function follow() {
-      const bar = h('i'), text = h('p.soft.small.num.grow', {role: 'status'}, t('working'));
-      renewal.replaceChildren(h('h2', {}, t('updates')), text, h('div.bar', {'aria-hidden': 'true'}, bar));
-      bar.style.transform = 'scaleX(0)';
-      for (let now; (now = await ask('update_state'));) {
-        if (now.size) { bar.style.transform = `scaleX(${now.done / now.size})`; text.textContent = now.done < now.size ? t('update_busy', size(now.done), size(now.size)) : t('working'); }
-        await new Promise(ok => setTimeout(ok, 400));
-        if (!renewal.isConnected) return;
-      }
-    }
-    function updates() {
-      const button = h('button.btn.main', {onclick: press(async () => {
-        button.textContent = t('working');
-        try {
-          if (!await ask('update_check')) return toast(t('update_none'));
-          const got = ask('update_get');
-          follow().catch(() => {});
-          await got;
-        } finally { updates(); hold($('button', renewal)); }
-      })}, t('update'));
-      renewal.replaceChildren(line(t('updates'), t('updates_about'), button));
-    }
+    const updates = () => renewal.replaceChildren(line(t('updates'), t('updates_about'),
+      h('button.btn', {onclick: () => showNotes()}, t('update_notes')), h('button.btn.main', {onclick: press(() => getUpdate())}, t('update'))));
     const store = storage(line), gemini = geminiCard(line);
     const guard = h('div');
     /** Looks for secrets, then asks with the number before it hides them. */
@@ -734,11 +867,10 @@ const VIEWS = {
     }
     await Promise.all([shield(), store.fresh(), gemini.fresh()]);
     connections(); skips(); updates();
-    if (await ask('update_state')) follow().then(() => updates()).catch(() => updates());
     const tongue = h('select', {'aria-label': t('language'), onchange: async () => {
       const code = tongue.value;
       try { await ask('keep_language', {code}); } catch (e) { tongue.value = locale; return sorry(e); }
-      speak(code); showGauge(); await go('settings', () => $('#language')?.focus());
+      speak(code); showGauge(); showRenewal(); await go('settings', () => $('#language')?.focus());
     }, id: 'language'}, Object.entries(LANGUAGES).map(([code, name]) => h('option', {value: code, lang: code, selected: code === locale}, name)));
     const copy = h('button.btn', {onclick: press(async () => { copy.textContent = t('working'); try { toast(t('backup_done', await ask('backup'))); await store.fresh(); } finally { copy.textContent = t('backup'); } })}, t('backup'));
     const facts = [['f_messages', number(info.messages)], ['f_chats', number(info.chats)], ['f_agents', number(info.agents)], ['f_tokens', short(tokens(info.chars))], ['f_catalog', number(info.catalog)], ['f_size', size(info.bytes)], ['f_version', version]];
@@ -978,16 +1110,17 @@ async function begin() {
     try { drafts = JSON.parse(start.drafts || '{}') ?? {}; } catch { drafts = {}; }
     info = await ask('overview');
     clearTimeout(slow);
-    if (start.updated) toast(t('update_done'));
   } catch (e) {
     clearTimeout(slow);
     $('#view').replaceChildren(h('div.place', {role: 'alert'}, h('header.field', {}, sign('general'), h('div.lane', {}, h('h1', {}, t('no_open')))), problem(e.message, begin)));
     return;
   }
-  showGauge();
+  showGauge(); showRenewal();
+  ask('update_state').then(now => now && getUpdate(true)).catch(sorry);
   const left = Object.values(drafts).map(d => d.title).filter(Boolean);
   if (left.length) toast(t('drafts_back', left.slice(0, 3).join(', ')));
   await go(info.connected || info.messages ? 'general' : 'settings');
+  if (start.updated) showNotes(t('update_done'));
   if (!begin.running) { begin.running = true; keepUp(); }
 }
 begin();

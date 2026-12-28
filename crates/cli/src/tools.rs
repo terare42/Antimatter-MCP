@@ -18,9 +18,10 @@ use antimatter_net::directory::{self, is_safe_enough};
 use serde_json::{Map, Value, json};
 
 use crate::manage;
+use crate::more;
 use crate::say::{self, RECORDS, listing};
 
-const NAMES: [&str; 24] = [
+const NAMES: [&str; 28] = [
     "context_search",
     "context_catalog",
     "context_read",
@@ -45,6 +46,10 @@ const NAMES: [&str; 24] = [
     "skill_find",
     "skill_on",
     "skill_off",
+    "mcp_find",
+    "mcp_add",
+    "mcp_remove",
+    "project_map",
 ];
 
 pub fn exists(name: &str) -> bool {
@@ -187,7 +192,11 @@ fn spec(name: &str) -> Value {
         "skill_off" => {
             ("Switch off a skill of skill_on. Its copy stays.", json!({"slug": text("The skill")}), json!(["slug"]))
         }
-        _ => manage::spec(name).unwrap_or(("Size, place and state of the archive.", json!({}), json!([]))),
+        _ => manage::spec(name).or_else(|| more::spec(name)).unwrap_or((
+            "Size, place and state of the archive.",
+            json!({}),
+            json!([]),
+        )),
     };
     // The rest is listed by name only, and its text is loaded when it is needed.
     let always = matches!(name, "context_search" | "context_read");
@@ -208,10 +217,15 @@ fn spec(name: &str) -> Value {
             | "context_gemini"
             | "skill_on"
             | "skill_off"
+            | "mcp_add"
+            | "mcp_remove"
     );
-    let outside = matches!(name, "skill_find" | "skill_on" | "context_update" | "context_gemini");
-    let destroys =
-        matches!(name, "context_forget" | "context_trash" | "context_backup" | "context_shield" | "context_gemini");
+    let outside =
+        matches!(name, "skill_find" | "skill_on" | "mcp_find" | "mcp_add" | "context_update" | "context_gemini");
+    let destroys = matches!(
+        name,
+        "context_forget" | "context_trash" | "context_backup" | "context_shield" | "context_gemini" | "mcp_add"
+    );
     let mut notes = json!({"readOnlyHint": !writes});
     if writes || outside {
         notes["destructiveHint"] = json!(destroys);
@@ -313,7 +327,9 @@ pub fn call(store: &Store, name: &str, arguments: &Value) -> Result<String> {
         "skill_find" => skill_find(store, &args),
         "skill_on" => skill_on(store, &args),
         "skill_off" => skill_off(store, &args),
-        _ => manage::call(store, name, &args).unwrap_or_else(|| say::status(store)),
+        _ => manage::call(store, name, &args)
+            .or_else(|| more::call(store, name, &args))
+            .unwrap_or_else(|| say::status(store)),
     }
 }
 
@@ -651,8 +667,13 @@ fn forget(store: &Store, args: &Args) -> Result<String> {
     let (id, session, text) = (args.whole("id")?, args.text("session_id")?, args.text("text")?);
     if permanent && count.is_none() && text.is_none() && id.is_some() != session.is_some() {
         let what = match (id, session) {
-            (Some(id), _) => format!("Record {id} would be deleted for good, without the trash."),
-            (_, session) => format!("The chat {} would be deleted for good, without the trash.", session.unwrap_or("")),
+            (Some(id), _) => {
+                format!("Record {id} would be deleted for good, without the trash. This cannot be undone.")
+            }
+            (_, session) => format!(
+                "The chat {} would be deleted for good, without the trash. This cannot be undone.",
+                session.unwrap_or("")
+            ),
         };
         if let Some(first) = manage::unconfirmed(args, ("forget", id, session), &what)? {
             return Ok(first);

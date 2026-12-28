@@ -12,6 +12,7 @@ use ureq::{Agent, Body};
 
 pub mod directory;
 pub mod gemini;
+pub mod servers;
 pub mod update;
 
 /// No answer that is read into memory is longer than this.

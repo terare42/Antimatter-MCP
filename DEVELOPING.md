@@ -32,7 +32,7 @@ Turkish and English are in `crates/app/ui/strings.js`, the 16 others in `crates/
 
 The app looks for updates in the GitHub repository named in `crates/net/src/update.rs` and installs only files signed with the key whose public half is written there. For a fork, change both: `cargo run -p antimatter-net --example publish -- new-key <file>` makes a key pair.
 
-1. Raise `version` in `Cargo.toml`.
+1. Raise `version` in `Cargo.toml` and put what is new at the top of `crates/app/ui/notes.js`; `release.py` stops when the two versions differ.
 2. Run `python release.py --bundle --update <key file>`.
 3. Push a branch `files-v<version>` that holds only the four files in `dist/update/`, the installer and `notes.md` (its first line is the title of the release).
 4. Push the tag `v<version>`. `.github/workflows/release.yml` checks the files, attaches them to a draft and publishes it when all are there. Delete the branch afterwards.
