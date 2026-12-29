@@ -6,7 +6,7 @@
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use rusqlite::Connection;
@@ -1005,8 +1005,11 @@ fn what_was_said_again_and_again_becomes_a_rule_only_when_accepted() {
 #[test]
 fn notes_about_missing_files_and_other_numbers_are_stale() {
     let w = World::new();
-    let there = w.file("work/there.txt", "x");
-    let gone = w.dir.path().join("work").join("gone.txt");
+    w.file("work/there.txt", "x");
+    // The short form of a name on Windows ("RUNNER~1") counts as a placeholder, so the full one is used.
+    let work = w.dir.path().join("work").canonicalize().unwrap();
+    let work = Path::new(work.to_str().unwrap().trim_start_matches(r"\\?\")).to_owned();
+    let (there, gone) = (work.join("there.txt"), work.join("gone.txt"));
     let note = |text: &str| w.store.save_note("", text, false).unwrap();
     note(&format!("The plan is in {} for now", there.display()));
     note(&format!("The list is in {} for now", gone.display()));
