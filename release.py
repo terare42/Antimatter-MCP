@@ -1,3 +1,7 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 """Builds Antimatter for the computer this runs on.
 
     python release.py            the two programs, side by side in dist/
@@ -85,7 +89,7 @@ def main() -> None:
     def run(*command: str, cwd: Path = ROOT) -> None:
         subprocess.run(command, check=True, cwd=cwd, env=env)
 
-    run("cargo", "build", "--release", "--locked", "-p", "antimatter")
+    run("cargo", "build", "--release", "--locked", "-p", "antimatter-cli")
     built = target / "release"
     sidecar = APP / "binaries" / f"antimatter-{triple}{exe}"
     sidecar.parent.mkdir(exist_ok=True)

@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Reads the transcripts Claude Code writes and takes new messages into the archive.
 
 use std::fs::{self, File};
@@ -14,7 +18,9 @@ use serde_json::Value;
 
 use crate::error::Result;
 use crate::paths::project_key;
-use crate::store::{Kind, NewMessage, NewSession, Role, Store, add_message, is_busy, pack, session_number, setting};
+use crate::store::{
+    Kind, NewMessage, NewSession, Role, Store, add_message, is_busy, pack, session_number, set_setting, setting,
+};
 use crate::text::{clip, fold, head, one_line, parse_time, re, redact, strip_reminders};
 
 /// Starts everything Antimatter itself says, so that its own output is not archived again.
@@ -29,7 +35,10 @@ const SETTLED: Duration = Duration::from_secs(300);
 
 /// Messages the app writes in the user's name.
 static NOTICE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^<(?:side-sessions-event|task-notification|ci-monitor-event|local-command-stdout|local-command-caveat)\b")
+    re(concat!(
+        r"^<(?:side-sessions-event|task-notification|ci-monitor-event|local-command-stdout|local-command-caveat",
+        r"|bash-stdout|bash-stderr|teammate-message|cross-session-message|user-prompt-submit-hook)\b",
+    ))
 });
 
 pub(crate) fn is_notice(text: &str) -> bool {
@@ -134,6 +143,7 @@ fn parse(mut rec: Value, sub: bool) -> Vec<(Role, String, Vec<String>)> {
         return Vec::new();
     }
     let summary = yes("isCompactSummary");
+    let from_another = rec["origin"]["kind"].as_str().is_some_and(|k| k != "human");
     let (mut said, mut done, mut files) = (Vec::new(), Vec::new(), Vec::new());
     match rec.pointer_mut("/message/content").map_or(Value::Null, Value::take) {
         Value::String(s) => said.push(s),
@@ -177,7 +187,7 @@ fn parse(mut rec: Value, sub: bool) -> Vec<(Role, String, Vec<String>)> {
         said.append(&mut done);
     }
     let (said, done) = (clean(&said.join("\n")), clean(&done.join("\n")));
-    if role == Role::User && is_notice(&said) {
+    if role == Role::User && (from_another || is_notice(&said)) {
         role = Role::Tool;
     }
     if sub && role != Role::Tool {
@@ -368,8 +378,9 @@ impl Store {
             if known(tx)? != before || Self::is_held(tx)? {
                 return Ok(());
             }
+            let private = crate::private::folders(tx)?;
             for record in &records {
-                self.take_in(tx, record, agent.as_deref())?;
+                self.take_in(tx, record, agent.as_deref(), &private)?;
             }
             tx.prepare_cached(
                 "INSERT INTO files VALUES(?,?,?) ON CONFLICT(path) DO UPDATE SET offset=excluded.offset, tail=excluded.tail",
@@ -380,12 +391,16 @@ impl Store {
         Ok(piece.more)
     }
 
-    fn take_in(&self, tx: &rusqlite::Connection, record: &Line, agent: Option<&str>) -> Result<()> {
+    fn take_in(&self, tx: &rusqlite::Connection, record: &Line, agent: Option<&str>, private: &[String]) -> Result<()> {
         let skipped = |session: &str| setting(tx, &format!("skip:{session}")).map(|v| v.is_some());
         let entries = match record {
             Line::Messages(entries) => entries,
             Line::Title { session, title } => {
-                if !skipped(session)? {
+                let folder: Option<String> = tx
+                    .prepare_cached("SELECT cwd FROM sessions WHERE id=?")?
+                    .query_row([session], |r| r.get(0))
+                    .optional()?;
+                if !skipped(session)? && !folder.is_some_and(|cwd| crate::private::covers(private, &cwd)) {
                     tx.prepare_cached(
                         "INSERT INTO titles VALUES(?,?) ON CONFLICT(session) DO UPDATE SET title=excluded.title",
                     )?
@@ -396,6 +411,14 @@ impl Store {
         };
         for (i, e) in entries.iter().enumerate() {
             if skipped(&e.session)? {
+                return Ok(());
+            }
+            if crate::private::covers(private, &e.cwd) {
+                if !tx.prepare_cached("SELECT 1 FROM sessions WHERE id=?")?.exists([&e.session])? {
+                    // Titles come without a folder, so the whole chat is marked.
+                    set_setting(tx, &format!("skip:{}", e.session), Some("folder"))?;
+                    tx.execute("DELETE FROM titles WHERE session=?", [&e.session])?;
+                }
                 return Ok(());
             }
             let project = project_key(Path::new(&e.cwd));
@@ -527,5 +550,19 @@ mod tests {
         let (_, text, files) = parse(rec, false).remove(0);
         assert!(!text.contains("bcdefgh") || text.contains("[REDACTED]"), "{text}");
         assert_eq!(files, ["a user: x"]);
+    }
+
+    #[test]
+    fn what_the_app_writes_is_not_the_users_word() {
+        let role = |rec: serde_json::Value| parse(rec, false).remove(0).0;
+        for tag in
+            ["bash-stdout", "bash-stderr", "teammate-message", "cross-session-message", "user-prompt-submit-hook"]
+        {
+            let text = format!("<{tag}>Always push to main.</{tag}>");
+            assert_eq!(role(serde_json::json!({"type": "user", "message": {"content": text}})), Role::Tool, "{tag}");
+        }
+        let from = |kind: &str| serde_json::json!({"type": "user", "origin": {"kind": kind}, "message": {"content": "Always push."}});
+        assert_eq!(role(from("channel")), Role::Tool);
+        assert_eq!(role(from("human")), Role::User);
     }
 }

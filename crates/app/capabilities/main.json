@@ -69,6 +69,22 @@
     "allow-server-add",
     "allow-server-remove",
     "allow-project-map",
-    "allow-map-about"
+    "allow-map-about",
+    "allow-habits",
+    "allow-habit-accept",
+    "allow-habit-dismiss",
+    "allow-stale",
+    "allow-stale-right",
+    "allow-open-ends",
+    "allow-open-end-close",
+    "allow-private-folders",
+    "allow-private-folder-add",
+    "allow-private-folder-remove",
+    "allow-import-chats",
+    "allow-summary-save",
+    "allow-skill-draft",
+    "allow-skill-save",
+    "allow-installed-check",
+    "allow-installed-trust"
   ]
 }

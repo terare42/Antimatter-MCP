@@ -10,7 +10,7 @@ Skills added this way are kept in `~/.antimatter/skills/`, apart from the user's
 If the tools are not listed, load them first with ToolSearch: `select:mcp__Antimatter__context_catalog,mcp__Antimatter__skill_find,mcp__Antimatter__skill_on,mcp__Antimatter__skill_off`
 
 1. **Look at home first.** Search `context_catalog` for the task. A skill the user already has, or one added earlier (kind `added-skill`), comes before a new one.
-2. **Search the directory.** `skill_find` with 1-3 general English words for the subject, such as `rust testing`. The words go to a public website: never put in names, client or case details, project names, file contents or anything else about the user. If the subject cannot be named without such details, do not search.
+2. **Search the directory.** `skill_find` with 2-4 general English words for the subject, such as `rust testing`. The words go to a public website: never put in names, client or case details, project names, file contents or anything else about the user. If the subject cannot be named without such details, do not search.
 3. **Choose one.** It has to fit the task itself, not only share a word with it. Between equals take the better grade, then the more popular one. If nothing fits, say so and work without.
 4. **Switch it on.** `skill_on` downloads it if needed and gives back its text. Tell the user in one line what was added: name, author and grade.
 5. **Do the work with it.** Read its other files only when its text calls for them.

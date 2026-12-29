@@ -19,11 +19,20 @@ Memória permanente para o Claude Code. O Antimatter guarda todas as conversas n
 - **Compactar e excluir.** Saídas longas de ferramentas podem ser encurtadas. O que você exclui vai para a lixeira, e antes de tudo ser excluído é feito um backup.
 - **Gemini.** O Claude pode fazer perguntas ao Gemini, enviar arquivos e trazer os arquivos que ele criar. Você faz login com a sua própria conta do Google ou usa a sua própria chave de API.
 - **Encontrar skills.** `/antimatter-find-skilld` procura uma skill adequada em skillsdirectory.com, usa-a e a desativa de novo.
-- **Aplicativo de desktop.** Leia, pesquise, corrija e exclua o que o Claude lembra, em 18 idiomas. O próprio Claude pode usar as mesmas funções, por meio de 24 ferramentas.
+- **Aplicativo de desktop.** Leia, pesquise, corrija e exclua o que o Claude lembra, em 18 idiomas. O próprio Claude pode usar as mesmas funções, por meio de 35 ferramentas.
 
 ## O que ele não faz
 
-A janela de contexto do modelo não aumenta. O Antimatter guarda o texto fora da janela, e o Claude traz de volta as partes de que precisa. "2 bilhões de tokens" é o tamanho de arquivo para o qual ele foi feito, não algo que o modelo vê de uma só vez.
+A janela de contexto do modelo não aumenta. O Antimatter guarda o texto fora da janela, e o Claude traz de volta as partes de que precisa. "3 bilhões de tokens" é o tamanho de arquivo para o qual ele foi feito, não algo que o modelo vê de uma só vez.
+
+## Novidades da versão 2.2
+
+- **Freio de erros.** O Claude é avisado antes de executar de novo um comando que já falhou, e vê a solução, se houver.
+- **Manutenção.** Sugere uma regra quando você repete a mesma correção, reúne o trabalho que ficou em aberto e mostra notas sobre arquivos excluídos ou notas que se contradizem. Nada muda até você aprovar.
+- **Pastas e conversas privadas.** O que você escolher deixa de ser arquivado a partir de então.
+- **Verificação antes de instalar.** Skills e servidores MCP são analisados em busca de conteúdo suspeito, e você é avisado quando um instalado muda. A análise não consegue detectar todos os perigos.
+- **Importação.** Traz as conversas que você baixou do ChatGPT, do claude.ai e do Gemini.
+- **Skill a partir de uma conversa, e um resumo da semana** em uma única página que você pode compartilhar.
 
 ## Novidades da versão 2
 
@@ -36,12 +45,12 @@ A janela de contexto do modelo não aumenta. O Antimatter guarda o texto fora da
 
 ## Instalação
 
-1. Baixe `Antimatter_2.1.1_x64-setup.exe` em [Releases](https://github.com/terare42/Antimatter-MCP/releases) e execute-o.
+1. Baixe `Antimatter_2.2.0_x64-setup.exe` em [Releases](https://github.com/terare42/Antimatter-MCP/releases) e execute-o.
 2. Inicie uma nova sessão do Claude Code.
 
 É só isso: o instalador conecta todos os aplicativos compatíveis que encontrar. O instalador não é assinado com um certificado pago, por isso o Windows pode mostrar um aviso.
 
-A versão 2.1.1 foi compilada e testada no Windows 11. O código também foi escrito para macOS e Linux, mas ainda não foi executado neles.
+A versão 2.2.0 foi feita para o Windows 11. No Linux os testes passam, mas o aplicativo ainda não foi usado lá. O código também foi escrito para macOS e não foi executado nele. Nos dois casos, você precisa compilá-lo por conta própria.
 
 ## O que muda no seu computador
 
@@ -49,7 +58,7 @@ A versão 2.1.1 foi compilada e testada no Windows 11. O código também foi esc
 |---|---|
 | `~/.antimatter/` | o arquivo, os backups e o programa |
 | `~/.claude.json` | um servidor MCP, `Antimatter` |
-| `~/.claude/settings.json` | quatro hooks: início da sessão, cada mensagem, ferramentas que falharam, compactação |
+| `~/.claude/settings.json` | cinco hooks: início da sessão, cada mensagem, antes de cada comando, ferramentas que falharam, compactação |
 | `~/.claude/skills/` | duas skills: `antimatter` e `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | um bloco marcado que diz ao Claude para usar esta memória |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | um servidor MCP em cada um, se o aplicativo estiver instalado |
@@ -103,4 +112,4 @@ O resultado fica em `dist/`. Mais informações para desenvolvedores: [DEVELOPIN
 
 ## Licença
 
-Apache-2.0. Veja [LICENSE](../LICENSE).
+MPL-2.0. Veja [LICENSE](../LICENSE).

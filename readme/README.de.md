@@ -19,11 +19,20 @@ Dauerhaftes Gedächtnis für Claude Code. Antimatter bewahrt jedes Gespräch in 
 - **Komprimieren und löschen.** Lange Tool-Ausgaben lassen sich kürzen. Was du löschst, kommt in den Papierkorb, und bevor alles gelöscht wird, wird ein Backup erstellt.
 - **Gemini.** Claude kann Gemini fragen, ihm Dateien schicken und die Dateien zurückholen, die es erstellt. Du meldest dich mit deinem eigenen Google-Konto an oder verwendest deinen eigenen API-Schlüssel.
 - **Skills finden.** `/antimatter-find-skilld` sucht auf skillsdirectory.com nach einem passenden Skill, verwendet ihn und schaltet ihn wieder aus.
-- **Desktop-App.** Lies, durchsuche, korrigiere und lösche, woran sich Claude erinnert, in 18 Sprachen. Claude kann dieselben Funktionen selbst nutzen, über 24 Tools.
+- **Desktop-App.** Lies, durchsuche, korrigiere und lösche, woran sich Claude erinnert, in 18 Sprachen. Claude kann dieselben Funktionen selbst nutzen, über 35 Tools.
 
 ## Was es nicht tut
 
-Das Kontextfenster des Modells wird nicht größer. Antimatter speichert Text außerhalb des Fensters, und Claude holt die Teile zurück, die es braucht. „2 Milliarden Tokens“ ist die Archivgröße, für die es ausgelegt ist, nicht etwas, das das Modell auf einmal sieht.
+Das Kontextfenster des Modells wird nicht größer. Antimatter speichert Text außerhalb des Fensters, und Claude holt die Teile zurück, die es braucht. „3 Milliarden Tokens“ ist die Archivgröße, für die es ausgelegt ist, nicht etwas, das das Modell auf einmal sieht.
+
+## Neu in Version 2.2
+
+- **Fehlerbremse.** Claude wird gewarnt, bevor es einen Befehl erneut ausführt, der früher fehlgeschlagen ist, und sieht die Lösung, falls es eine gibt.
+- **Pflege.** Schlägt eine Regel vor, wenn du immer wieder dasselbe korrigierst, sammelt liegen gebliebene Arbeit und zeigt Notizen über gelöschte Dateien oder Notizen, die einander widersprechen. Nichts ändert sich, bevor du zustimmst.
+- **Private Ordner und Chats.** Was du auswählst, wird von da an nicht mehr archiviert.
+- **Prüfung vor der Installation.** Skills und MCP-Server werden auf verdächtige Inhalte durchsucht, und du erfährst, wenn sich ein installierter ändert. Die Prüfung kann nicht jede Gefahr erkennen.
+- **Import.** Holt die Chats herein, die du von ChatGPT, claude.ai und Gemini heruntergeladen hast.
+- **Skill aus einem Chat und eine Wochenübersicht** als eine Seite, die du teilen kannst.
 
 ## Neu in Version 2
 
@@ -36,12 +45,12 @@ Das Kontextfenster des Modells wird nicht größer. Antimatter speichert Text au
 
 ## Installation
 
-1. Lade `Antimatter_2.1.1_x64-setup.exe` von [Releases](https://github.com/terare42/Antimatter-MCP/releases) herunter und führe die Datei aus.
+1. Lade `Antimatter_2.2.0_x64-setup.exe` von [Releases](https://github.com/terare42/Antimatter-MCP/releases) herunter und führe die Datei aus.
 2. Starte eine neue Claude-Code-Sitzung.
 
 Das ist alles: Das Installationsprogramm verbindet jede unterstützte App, die es findet. Es ist nicht mit einem kostenpflichtigen Zertifikat signiert, deshalb zeigt Windows möglicherweise eine Warnung an.
 
-Version 2.1.1 wurde unter Windows 11 gebaut und ausprobiert. Der Code ist auch für macOS und Linux geschrieben, wurde dort aber noch nicht ausgeführt.
+Version 2.2.0 ist für Windows 11 gemacht. Unter Linux laufen die Tests durch, aber die App wurde dort noch nicht benutzt. Der Code ist auch für macOS geschrieben und wurde dort nicht ausgeführt. Für beide musst du sie selbst bauen.
 
 ## Was auf deinem Computer geändert wird
 
@@ -49,7 +58,7 @@ Version 2.1.1 wurde unter Windows 11 gebaut und ausprobiert. Der Code ist auch f
 |---|---|
 | `~/.antimatter/` | das Archiv, die Backups und das Programm |
 | `~/.claude.json` | ein MCP-Server, `Antimatter` |
-| `~/.claude/settings.json` | vier Hooks: Sitzungsstart, jede Nachricht, fehlgeschlagene Tools, Komprimieren |
+| `~/.claude/settings.json` | fünf Hooks: Sitzungsstart, jede Nachricht, vor jedem Befehl, fehlgeschlagene Tools, Komprimieren |
 | `~/.claude/skills/` | zwei Skills: `antimatter` und `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | ein markierter Block, der Claude anweist, dieses Gedächtnis zu nutzen |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | je ein MCP-Server, wenn die App installiert ist |
@@ -103,4 +112,4 @@ Das Ergebnis liegt in `dist/`. Mehr für Entwickler (auf Englisch): [DEVELOPING.
 
 ## Lizenz
 
-Apache-2.0. Siehe [LICENSE](../LICENSE).
+MPL-2.0. Siehe [LICENSE](../LICENSE).

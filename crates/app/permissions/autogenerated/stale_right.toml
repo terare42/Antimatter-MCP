@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stale-right"
+description = "Enables the stale_right command without any pre-configured scope."
+commands.allow = ["stale_right"]
+
+[[permission]]
+identifier = "deny-stale-right"
+description = "Denies the stale_right command without any pre-configured scope."
+commands.deny = ["stale_right"]

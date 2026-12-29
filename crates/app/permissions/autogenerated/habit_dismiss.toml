@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-habit-dismiss"
+description = "Enables the habit_dismiss command without any pre-configured scope."
+commands.allow = ["habit_dismiss"]
+
+[[permission]]
+identifier = "deny-habit-dismiss"
+description = "Denies the habit_dismiss command without any pre-configured scope."
+commands.deny = ["habit_dismiss"]

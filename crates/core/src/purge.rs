@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Deleting everything that contains a given text: a leaked key, a name, an address.
 
 use std::sync::atomic::{AtomicI64, Ordering};
@@ -218,6 +222,9 @@ impl Store {
             }
             for n in &found.entries {
                 tx.execute("UPDATE trash SET title='' WHERE n=?", [n])?;
+            }
+            for key in keys::<i64>(tx, "SELECT key, error FROM failures", &|t| find.is_match(t))? {
+                tx.execute("DELETE FROM failures WHERE key=?", [key])?;
             }
             settle(tx)?;
             Ok(found.count())

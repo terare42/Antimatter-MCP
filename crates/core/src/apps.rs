@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Lets other AI apps use the archive: each keeps a list of MCP servers in a settings file of its own.
 
 use std::path::{Path, PathBuf};
@@ -414,6 +418,26 @@ pub(crate) mod tests {
             let after = SettingsFile::read(&file).unwrap();
             assert!(starts(&after, app).unwrap().is_none());
             assert!(after.text().unwrap().contains("other"));
+        }
+    }
+
+    #[test]
+    fn a_config_written_in_any_way_stays_valid() {
+        let folder = tempfile::tempdir().unwrap();
+        let (paths, program) = computer(folder.path());
+        let file = App::Codex.file(&paths);
+        for before in [
+            "mcp_servers.other.command = \"y\"\nmodel = \"x\"\n",
+            "mcp_servers = { other = { command = \"y\" } }\nmodel = \"x\"\n",
+            "\u{feff}model = \"x\"\n[mcp_servers]\nother = { command = \"y\" }\n[a]\nb = 1\n",
+        ] {
+            fs::write(&file, before).unwrap();
+            connect(&paths, App::Codex, &program).unwrap();
+            let after = fs::read_to_string(&file).unwrap();
+            let read: DocumentMut = after.trim_start_matches('\u{feff}').parse().unwrap();
+            assert_eq!(read["model"].as_str(), Some("x"), "{after}");
+            assert_eq!(read["mcp_servers"]["other"]["command"].as_str(), Some("y"), "{after}");
+            assert!(connected(&paths, App::Codex), "{after}");
         }
     }
 

@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The user's skills, agents, commands, rules, MCP servers and plugins, whether switched on or off.
 //!
 //! Of servers only the name and the kind are kept: their commands and addresses can carry keys.

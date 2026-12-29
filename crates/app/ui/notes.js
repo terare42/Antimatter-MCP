@@ -1,5 +1,28 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 /* What is new, newest first. The first entry is the version in Cargo.toml when a release is made (release.py checks it). Languages without their own text show English. */
 const NOTES = [
+  {version: '2.2.0',
+    tr: ['Arama eş anlamlıları da bulur: “araba” yazınca “otomobil” geçen sohbetler de gelir. Türkçe ve İngilizce sık kullanılan sözcükleri kapsar.',
+      'Bakım sayfası: aynı düzeltmeyi tekrar tekrar yaptıysan kural önerir, yarım kalan işleri toplar, silinmiş dosyayı anlatan ya da birbiriyle çelişen notları gösterir. Sen onaylamadan hiçbiri değişmez.',
+      'Hata freni: Claude daha önce hata vermiş bir komutu yeniden çalıştırmadan önce uyarılır, varsa çözümü de görür.',
+      'Gizli klasörler ve gizli sohbet: seçtiklerin bundan sonra arşive yazılmaz.',
+      'Denetim: skill ve MCP sunucuları kurulmadan önce şüpheli içerik için taranır; kurduktan sonra değişen de haber verilir. Tarama her tehlikeyi yakalayamaz.',
+      'ChatGPT, claude.ai ve Gemini’den indirdiğin sohbetleri içeri alabilirsin.',
+      'Bir sohbetten skill yapabilir, haftanın özetini tek sayfa olarak kaydedebilirsin.',
+      'Ayarları değiştirmek, bağlantıyı kesmek, eski yedeğe dönmek ve arşivi temizlemek, sohbetten istendiğinde artık onay numarası ister. Gizli klasör işaretini kaldırmak istemez.',
+      'Lisans Mozilla Public License 2.0 oldu. 2.1.1 ve öncesi Apache-2.0 ile kalır.'],
+    en: ['Search also finds words of the same meaning: “car” brings chats that say “automobile” too. It covers common Turkish and English words.',
+      'Upkeep page: suggests a rule when you keep making the same correction, collects work left open, and shows notes about deleted files or notes that contradict each other. Nothing changes until you approve it.',
+      'Error brake: Claude is warned before it runs a command again that failed earlier, and sees the solution if there is one.',
+      'Private folders and private chats: what you choose is no longer written to the archive from then on.',
+      'Check: skills and MCP servers are scanned for suspicious content before they are installed, and you are told when one changes afterwards. The scan cannot catch every danger.',
+      'You can import chats that you downloaded from ChatGPT, claude.ai and Gemini.',
+      'You can make a skill from a chat and save a summary of the week as one page.',
+      'Changing settings, disconnecting, going back to a backup and cleaning the archive now need a confirmation number when asked for in a chat. Lifting the mark of a private folder does not.',
+      'The licence is now the Mozilla Public License 2.0. Versions up to 2.1.1 stay under Apache-2.0.']},
   {version: '2.1.1',
     tr: ['Güvenlik sürümü: programa kendimiz saldırdık, bulduğumuz açıkları kapattık. Bu sürüme geçmeni öneririz.',
       'Parola ve anahtarların çok daha fazla biçimi arşive yazılmadan önce gizleniyor. Kısa parolalar hâlâ gözden kaçabilir.',

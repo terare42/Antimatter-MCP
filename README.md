@@ -19,11 +19,20 @@ Permanent memory for Claude Code. Antimatter keeps every conversation in one arc
 - **Compress and delete.** Long tool output can be shortened. What you delete goes to the trash, and before everything is deleted a backup is made.
 - **Gemini.** Claude can ask Gemini, send it files and bring back the files it makes. You sign in with your own Google account or use your own API key.
 - **Find skills.** `/antimatter-find-skilld` looks for a fitting skill on skillsdirectory.com, uses it and switches it off again.
-- **Desktop app.** Read, search, correct and delete what Claude remembers, in 18 languages. Claude can use the same functions itself, through 24 tools.
+- **Desktop app.** Read, search, correct and delete what Claude remembers, in 18 languages. Claude can use the same functions itself, through 35 tools.
 
 ## What it does not do
 
-The model's context window does not grow. Antimatter stores text outside the window, and Claude brings back the parts it needs. "2 billion tokens" is the size of archive it is built for, not something the model sees at once.
+The model's context window does not grow. Antimatter stores text outside the window, and Claude brings back the parts it needs. "3 billion tokens" is the size of archive it is built for, not something the model sees at once.
+
+## New in version 2.2
+
+- **Error brake.** Claude is warned before it runs a command again that failed earlier, and sees the solution if there is one.
+- **Upkeep.** Suggests a rule when you keep making the same correction, collects work left open, and shows notes about deleted files or notes that contradict each other. Nothing changes until you approve it.
+- **Private folders and chats.** What you choose is not archived from then on.
+- **Check before installing.** Skills and MCP servers are scanned for suspicious content, and you are told when an installed one changes. The scan cannot catch every danger.
+- **Import.** Brings in the chats you downloaded from ChatGPT, claude.ai and Gemini.
+- **Skill from a chat, and a summary of the week** as one page that you can share.
 
 ## New in version 2
 
@@ -36,12 +45,12 @@ The model's context window does not grow. Antimatter stores text outside the win
 
 ## Install
 
-1. Download `Antimatter_2.1.1_x64-setup.exe` from [Releases](https://github.com/terare42/Antimatter-MCP/releases) and run it.
+1. Download `Antimatter_2.2.0_x64-setup.exe` from [Releases](https://github.com/terare42/Antimatter-MCP/releases) and run it.
 2. Start a new Claude Code session.
 
 That is all: the installer connects every supported app it finds. The installer is not signed with a paid certificate, so Windows may show a warning.
 
-Version 2.1.1 was built and tried on Windows 11. The code is written for macOS and Linux too, but it has not been run there yet.
+Version 2.2.0 is made for Windows 11. On Linux the tests pass, but the app has not been used there yet. The code is written for macOS too and has not been run there. For both you have to build it yourself.
 
 ## What gets changed on your computer
 
@@ -49,7 +58,7 @@ Version 2.1.1 was built and tried on Windows 11. The code is written for macOS a
 |---|---|
 | `~/.antimatter/` | the archive, backups and the program |
 | `~/.claude.json` | one MCP server, `Antimatter` |
-| `~/.claude/settings.json` | four hooks: session start, each message, failed tools, compaction |
+| `~/.claude/settings.json` | five hooks: session start, each message, before a command, failed tools, compaction |
 | `~/.claude/skills/` | two skills: `antimatter` and `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | one marked block that tells Claude to use this memory |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | one MCP server each, if the app is installed |
@@ -103,4 +112,4 @@ The result is in `dist/`. More for developers: [DEVELOPING.md](DEVELOPING.md).
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE).
+MPL-2.0. See [LICENSE](LICENSE).

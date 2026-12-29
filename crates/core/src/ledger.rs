@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Lessons from errors and decisions with their reasons. Each is a note with labelled lines, so that
 //! it is searched, changed and deleted like one; the table `ledger` adds what a note cannot say.
 
@@ -86,7 +90,7 @@ pub enum Decided {
 }
 
 /// The words that tell what a text is about, without their endings.
-fn topic(text: &str) -> HashSet<String> {
+pub(crate) fn topic(text: &str) -> HashSet<String> {
     let low = fold(head(text, 6000));
     low.split(|c: char| !c.is_alphanumeric())
         .filter(|w| w.chars().count() > 2 && !w.bytes().all(|b| b.is_ascii_digit()))

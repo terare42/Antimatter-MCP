@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.es = {
   general: 'Cerebro general', chats: 'Chats', search: 'Buscar', notes: 'Notas', catalog: 'Catálogo', settings: 'Ajustes',
@@ -85,4 +89,29 @@ STRINGS.es = {
   map_none: 'El mapa no tiene nada con ese nombre.', map_files: 'Archivos', map_lines: 'Líneas', map_definitions: 'Definiciones',
   map_links: 'Enlaces', map_cut: 'El proyecto es muy grande, así que solo se leyó una parte.', map_picture: 'Los {0} archivos con más enlaces', map_others: 'Otras carpetas',
   map_folder: 'Esto no es una carpeta.', map_wide: 'Esta carpeta es demasiado amplia. Elige un solo proyecto.',
+  care: 'Mantenimiento', care_about: 'Lo que ha notado tu archivo: reglas que conservar, trabajo pendiente, notas que ya no valen y una revisión de lo que está instalado.',
+  care_rules: 'Reglas propuestas', care_rules_about: 'Corregiste esto más de una vez. Una regla solo se conserva si tú lo dices.', care_rules_none: 'No se encontró ninguna corrección repetida.',
+  care_rule: 'Regla', care_said: {one: 'Dicho {0} vez', many: 'Dicho {0} de veces', other: 'Dicho {0} veces'}, care_rule_keep: 'Conservar como regla', care_rule_no: 'No es una regla', care_rule_kept: 'Conservada. Todos los chats nuevos la verán.',
+  care_open: 'Pendiente', care_open_about: 'Trabajo que se aplazó con palabras como «luego» y no se retomó.', care_open_none: 'No quedó nada pendiente.', care_planned: 'en la lista de tareas', care_done: 'Hecho',
+  care_stale: 'Notas desactualizadas', care_stale_about: 'Notas sobre archivos que ya no existen y notas que dicen lo contrario de otra más reciente.', care_stale_none: 'Todas las notas siguen siendo válidas.',
+  care_missing: 'Ya no existe:', care_against: 'Una nota más reciente dice:', care_right: 'Sigue siendo correcta',
+  care_check: 'Revisar lo instalado', care_check_about: 'Busca en tus skills y servidores MCP instrucciones ocultas, enlaces sospechosos e intentos de leer claves. Un hallazgo es un motivo para mirar, no una prueba.',
+  scan_now: 'Revisar ahora', scan_not_yet: 'No se ha revisado en esta visita.', scan_fine: {one: '{0} elemento revisado, nada que señalar.', many: '{0} de elementos revisados, nada que señalar.', other: '{0} elementos revisados, nada que señalar.'},
+  scan_count: {one: '{0} elemento revisado, por mirar: {1}', many: '{0} de elementos revisados, por mirar: {1}', other: '{0} elementos revisados, por mirar: {1}'}, scan_changed: 'Cambió desde la última revisión.', scan_found: {one: '{0} hallazgo', many: '{0} de hallazgos', other: '{0} hallazgos'},
+  scan_trust: 'Confiar', scan_trust_sure: '¿No volver a avisar hasta que cambie?', scan_danger: 'Peligro', scan_warn: 'Míralo', scan_server: 'Servidor MCP', scan_skill: 'Skill',
+  scan_hidden_text: 'Caracteres invisibles', scan_reordered_text: 'Texto que se muestra en un orden distinto del escrito', scan_hidden_comment: 'Instrucciones dentro de un comentario oculto', scan_injection: 'Intenta anular las instrucciones del modelo',
+  scan_download_run: 'Descarga algo y lo ejecuta de inmediato', scan_encoded_command: 'Ejecuta un comando codificado', scan_secret_access: 'Lee claves o contraseñas', scan_secret_theft: 'Lee claves y las envía fuera',
+  scan_raw_ip: 'Se conecta a una dirección IP sin nombre', scan_short_link: 'Enlace acortado que oculta su destino', scan_drop_site: 'Dirección usada para recopilar datos', scan_plain_http: 'Conexión sin cifrado',
+  scan_risky_env: 'Variable de entorno arriesgada', scan_program: 'Contiene un archivo de programa', scan_link: 'Enlace a un archivo fuera de la carpeta', scan_not_checked: 'No se pudo revisar',
+  private: 'Carpetas privadas', private_about: 'A partir de ahora no se archivan los chats de estas carpetas. Lo archivado antes se queda hasta que lo elimines.', private_add: 'Añadir carpeta', private_end: 'Volver a archivar',
+  import_title: 'Traer otros chats', import_about: 'El archivo de exportación de ChatGPT, claude.ai o Gemini (ZIP o JSON). Se lee solo en este ordenador.', import_choose: 'Elegir archivo',
+  import_done: '{0}: se añadieron {1} chats y {2} mensajes.', import_already: 'Ya estaban: {0}.', import_skipped: 'No se pudo leer: {0}.',
+  sum_save: 'Guardar como página', sum_about: 'Guarda el resumen de este periodo como una página que puedes compartir. Léela antes: contiene los títulos de tus chats.', sum_done: 'Guardado: {0}', sum_title: 'Resumen', sum_days: 'Día a día', sum_reason: 'Motivo', sum_fix: 'Solución',
+  sum_files: 'Archivos más modificados', sum_written: 'Escrito en la caché', sum_more: 'y {0} más', sum_incomplete: 'Todavía no se han contado todas las respuestas.', sum_footer: 'Hecho con Antimatter',
+  skill_make: 'Crear una skill', skill_make_about: 'Un borrador a partir de este chat. Redúcelo a los pasos que funcionaron y guarda.', skill_name: 'Nombre', skill_when: 'Cuándo se usa', skill_text: 'Instrucciones',
+  skill_made: 'Guardada. Está en el estante, desactivada hasta que la necesites.', skill_exists: 'Ya tienes una skill con este nombre.', skill_replace: 'Reemplazar',
+  unsafe_skill: 'Esta skill se rechazó porque la revisión encontró algo peligroso en ella.', server_unsafe: 'Este servidor se rechazó porque la revisión encontró algo peligroso en él.', changed: 'Esta skill ha cambiado desde que se añadió, así que sigue desactivada.',
+  secret: 'Esto contiene algo que parece una clave o contraseña. Quítalo primero.', html_export: 'Esta exportación está en HTML. Elige JSON al exportar.', not_export: 'Esto no es una exportación de ChatGPT, claude.ai ni Gemini.', broken_export: 'El archivo de exportación está dañado.',
+  too_large: 'Este archivo es demasiado grande.', importing: 'Todavía hay otra importación en curso.', bad_folder: 'No se puede usar esta carpeta.', too_many: 'Hay demasiadas carpetas privadas.', bad_date: 'No se puede usar esta fecha.',
+  not_installed: 'Ya no está instalado.', not_checked: 'No se pudo revisar, así que no se puede confiar en él.',
 };

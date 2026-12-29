@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.pl = {
   general: 'Mózg ogólny', chats: 'Czaty', search: 'Szukaj', notes: 'Notatki', catalog: 'Katalog', settings: 'Ustawienia',
@@ -82,4 +86,29 @@ STRINGS.pl = {
   map_none: 'Na mapie nie ma niczego o tej nazwie.', map_files: 'Pliki', map_lines: 'Wiersze', map_definitions: 'Definicje',
   map_links: 'Powiązania', map_cut: 'Projekt jest bardzo duży, więc odczytano tylko część.', map_picture: 'Pliki z największą liczbą powiązań: {0}', map_others: 'Inne foldery',
   map_folder: 'To nie jest folder.', map_wide: 'Ten folder jest zbyt szeroki. Wybierz jeden projekt.',
+  care: 'Porządki', care_about: 'Co zauważyło twoje archiwum: reguły do zachowania, niedokończone prace, nieaktualne notatki i kontrola tego, co jest zainstalowane.',
+  care_rules: 'Proponowane reguły', care_rules_about: 'Te rzeczy były przez ciebie poprawiane więcej niż raz. Reguła zostaje tylko wtedy, gdy tak zdecydujesz.', care_rules_none: 'Nie znaleziono powtarzających się poprawek.',
+  care_rule: 'Reguła', care_said: {one: 'Powiedziane {0} raz', few: 'Powiedziane {0} razy', many: 'Powiedziane {0} razy', other: 'Powiedziane {0} raza'}, care_rule_keep: 'Zachowaj jako regułę', care_rule_no: 'To nie reguła', care_rule_kept: 'Zachowano. Zobaczy ją każdy nowy czat.',
+  care_open: 'Niedokończone', care_open_about: 'Prace odłożone słowami takimi jak „później” i niepodjęte na nowo.', care_open_none: 'Nic nie zostało niedokończone.', care_planned: 'na liście zadań', care_done: 'Zrobione',
+  care_stale: 'Nieaktualne notatki', care_stale_about: 'Notatki o plikach, których już nie ma, oraz notatki sprzeczne z nowszą.', care_stale_none: 'Wszystkie notatki są nadal aktualne.',
+  care_missing: 'Już nie istnieje:', care_against: 'Nowsza notatka mówi:', care_right: 'Nadal aktualna',
+  care_check: 'Sprawdź, co jest zainstalowane', care_check_about: 'Przegląda twoje skille i serwery MCP w poszukiwaniu ukrytych instrukcji, podejrzanych linków i prób odczytu kluczy. Znalezisko to powód, by zajrzeć, a nie dowód.',
+  scan_now: 'Sprawdź teraz', scan_not_yet: 'Nie sprawdzono podczas tej wizyty.', scan_fine: {one: 'Sprawdzono {0} element, nie ma nic do zgłoszenia.', few: 'Sprawdzono {0} elementy, nie ma nic do zgłoszenia.', many: 'Sprawdzono {0} elementów, nie ma nic do zgłoszenia.', other: 'Sprawdzono {0} elementu, nie ma nic do zgłoszenia.'},
+  scan_count: {one: 'Sprawdzono {0} element, do przejrzenia: {1}', few: 'Sprawdzono {0} elementy, do przejrzenia: {1}', many: 'Sprawdzono {0} elementów, do przejrzenia: {1}', other: 'Sprawdzono {0} elementu, do przejrzenia: {1}'}, scan_changed: 'Zmienione od ostatniej kontroli.', scan_found: {one: '{0} zastrzeżenie', few: '{0} zastrzeżenia', many: '{0} zastrzeżeń', other: '{0} zastrzeżenia'},
+  scan_trust: 'Zaufaj', scan_trust_sure: 'Nie zgłaszać ponownie, dopóki się nie zmieni?', scan_danger: 'Niebezpieczeństwo', scan_warn: 'Zajrzyj', scan_server: 'Serwer MCP', scan_skill: 'Skill',
+  scan_hidden_text: 'Niewidoczne znaki', scan_reordered_text: 'Tekst wyświetlany w innej kolejności, niż został zapisany', scan_hidden_comment: 'Instrukcje w ukrytym komentarzu', scan_injection: 'Próbuje nadpisać instrukcje modelu',
+  scan_download_run: 'Pobiera coś i od razu to uruchamia', scan_encoded_command: 'Uruchamia zakodowane polecenie', scan_secret_access: 'Odczytuje klucze lub hasła', scan_secret_theft: 'Odczytuje klucze i wysyła je na zewnątrz',
+  scan_raw_ip: 'Łączy się z gołym adresem IP', scan_short_link: 'Skrócony link, który ukrywa cel', scan_drop_site: 'Adres używany do zbierania danych', scan_plain_http: 'Połączenie bez szyfrowania',
+  scan_risky_env: 'Ryzykowna zmienna środowiskowa', scan_program: 'Zawiera plik programu', scan_link: 'Dowiązanie do pliku poza folderem', scan_not_checked: 'Nie udało się sprawdzić',
+  private: 'Foldery prywatne', private_about: 'Czaty z tych folderów od teraz nie są archiwizowane. To, co zarchiwizowano wcześniej, zostaje, dopóki tego nie usuniesz.', private_add: 'Dodaj folder', private_end: 'Archiwizuj ponownie',
+  import_title: 'Przenieś inne czaty', import_about: 'Plik eksportu z ChatGPT, claude.ai lub Gemini (ZIP albo JSON). Jest czytany tylko na tym komputerze.', import_choose: 'Wybierz plik',
+  import_done: '{0}: dodano czaty: {1}, wiadomości: {2}.', import_already: 'Już były: {0}.', import_skipped: 'Nie udało się odczytać: {0}.',
+  sum_save: 'Zapisz jako stronę', sum_about: 'Zapisuje podsumowanie tego okresu jako stronę, którą możesz udostępnić. Najpierw ją przeczytaj: zawiera tytuły twoich czatów.', sum_done: 'Zapisano: {0}', sum_title: 'Podsumowanie', sum_days: 'Dzień po dniu', sum_reason: 'Przyczyna', sum_fix: 'Rozwiązanie',
+  sum_files: 'Najczęściej zmieniane pliki', sum_written: 'Zapisane w pamięci podręcznej', sum_more: 'i jeszcze {0}', sum_incomplete: 'Nie wszystkie odpowiedzi zostały jeszcze policzone.', sum_footer: 'Utworzono w Antimatter',
+  skill_make: 'Utwórz skill', skill_make_about: 'Szkic z tego czatu. Skróć go do kroków, które zadziałały, a potem zapisz.', skill_name: 'Nazwa', skill_when: 'Kiedy jest używany', skill_text: 'Instrukcje',
+  skill_made: 'Zapisano. Leży na półce, wyłączony, dopóki nie będzie potrzebny.', skill_exists: 'Masz już skill o tej nazwie.', skill_replace: 'Zastąp go',
+  unsafe_skill: 'Ten skill odrzucono, bo kontrola znalazła w nim coś niebezpiecznego.', server_unsafe: 'Ten serwer odrzucono, bo kontrola znalazła w nim coś niebezpiecznego.', changed: 'Ten skill zmienił się od czasu dodania, więc pozostaje wyłączony.',
+  secret: 'Jest tu coś, co wygląda na klucz lub hasło. Najpierw to usuń.', html_export: 'Ten eksport jest w HTML. Przy eksporcie wybierz JSON.', not_export: 'To nie jest eksport z ChatGPT, claude.ai ani Gemini.', broken_export: 'Plik eksportu jest uszkodzony.',
+  too_large: 'Ten plik jest za duży.', importing: 'Trwa jeszcze inny import.', bad_folder: 'Tego folderu nie można użyć.', too_many: 'Jest zbyt wiele folderów prywatnych.', bad_date: 'Tej daty nie można użyć.',
+  not_installed: 'Nie jest już zainstalowany.', not_checked: 'Nie udało się tego sprawdzić, więc nie można temu zaufać.',
 };

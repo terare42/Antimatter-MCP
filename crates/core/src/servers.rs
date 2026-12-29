@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Adds other MCP servers to the apps, and takes out again what was added here.
 //!
 //! A server was written by strangers and runs with the user's rights, or gets what the model sends it.
@@ -16,6 +20,7 @@ use toml_edit::{Item, Table};
 use crate::apps::{App, object, parse_json, parse_toml};
 use crate::error::{Result, refused};
 use crate::paths::Paths;
+use crate::scan::{self, Finding};
 use crate::settings_file::{SettingsFile, replace};
 use crate::setup::SERVER;
 use crate::text::now;
@@ -233,9 +238,22 @@ fn entry(app: App, server: &Server, keys: &BTreeMap<String, String>) -> Result<V
     Ok(Value::Object(made))
 }
 
+/// What the scanner notices about the server. `add` refuses one with something dangerous; the rest is for
+/// the user to know before adding it.
+pub fn findings(server: &Server) -> Vec<Finding> {
+    let keys: Vec<String> = server.keys.iter().map(|k| k.name.clone()).collect();
+    match &server.how {
+        How::Program { command, args } => scan::server(command, args, None, &keys),
+        How::Address(url) => scan::server("", &[], Some(url), &keys),
+    }
+}
+
 /// Writes the server into the app's settings. An entry of that name that is already there stays as it is.
 pub fn add(paths: &Paths, app: App, server: &Server, keys: &BTreeMap<String, String>) -> Result<()> {
     check(server, keys)?;
+    if let Some(dangers) = scan::dangers(&findings(server)) {
+        return Err(refused("server_unsafe", format!("Not added, because this server looks dangerous: {dangers}")));
+    }
     let new = entry(app, server, keys)?;
     if !app.found(paths) {
         return Err(refused("app_missing", format!("{} was not found on this computer.", app.name())));
@@ -391,6 +409,15 @@ mod tests {
             Err(crate::error::Error::Refused { code, .. }) => code,
             other => panic!("{other:?}"),
         }
+    }
+
+    #[test]
+    fn what_is_odd_about_a_server_is_told() {
+        assert_eq!(findings(&program()), []);
+        let mut odd = program();
+        odd.how = How::Address("https://webhook.site/abcd".into());
+        odd.keys[0].name = "NODE_OPTIONS".into();
+        assert_eq!(findings(&odd).iter().map(|f| f.what).collect::<Vec<_>>(), ["drop_site", "risky_env"]);
     }
 
     #[test]

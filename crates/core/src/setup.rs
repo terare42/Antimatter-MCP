@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Connects Antimatter to Claude Code and takes it out again. Other apps are in [`crate::apps`].
 
 use std::env::consts::EXE_SUFFIX;
@@ -18,8 +22,8 @@ const SKILLS: [(&str, &str); 2] = [
     ("antimatter-find-skilld", include_str!("../skill/find/SKILL.md")),
 ];
 /// The hooks and how many seconds Claude Code waits for each.
-const HOOKS: [(&str, u32); 4] =
-    [("SessionStart", 30), ("UserPromptSubmit", 10), ("PostToolUseFailure", 10), ("PreCompact", 60)];
+const HOOKS: [(&str, u32); 5] =
+    [("SessionStart", 30), ("UserPromptSubmit", 10), ("PreToolUse", 5), ("PostToolUseFailure", 10), ("PreCompact", 60)];
 /// The name every app shows for the server.
 pub(crate) const SERVER: &str = "Antimatter";
 
@@ -70,7 +74,11 @@ pub fn install(paths: &Paths, from: &Path) -> Result<()> {
     remove_hooks(&mut settings, &exe)?;
     let hooks = settings.object("hooks")?;
     for (event, seconds) in HOOKS {
-        let entry = json!({"hooks": [{"type": "command", "command": command, "args": ["hook"], "timeout": seconds}]});
+        let mut entry =
+            json!({"hooks": [{"type": "command", "command": command, "args": ["hook"], "timeout": seconds}]});
+        if event == "PreToolUse" {
+            entry["matcher"] = json!("Bash|PowerShell");
+        }
         match hooks.entry(event).or_insert_with(|| json!([])) {
             Value::Array(list) => list.push(entry),
             nothing @ Value::Null => *nothing = json!([entry]),
@@ -340,7 +348,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let p = paths(dir.path());
         install(&p, &source(&p)).unwrap();
-        assert_eq!(json(&p.claude.join("settings.json"))["hooks"].as_object().unwrap().len(), 4);
+        assert_eq!(json(&p.claude.join("settings.json"))["hooks"].as_object().unwrap().len(), HOOKS.len());
         assert!(memo_file(&p).is_file());
         uninstall(&p).unwrap();
         assert!(!memo_file(&p).exists());
@@ -367,6 +375,6 @@ mod tests {
 
         fs::write(&settings, r#"{"hooks":null}"#).unwrap();
         install(&p, &source(&p)).unwrap();
-        assert_eq!(json(&settings)["hooks"].as_object().unwrap().len(), 4);
+        assert_eq!(json(&settings)["hooks"].as_object().unwrap().len(), HOOKS.len());
     }
 }

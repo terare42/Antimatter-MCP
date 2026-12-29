@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 use std::env;
 use std::path::{Path, PathBuf};
 
@@ -86,6 +90,15 @@ impl Paths {
 
 /// The name a project is stored under: the same folder must give the same key however it was typed.
 pub fn project_key(path: &Path) -> String {
+    key(path, true)
+}
+
+/// The same for one folder, also for a scratch workspace, which all share one project.
+pub(crate) fn folder_key(path: &Path) -> String {
+    key(path, false)
+}
+
+fn key(path: &Path, one_scratch: bool) -> String {
     let mut parts: Vec<String> = Vec::new();
     let text = path.to_string_lossy();
     let windows = cfg!(windows) || text.as_bytes().get(1) == Some(&b':');
@@ -97,7 +110,7 @@ pub fn project_key(path: &Path) -> String {
             ".." => {
                 parts.pop();
             }
-            SCRATCH => return SCRATCH.to_owned(),
+            SCRATCH if one_scratch => return SCRATCH.to_owned(),
             _ if windows => parts.push(part.to_lowercase()),
             _ => parts.push(part.to_owned()),
         }

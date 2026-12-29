@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.it = {
   general: 'Cervello globale', chats: 'Chat', search: 'Cerca', notes: 'Note', catalog: 'Catalogo', settings: 'Impostazioni',
@@ -85,4 +89,29 @@ STRINGS.it = {
   map_none: 'La mappa non ha nulla con quel nome.', map_files: 'File', map_lines: 'Righe', map_definitions: 'Definizioni',
   map_links: 'Collegamenti', map_cut: 'Il progetto è molto grande, quindi ne è stata letta solo una parte.', map_picture: 'I {0} file con più collegamenti', map_others: 'Altre cartelle',
   map_folder: 'Questa non è una cartella.', map_wide: 'Questa cartella è troppo ampia. Scegli un solo progetto.',
+  care: 'Manutenzione', care_about: 'Ciò che il tuo archivio ha notato: regole da tenere, lavori lasciati in sospeso, note non più valide e un controllo di ciò che è installato.',
+  care_rules: 'Regole proposte', care_rules_about: 'Hai corretto queste cose più di una volta. Una regola viene tenuta solo se lo dici tu.', care_rules_none: 'Nessuna correzione ripetuta trovata.',
+  care_rule: 'Regola', care_said: {one: 'Detto {0} volta', many: 'Detto {0} di volte', other: 'Detto {0} volte'}, care_rule_keep: 'Tieni come regola', care_rule_no: 'Non è una regola', care_rule_kept: 'Tenuta. Ogni nuova chat la vedrà.',
+  care_open: 'In sospeso', care_open_about: 'Lavori rimandati con parole come «più avanti» e mai ripresi.', care_open_none: 'Nulla è rimasto in sospeso.', care_planned: 'nell’elenco delle attività', care_done: 'Fatto',
+  care_stale: 'Note superate', care_stale_about: 'Note su file che non ci sono più e note che dicono il contrario di una più recente.', care_stale_none: 'Tutte le note sono ancora valide.',
+  care_missing: 'Non esiste più:', care_against: 'Una nota più recente dice:', care_right: 'Ancora giusta',
+  care_check: 'Controlla ciò che è installato', care_check_about: 'Cerca nelle tue skill e nei server MCP istruzioni nascoste, link sospetti e tentativi di leggere chiavi. Una segnalazione è un motivo per guardare, non una prova.',
+  scan_now: 'Controlla ora', scan_not_yet: 'Non controllato in questa visita.', scan_fine: {one: '{0} elemento controllato, niente da segnalare.', many: '{0} di elementi controllati, niente da segnalare.', other: '{0} elementi controllati, niente da segnalare.'},
+  scan_count: {one: '{0} elemento controllato, da guardare: {1}', many: '{0} di elementi controllati, da guardare: {1}', other: '{0} elementi controllati, da guardare: {1}'}, scan_changed: 'Modificato dall’ultimo controllo.', scan_found: {one: '{0} segnalazione', many: '{0} di segnalazioni', other: '{0} segnalazioni'},
+  scan_trust: 'Considera affidabile', scan_trust_sure: 'Non segnalarlo più finché non cambia?', scan_danger: 'Pericolo', scan_warn: 'Da guardare', scan_server: 'Server MCP', scan_skill: 'Skill',
+  scan_hidden_text: 'Caratteri invisibili', scan_reordered_text: 'Testo mostrato in un ordine diverso da quello in cui è scritto', scan_hidden_comment: 'Istruzioni dentro un commento nascosto', scan_injection: 'Cerca di scavalcare le istruzioni del modello',
+  scan_download_run: 'Scarica qualcosa e lo esegue subito', scan_encoded_command: 'Esegue un comando codificato', scan_secret_access: 'Legge chiavi o password', scan_secret_theft: 'Legge chiavi e le invia all’esterno',
+  scan_raw_ip: 'Si collega a un indirizzo IP nudo', scan_short_link: 'Link abbreviato che nasconde la destinazione', scan_drop_site: 'Indirizzo usato per raccogliere dati', scan_plain_http: 'Connessione senza cifratura',
+  scan_risky_env: 'Variabile d’ambiente rischiosa', scan_program: 'Contiene un file di programma', scan_link: 'Collegamento a un file fuori dalla cartella', scan_not_checked: 'Impossibile controllare',
+  private: 'Cartelle private', private_about: 'Da ora le chat in queste cartelle non vengono archiviate. Ciò che è stato archiviato prima resta finché non lo elimini.', private_add: 'Aggiungi cartella', private_end: 'Archivia di nuovo',
+  import_title: 'Porta qui altre chat', import_about: 'Il file di esportazione di ChatGPT, claude.ai o Gemini (ZIP o JSON). Viene letto solo su questo computer.', import_choose: 'Scegli un file',
+  import_done: '{0}: aggiunte {1} chat e {2} messaggi.', import_already: 'Già presenti: {0}.', import_skipped: 'Non è stato possibile leggere: {0}.',
+  sum_save: 'Salva come pagina', sum_about: 'Salva il riassunto di questo periodo come pagina da condividere. Leggila prima: contiene i titoli delle tue chat.', sum_done: 'Salvato: {0}', sum_title: 'Riassunto', sum_days: 'Giorno per giorno', sum_reason: 'Motivo', sum_fix: 'Soluzione',
+  sum_files: 'File più modificati', sum_written: 'Scritto nella cache', sum_more: 'e altri {0}', sum_incomplete: 'Non tutte le risposte sono ancora state contate.', sum_footer: 'Creato con Antimatter',
+  skill_make: 'Crea una skill', skill_make_about: 'Una bozza da questa chat. Riducila ai passaggi che hanno funzionato, poi salva.', skill_name: 'Nome', skill_when: 'Quando si usa', skill_text: 'Istruzioni',
+  skill_made: 'Salvata. È sullo scaffale, disattivata finché non ti serve.', skill_exists: 'Hai già una skill con questo nome.', skill_replace: 'Sostituiscila',
+  unsafe_skill: 'Questa skill è stata rifiutata perché il controllo vi ha trovato qualcosa di pericoloso.', server_unsafe: 'Questo server è stato rifiutato perché il controllo vi ha trovato qualcosa di pericoloso.', changed: 'Questa skill è cambiata da quando è stata aggiunta, quindi resta disattivata.',
+  secret: 'Contiene qualcosa che sembra una chiave o una password. Toglilo prima.', html_export: 'Questa esportazione è in HTML. Scegli JSON quando esporti.', not_export: 'Questa non è un’esportazione di ChatGPT, claude.ai o Gemini.', broken_export: 'Il file di esportazione è danneggiato.',
+  too_large: 'Questo file è troppo grande.', importing: 'È ancora in corso un’altra importazione.', bad_folder: 'Questa cartella non si può usare.', too_many: 'Ci sono troppe cartelle private.', bad_date: 'Questa data non si può usare.',
+  not_installed: 'Non è più installato.', not_checked: 'Non è stato possibile controllarlo, quindi non ci si può fidare.',
 };

@@ -1,5 +1,9 @@
 #![windows_subsystem = "windows"]
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+mod care;
 mod commands;
 mod desk;
 mod extend;
@@ -48,6 +52,7 @@ fn main() {
                 show(&window);
             }
         }))
+        .plugin(tauri_plugin_dialog::init())
         .plugin(stay_home())
         .manage(Arc::clone(&desk))
         .setup(move |app| {

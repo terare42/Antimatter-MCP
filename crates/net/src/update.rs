@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Brings a newer version of Antimatter, of whatever size, when the user presses the button.
 //!
 //! The publisher puts `update.json`, its signature `update.json.sig` and the programs side by side at one

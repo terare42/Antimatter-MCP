@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.ko = {
   general: '공통 브레인', chats: '대화', search: '검색', notes: '메모', catalog: '카탈로그', settings: '설정',
@@ -82,4 +86,29 @@ STRINGS.ko = {
   map_none: '지도에 그 이름이 없습니다.', map_files: '파일', map_lines: '줄', map_definitions: '정의',
   map_links: '연결', map_cut: '프로젝트가 매우 커서 일부만 읽었습니다.', map_picture: '연결이 가장 많은 파일 {0}개', map_others: '다른 폴더',
   map_folder: '폴더가 아닙니다.', map_wide: '이 폴더는 범위가 너무 넓습니다. 프로젝트 하나를 고르세요.',
+  care: '관리', care_about: '아카이브가 알아챈 것: 지켜야 할 규칙, 끝내지 않은 작업, 더는 맞지 않는 메모, 설치된 항목 점검.',
+  care_rules: '제안된 규칙', care_rules_about: '두 번 이상 바로잡은 내용이에요. 직접 승인해야만 규칙으로 남아요.', care_rules_none: '반복해서 바로잡은 내용이 없어요.',
+  care_rule: '규칙', care_said: {other: '{0}번 말함'}, care_rule_keep: '규칙으로 남기기', care_rule_no: '규칙 아님', care_rule_kept: '저장했어요. 새 대화마다 이 규칙을 보게 돼요.',
+  care_open: '남은 일', care_open_about: '“나중에” 같은 말로 미뤄 두고 다시 하지 않은 작업이에요.', care_open_none: '남은 일이 없어요.', care_planned: '할 일 목록에 있음', care_done: '완료',
+  care_stale: '오래된 메모', care_stale_about: '이미 없어진 파일에 관한 메모와, 더 새로운 메모와 반대되는 메모예요.', care_stale_none: '모든 메모가 아직 유효해요.',
+  care_missing: '더는 없음:', care_against: '더 새로운 메모 내용:', care_right: '아직 맞음',
+  care_check: '설치된 항목 점검', care_check_about: '스킬과 MCP 서버에서 숨은 지시, 수상한 링크, 키를 읽으려는 시도를 찾아요. 발견 항목은 살펴볼 이유일 뿐 증거는 아니에요.',
+  scan_now: '지금 점검', scan_not_yet: '이번에는 아직 점검하지 않았어요.', scan_fine: {other: '{0}개 항목을 점검했고, 알릴 내용이 없어요.'},
+  scan_count: {other: '{0}개 항목을 점검했고, 살펴볼 항목: {1}'}, scan_changed: '지난 점검 이후 변경됐어요.', scan_found: {other: '발견 {0}건'},
+  scan_trust: '신뢰하기', scan_trust_sure: '변경될 때까지 다시 알리지 않을까요?', scan_danger: '위험', scan_warn: '확인 필요', scan_server: 'MCP 서버', scan_skill: '스킬',
+  scan_hidden_text: '보이지 않는 문자', scan_reordered_text: '작성된 순서와 다른 순서로 표시되는 텍스트', scan_hidden_comment: '숨은 주석 안의 지시', scan_injection: '모델의 지시를 덮어쓰려고 해요',
+  scan_download_run: '무언가를 내려받아 바로 실행해요', scan_encoded_command: '인코딩된 명령을 실행해요', scan_secret_access: '키나 비밀번호를 읽어요', scan_secret_theft: '키를 읽어 외부로 보내요',
+  scan_raw_ip: 'IP 주소에 직접 연결해요', scan_short_link: '목적지를 숨기는 단축 링크', scan_drop_site: '데이터 수집에 쓰이는 주소', scan_plain_http: '암호화되지 않은 연결',
+  scan_risky_env: '위험한 환경 변수', scan_program: '프로그램 파일이 들어 있어요', scan_link: '폴더 밖의 파일을 가리키는 링크', scan_not_checked: '점검할 수 없었어요',
+  private: '비공개 폴더', private_about: '이 폴더의 대화는 이제부터 보관하지 않아요. 이전에 보관한 내용은 삭제할 때까지 남아요.', private_add: '폴더 추가', private_end: '다시 보관',
+  import_title: '다른 대화 가져오기', import_about: 'ChatGPT, claude.ai 또는 Gemini의 내보내기 파일(ZIP 또는 JSON)이에요. 이 컴퓨터에서만 읽어요.', import_choose: '파일 선택',
+  import_done: '{0}: 대화 {1}개와 메시지 {2}개를 추가했어요.', import_already: '이미 있음: {0}.', import_skipped: '읽을 수 없음: {0}.',
+  sum_save: '페이지로 저장', sum_about: '이 기간의 요약을 공유할 수 있는 페이지로 저장해요. 대화 제목이 들어 있으니 먼저 읽어 보세요.', sum_done: '저장했어요: {0}', sum_title: '요약', sum_days: '날짜별', sum_reason: '이유', sum_fix: '해결 방법',
+  sum_files: '가장 많이 변경된 파일', sum_written: '캐시에 기록', sum_more: '외 {0}개', sum_incomplete: '아직 모든 답변이 집계되지 않았어요.', sum_footer: 'Antimatter로 만듦',
+  skill_make: '스킬 만들기', skill_make_about: '이 대화로 만든 초안이에요. 효과가 있었던 단계만 남기고 저장하세요.', skill_name: '이름', skill_when: '사용하는 때', skill_text: '지시 사항',
+  skill_made: '저장했어요. 선반에 있고, 필요할 때까지 꺼져 있어요.', skill_exists: '같은 이름의 스킬이 이미 있어요.', skill_replace: '바꾸기',
+  unsafe_skill: '점검에서 위험한 내용이 발견되어 이 스킬은 거부됐어요.', server_unsafe: '점검에서 위험한 내용이 발견되어 이 서버는 거부됐어요.', changed: '이 스킬은 추가한 뒤에 변경되어 계속 꺼져 있어요.',
+  secret: '키나 비밀번호처럼 보이는 내용이 있어요. 먼저 빼 주세요.', html_export: '이 내보내기 파일은 HTML 형식이에요. 내보낼 때 JSON을 선택하세요.', not_export: 'ChatGPT, claude.ai 또는 Gemini의 내보내기 파일이 아니에요.', broken_export: '내보내기 파일이 손상됐어요.',
+  too_large: '파일이 너무 커요.', importing: '다른 가져오기가 아직 진행 중이에요.', bad_folder: '이 폴더는 사용할 수 없어요.', too_many: '비공개 폴더가 너무 많아요.', bad_date: '이 날짜는 사용할 수 없어요.',
+  not_installed: '더는 설치되어 있지 않아요.', not_checked: '점검할 수 없어서 신뢰할 수 없어요.',
 };

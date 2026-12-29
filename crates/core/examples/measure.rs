@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Times the operations people wait for, on an archive that exists already.
 //!
 //! `cargo run --release --example measure -- <antimatter folder> <project folder> <rare words> <common words>`

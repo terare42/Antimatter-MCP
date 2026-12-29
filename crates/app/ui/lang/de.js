@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.de = {
   general: 'Globales Gehirn', chats: 'Chats', search: 'Suche', notes: 'Notizen', catalog: 'Katalog', settings: 'Einstellungen',
@@ -85,4 +89,29 @@ STRINGS.de = {
   map_none: 'Auf der Karte gibt es nichts mit diesem Namen.', map_files: 'Dateien', map_lines: 'Zeilen', map_definitions: 'Definitionen',
   map_links: 'Verbindungen', map_cut: 'Das Projekt ist sehr groß, deshalb wurde nur ein Teil gelesen.', map_picture: 'Die {0} Dateien mit den meisten Verbindungen', map_others: 'Andere Ordner',
   map_folder: 'Das ist kein Ordner.', map_wide: 'Dieser Ordner ist zu umfassend. Wähle ein einzelnes Projekt.',
+  care: 'Pflege', care_about: 'Was deinem Archiv aufgefallen ist: Regeln zum Behalten, offen gebliebene Arbeit, überholte Notizen und eine Prüfung dessen, was installiert ist.',
+  care_rules: 'Vorgeschlagene Regeln', care_rules_about: 'Das hast du mehr als einmal korrigiert. Eine Regel wird nur behalten, wenn du es sagst.', care_rules_none: 'Keine wiederholte Korrektur gefunden.',
+  care_rule: 'Regel', care_said: {one: '{0}-mal gesagt', other: '{0}-mal gesagt'}, care_rule_keep: 'Als Regel behalten', care_rule_no: 'Keine Regel', care_rule_kept: 'Behalten. Jeder neue Chat wird sie sehen.',
+  care_open: 'Offen geblieben', care_open_about: 'Arbeit, die mit Worten wie „später“ aufgeschoben und nicht wieder aufgenommen wurde.', care_open_none: 'Nichts ist offen geblieben.', care_planned: 'auf der Aufgabenliste', care_done: 'Erledigt',
+  care_stale: 'Veraltete Notizen', care_stale_about: 'Notizen über Dateien, die es nicht mehr gibt, und Notizen, die einer neueren widersprechen.', care_stale_none: 'Alle Notizen gelten noch.',
+  care_missing: 'Nicht mehr vorhanden:', care_against: 'Eine neuere Notiz sagt:', care_right: 'Stimmt noch',
+  care_check: 'Installiertes prüfen', care_check_about: 'Durchsucht deine Skills und MCP-Server nach versteckten Anweisungen, verdächtigen Links und Versuchen, Schlüssel zu lesen. Ein Fund ist ein Anlass nachzusehen, kein Beweis.',
+  scan_now: 'Jetzt prüfen', scan_not_yet: 'Bei diesem Besuch noch nicht geprüft.', scan_fine: {one: '{0} Element geprüft, nichts zu melden.', other: '{0} Elemente geprüft, nichts zu melden.'},
+  scan_count: {one: '{0} Element geprüft, anzusehen: {1}', other: '{0} Elemente geprüft, anzusehen: {1}'}, scan_changed: 'Seit der letzten Prüfung geändert.', scan_found: {one: '{0} Fund', other: '{0} Funde'},
+  scan_trust: 'Vertrauen', scan_trust_sure: 'Erst wieder melden, wenn es sich ändert?', scan_danger: 'Gefahr', scan_warn: 'Ansehen', scan_server: 'MCP-Server', scan_skill: 'Skill',
+  scan_hidden_text: 'Unsichtbare Zeichen', scan_reordered_text: 'Text wird in anderer Reihenfolge angezeigt, als er geschrieben ist', scan_hidden_comment: 'Anweisungen in einem versteckten Kommentar', scan_injection: 'Versucht, die Anweisungen des Modells zu überschreiben',
+  scan_download_run: 'Lädt etwas herunter und führt es sofort aus', scan_encoded_command: 'Führt einen kodierten Befehl aus', scan_secret_access: 'Liest Schlüssel oder Passwörter', scan_secret_theft: 'Liest Schlüssel und sendet sie nach außen',
+  scan_raw_ip: 'Verbindet sich mit einer nackten IP-Adresse', scan_short_link: 'Kurzlink, der sein Ziel verbirgt', scan_drop_site: 'Adresse, die zum Sammeln von Daten dient', scan_plain_http: 'Verbindung ohne Verschlüsselung',
+  scan_risky_env: 'Riskante Umgebungsvariable', scan_program: 'Enthält eine Programmdatei', scan_link: 'Verknüpfung zu einer Datei außerhalb des Ordners', scan_not_checked: 'Konnte nicht geprüft werden',
+  private: 'Private Ordner', private_about: 'Chats in diesen Ordnern werden ab jetzt nicht mehr archiviert. Was früher archiviert wurde, bleibt, bis du es löschst.', private_add: 'Ordner hinzufügen', private_end: 'Wieder archivieren',
+  import_title: 'Andere Chats übernehmen', import_about: 'Die Exportdatei von ChatGPT, claude.ai oder Gemini (ZIP oder JSON). Sie wird nur auf diesem Computer gelesen.', import_choose: 'Datei auswählen',
+  import_done: '{0}: {1} Chats und {2} Nachrichten hinzugefügt.', import_already: 'Schon vorhanden: {0}.', import_skipped: 'Konnte nicht gelesen werden: {0}.',
+  sum_save: 'Als Seite speichern', sum_about: 'Speichert die Zusammenfassung dieses Zeitraums als Seite, die du teilen kannst. Lies sie vorher: Sie enthält die Titel deiner Chats.', sum_done: 'Gespeichert: {0}', sum_title: 'Zusammenfassung', sum_days: 'Tag für Tag', sum_reason: 'Grund', sum_fix: 'Lösung',
+  sum_files: 'Am häufigsten geänderte Dateien', sum_written: 'In den Cache geschrieben', sum_more: 'und {0} weitere', sum_incomplete: 'Noch ist nicht jede Antwort mitgezählt.', sum_footer: 'Erstellt mit Antimatter',
+  skill_make: 'Skill erstellen', skill_make_about: 'Ein Entwurf aus diesem Chat. Kürze ihn auf die Schritte, die funktioniert haben, und speichere dann.', skill_name: 'Name', skill_when: 'Wann er verwendet wird', skill_text: 'Anweisungen',
+  skill_made: 'Gespeichert. Er liegt im Regal und bleibt aus, bis du ihn brauchst.', skill_exists: 'Du hast bereits einen Skill mit diesem Namen.', skill_replace: 'Ersetzen',
+  unsafe_skill: 'Dieser Skill wurde abgelehnt, weil die Prüfung etwas Gefährliches darin gefunden hat.', server_unsafe: 'Dieser Server wurde abgelehnt, weil die Prüfung etwas Gefährliches darin gefunden hat.', changed: 'Dieser Skill hat sich seit dem Hinzufügen geändert und bleibt deshalb aus.',
+  secret: 'Das enthält etwas, das wie ein Schlüssel oder Passwort aussieht. Entferne es zuerst.', html_export: 'Dieser Export ist in HTML. Wähle beim Exportieren JSON.', not_export: 'Das ist kein Export von ChatGPT, claude.ai oder Gemini.', broken_export: 'Die Exportdatei ist beschädigt.',
+  too_large: 'Diese Datei ist zu groß.', importing: 'Ein anderer Import läuft noch.', bad_folder: 'Dieser Ordner kann nicht verwendet werden.', too_many: 'Es gibt zu viele private Ordner.', bad_date: 'Dieses Datum kann nicht verwendet werden.',
+  not_installed: 'Ist nicht mehr installiert.', not_checked: 'Konnte nicht geprüft werden, deshalb kann ihm nicht vertraut werden.',
 };

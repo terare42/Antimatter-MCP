@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The tools Claude sees: what they are called, what they take, what they answer.
 
 use std::collections::BTreeMap;
@@ -17,11 +21,12 @@ use antimatter_core::view::{ChatBrain, Line};
 use antimatter_net::directory::{self, is_safe_enough};
 use serde_json::{Map, Value, json};
 
+use crate::care;
 use crate::manage;
 use crate::more;
 use crate::say::{self, RECORDS, listing};
 
-const NAMES: [&str; 28] = [
+pub(crate) const NAMES: [&str; 35] = [
     "context_search",
     "context_catalog",
     "context_read",
@@ -39,6 +44,12 @@ const NAMES: [&str; 28] = [
     "context_backup",
     "context_settings",
     "context_shield",
+    "context_habits",
+    "context_stale",
+    "context_open",
+    "context_check",
+    "context_summary",
+    "context_import",
     "context_usage",
     "context_apps",
     "context_update",
@@ -46,6 +57,7 @@ const NAMES: [&str; 28] = [
     "skill_find",
     "skill_on",
     "skill_off",
+    "skill_make",
     "mcp_find",
     "mcp_add",
     "mcp_remove",
@@ -192,7 +204,7 @@ fn spec(name: &str) -> Value {
         "skill_off" => {
             ("Switch off a skill of skill_on. Its copy stays.", json!({"slug": text("The skill")}), json!(["slug"]))
         }
-        _ => manage::spec(name).or_else(|| more::spec(name)).unwrap_or((
+        _ => manage::spec(name).or_else(|| more::spec(name)).or_else(|| care::spec(name)).unwrap_or((
             "Size, place and state of the archive.",
             json!({}),
             json!([]),
@@ -212,6 +224,13 @@ fn spec(name: &str) -> Value {
             | "context_backup"
             | "context_settings"
             | "context_shield"
+            | "context_habits"
+            | "context_stale"
+            | "context_open"
+            | "context_check"
+            | "context_summary"
+            | "context_import"
+            | "skill_make"
             | "context_apps"
             | "context_update"
             | "context_gemini"
@@ -306,7 +325,18 @@ impl<'a> Args<'a> {
 
 pub fn call(store: &Store, name: &str, arguments: &Value) -> Result<String> {
     let args = Args::new(name, arguments)?;
-    if matches!(name, "context_search" | "context_sessions" | "context_brain" | "context_decide" | "context_timeline") {
+    if matches!(
+        name,
+        "context_search"
+            | "context_sessions"
+            | "context_brain"
+            | "context_decide"
+            | "context_timeline"
+            | "context_habits"
+            | "context_open"
+            | "context_summary"
+            | "skill_make"
+    ) {
         // Fresh is better, but an answer from the archive as it stands beats an error.
         if let Err(e) = store.sync(Some(Duration::from_secs(3))) {
             eprintln!("antimatter: could not catch up: {e}");
@@ -329,6 +359,7 @@ pub fn call(store: &Store, name: &str, arguments: &Value) -> Result<String> {
         "skill_off" => skill_off(store, &args),
         _ => manage::call(store, name, &args)
             .or_else(|| more::call(store, name, &args))
+            .or_else(|| care::call(store, name, &args))
             .unwrap_or_else(|| say::status(store)),
     }
 }
@@ -348,13 +379,17 @@ fn search(store: &Store, args: &Args) -> Result<String> {
         found = store.search(&query)?;
         elsewhere = " None in this project; these are from other projects.";
     }
-    let Matches { words, spellings, hits } = found;
+    let Matches { words, spellings, synonyms, hits } = found;
     if hits.is_empty() {
         return Ok("No results. Try other or fewer words, without quotes.".to_owned());
     }
     let mut out = format!("{} results.{elsewhere} {RECORDS} Full text: context_read(id)", hits.len());
     for spelling in &spellings {
         let _ = write!(out, "\n\"{}\" hardly occurs; also searched for \"{}\".", spelling.typed, spelling.meant);
+    }
+    if !synonyms.is_empty() {
+        let same: Vec<&str> = synonyms.iter().map(|s| s.meant.as_str()).collect();
+        let _ = write!(out, "\nToo few, so also searched for words of the same meaning: {}.", same.join(", "));
     }
     let kinds = store.kinds_of(&hits.iter().map(|h| h.id).collect::<Vec<_>>())?;
     let mut given = Vec::new();

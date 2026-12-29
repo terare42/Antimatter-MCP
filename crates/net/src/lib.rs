@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Everything in Antimatter that uses the network. It does so only when it is told to: to look for skills
 //! in the public directory, to download one, to fetch an update, and to send Gemini what the user wants sent.
 

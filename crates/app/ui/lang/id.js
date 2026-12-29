@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.id = {
   general: 'Otak umum', chats: 'Chat', search: 'Cari', notes: 'Catatan', catalog: 'Katalog', settings: 'Pengaturan',
@@ -80,4 +84,29 @@ STRINGS.id = {
   map_none: 'Tidak ada yang bernama itu di peta.', map_files: 'File', map_lines: 'Baris', map_definitions: 'Definisi',
   map_links: 'Hubungan', map_cut: 'Proyek ini sangat besar, jadi hanya sebagian yang dibaca.', map_picture: '{0} file dengan hubungan terbanyak', map_others: 'Folder lain',
   map_folder: 'Ini bukan folder.', map_wide: 'Folder ini terlalu luas. Pilih satu proyek.',
+  care: 'Perawatan', care_about: 'Yang diperhatikan arsip Anda: aturan yang perlu disimpan, pekerjaan yang belum selesai, catatan yang tidak lagi berlaku, dan pemeriksaan atas apa yang terpasang.',
+  care_rules: 'Usulan aturan', care_rules_about: 'Anda mengoreksi hal-hal ini lebih dari sekali. Aturan hanya disimpan jika Anda menyetujuinya.', care_rules_none: 'Tidak ditemukan koreksi yang berulang.',
+  care_rule: 'Aturan', care_said: {other: 'Dikatakan {0} kali'}, care_rule_keep: 'Simpan sebagai aturan', care_rule_no: 'Bukan aturan', care_rule_kept: 'Disimpan. Setiap chat baru akan melihatnya.',
+  care_open: 'Belum selesai', care_open_about: 'Pekerjaan yang ditunda dengan kata seperti “nanti” dan tidak pernah dilanjutkan.', care_open_none: 'Tidak ada yang tertinggal.', care_planned: 'ada di daftar tugas', care_done: 'Selesai',
+  care_stale: 'Catatan usang', care_stale_about: 'Catatan tentang file yang sudah tidak ada, dan catatan yang berlawanan dengan catatan yang lebih baru.', care_stale_none: 'Semua catatan masih berlaku.',
+  care_missing: 'Sudah tidak ada:', care_against: 'Catatan yang lebih baru menyatakan:', care_right: 'Masih benar',
+  care_check: 'Periksa yang terpasang', care_check_about: 'Menelusuri skill dan server MCP Anda untuk mencari instruksi tersembunyi, tautan mencurigakan, dan upaya membaca kunci. Temuan adalah alasan untuk memeriksa, bukan bukti.',
+  scan_now: 'Periksa sekarang', scan_not_yet: 'Belum diperiksa pada kunjungan ini.', scan_fine: {other: '{0} item diperiksa, tidak ada yang perlu dilaporkan.'},
+  scan_count: {other: '{0} item diperiksa, perlu dilihat: {1}'}, scan_changed: 'Berubah sejak pemeriksaan terakhir.', scan_found: {other: '{0} temuan'},
+  scan_trust: 'Percayai', scan_trust_sure: 'Jangan laporkan lagi sampai ada perubahan?', scan_danger: 'Bahaya', scan_warn: 'Perlu dilihat', scan_server: 'Server MCP', scan_skill: 'Skill',
+  scan_hidden_text: 'Karakter tak terlihat', scan_reordered_text: 'Teks yang ditampilkan dalam urutan berbeda dari penulisannya', scan_hidden_comment: 'Instruksi di dalam komentar tersembunyi', scan_injection: 'Mencoba menimpa instruksi model',
+  scan_download_run: 'Mengunduh sesuatu lalu langsung menjalankannya', scan_encoded_command: 'Menjalankan perintah yang dikodekan', scan_secret_access: 'Membaca kunci atau kata sandi', scan_secret_theft: 'Membaca kunci dan mengirimkannya ke luar',
+  scan_raw_ip: 'Terhubung langsung ke alamat IP', scan_short_link: 'Tautan pendek yang menyembunyikan tujuannya', scan_drop_site: 'Alamat yang dipakai untuk mengumpulkan data', scan_plain_http: 'Koneksi tanpa enkripsi',
+  scan_risky_env: 'Variabel lingkungan berisiko', scan_program: 'Berisi file program', scan_link: 'Tautan ke file di luar folder', scan_not_checked: 'Tidak dapat diperiksa',
+  private: 'Folder pribadi', private_about: 'Mulai sekarang chat di folder ini tidak diarsipkan. Yang sudah diarsipkan tetap ada sampai Anda menghapusnya.', private_add: 'Tambah folder', private_end: 'Arsipkan lagi',
+  import_title: 'Masukkan chat lain', import_about: 'File ekspor dari ChatGPT, claude.ai, atau Gemini (ZIP atau JSON). Hanya dibaca di komputer ini.', import_choose: 'Pilih file',
+  import_done: '{0}: {1} chat dan {2} pesan ditambahkan.', import_already: 'Sudah ada di sini: {0}.', import_skipped: 'Tidak dapat dibaca: {0}.',
+  sum_save: 'Simpan sebagai halaman', sum_about: 'Menyimpan ringkasan periode ini sebagai halaman yang bisa Anda bagikan. Baca dulu: isinya memuat judul chat Anda.', sum_done: 'Tersimpan: {0}', sum_title: 'Ringkasan', sum_days: 'Hari demi hari', sum_reason: 'Alasan', sum_fix: 'Solusi',
+  sum_files: 'File yang paling sering diubah', sum_written: 'Ditulis ke cache', sum_more: 'dan {0} lainnya', sum_incomplete: 'Belum semua jawaban dihitung.', sum_footer: 'Dibuat dengan Antimatter',
+  skill_make: 'Buat skill', skill_make_about: 'Draf dari chat ini. Ringkas menjadi langkah-langkah yang berhasil, lalu simpan.', skill_name: 'Nama', skill_when: 'Kapan dipakai', skill_text: 'Instruksi',
+  skill_made: 'Tersimpan. Skill ada di rak, nonaktif sampai Anda memerlukannya.', skill_exists: 'Anda sudah punya skill dengan nama ini.', skill_replace: 'Ganti',
+  unsafe_skill: 'Skill ini ditolak karena pemeriksaan menemukan sesuatu yang berbahaya di dalamnya.', server_unsafe: 'Server ini ditolak karena pemeriksaan menemukan sesuatu yang berbahaya di dalamnya.', changed: 'Skill ini sudah berubah sejak ditambahkan, jadi tetap nonaktif.',
+  secret: 'Ini berisi sesuatu yang mirip kunci atau kata sandi. Keluarkan dulu.', html_export: 'Ekspor ini berformat HTML. Pilih JSON saat mengekspor.', not_export: 'Ini bukan ekspor dari ChatGPT, claude.ai, atau Gemini.', broken_export: 'File ekspor rusak.',
+  too_large: 'File ini terlalu besar.', importing: 'Impor lain masih berjalan.', bad_folder: 'Folder ini tidak dapat digunakan.', too_many: 'Terlalu banyak folder pribadi.', bad_date: 'Tanggal ini tidak dapat digunakan.',
+  not_installed: 'Sudah tidak terpasang.', not_checked: 'Tidak dapat diperiksa, jadi tidak bisa dipercaya.',
 };

@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Everything the window can ask for. Each runs off the UI thread and answers with data or a [`Trouble`].
 
 use std::sync::Arc;
@@ -20,7 +24,7 @@ use tauri::ipc::Invoke;
 use tauri::{AppHandle, State, Wry};
 
 use crate::desk::{Desk, Progress};
-use crate::{extend, gemini, storage};
+use crate::{care, extend, gemini, storage};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const RESULTS: usize = 60;
@@ -157,6 +161,7 @@ struct Found {
 struct Results {
     words: Vec<String>,
     spellings: Vec<Spelling>,
+    synonyms: Vec<Spelling>,
     hits: Vec<Found>,
 }
 
@@ -164,7 +169,7 @@ struct Results {
 async fn search(desk: Desktop<'_>, text: String, days: Option<f64>, session: Option<String>) -> Answer<Results> {
     ask(desk, move |s| {
         let query = Query { text, everywhere: true, session, days, limit: RESULTS };
-        let Matches { words, spellings, hits } = s.search(&query)?;
+        let Matches { words, spellings, synonyms, hits } = s.search(&query)?;
         let hits = hits
             .into_iter()
             .map(|h| Found {
@@ -176,7 +181,7 @@ async fn search(desk: Desktop<'_>, text: String, days: Option<f64>, session: Opt
                 cwd: h.cwd,
             })
             .collect();
-        Ok(Results { words, spellings, hits })
+        Ok(Results { words, spellings, synonyms, hits })
     })
     .await
 }
@@ -486,5 +491,21 @@ pub fn all() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         extend::server_remove,
         extend::project_map,
         extend::map_about,
+        care::habits,
+        care::habit_accept,
+        care::habit_dismiss,
+        care::stale,
+        care::stale_right,
+        care::open_ends,
+        care::open_end_close,
+        care::private_folders,
+        care::private_folder_add,
+        care::private_folder_remove,
+        care::import_chats,
+        care::summary_save,
+        care::skill_draft,
+        care::skill_save,
+        care::installed_check,
+        care::installed_trust,
     ]
 }

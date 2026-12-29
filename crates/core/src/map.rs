@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! A map of a project: which file defines what, and what uses what.
 //!
 //! It is made afresh from the files each time, so it is never out of date and nothing is stored. The
@@ -273,6 +277,7 @@ impl Map {
         for (file, mention) in mentions {
             named.entry(*file).or_default().insert(&mention.name);
         }
+        let mut meant = HashMap::new();
         let (mut uses, mut links) = (vec![HashSet::new(); self.symbols.len()], BTreeMap::new());
         for (file, mention) in mentions {
             let Some(all) = by_name.get(mention.name.as_str()) else { continue };
@@ -280,21 +285,22 @@ impl Map {
             if common && !mention.call {
                 continue;
             }
-            let here: Vec<usize> = all.iter().copied().filter(|n| self.symbols[*n].file == *file).collect();
-            let there = || -> Option<usize> {
-                if common && mention.dotted {
-                    return None;
-                }
-                if let [one] = all[..] {
-                    return Some(one);
-                }
-                let mut meant = all.iter().copied().filter(|n| {
-                    let stem = stem(&self.files[self.symbols[*n].file].path);
-                    named.get(file).is_some_and(|names| names.contains(stem))
-                });
-                meant.next().filter(|_| meant.next().is_none())
-            };
-            let Some(to) = here.first().copied().or_else(there) else { continue };
+            // The same name can be there and be named thousands of times.
+            let (here, there) = *meant.entry((*file, mention.name.as_str())).or_insert_with(|| {
+                let here = all.iter().copied().find(|n| self.symbols[*n].file == *file);
+                let there = || {
+                    if let [one] = all[..] {
+                        return Some(one);
+                    }
+                    let mut meant = all.iter().copied().filter(|n| {
+                        let stem = stem(&self.files[self.symbols[*n].file].path);
+                        named.get(file).is_some_and(|names| names.contains(stem))
+                    });
+                    meant.next().filter(|_| meant.next().is_none())
+                };
+                (here, here.is_none().then(there).flatten())
+            });
+            let Some(to) = here.or(there.filter(|_| !(common && mention.dotted))) else { continue };
             if mention.owner == Some(to) {
                 continue;
             }
@@ -666,11 +672,16 @@ fn without_comment(line: &str, kind: Kind) -> &str {
         Kind::Sql => "--",
         _ => "//",
     };
-    let at = line.match_indices(mark).map(|(at, _)| at).find(|at| {
+    let (mut quotes, mut counted) = (0, 0);
+    for (at, _) in line.match_indices(mark) {
         // An address or a mark inside quotes begins no comment.
-        !line[..*at].ends_with(':') && line[..*at].bytes().filter(|b| *b == b'"' || *b == b'\'').count() % 2 == 0
-    });
-    at.map_or(line, |at| &line[..at])
+        quotes += line[counted..at].bytes().filter(|b| *b == b'"' || *b == b'\'').count();
+        counted = at;
+        if quotes % 2 == 0 && !line[..at].ends_with(':') {
+            return &line[..at];
+        }
+    }
+    line
 }
 
 fn mention(code: &str, kind: Kind, owner: Option<usize>, into: &mut Vec<Mention>) {
@@ -802,6 +813,18 @@ mod tests {
             let Some(Component::Prefix(prefix)) = full.components().next() else { panic!("{path}") };
             assert!(!matches!(prefix.kind(), Prefix::Disk(_) | Prefix::VerbatimDisk(_)), "{path}");
         }
+    }
+
+    #[test]
+    fn a_folder_made_to_be_slow_is_soon_done() {
+        let start = std::time::Instant::now();
+        let same = "fn abc() {}\n".repeat(40_000);
+        let calls = "fn other() { abc() }\n".repeat(20_000);
+        project(&[("a.rs", &same), ("b.rs", &same), ("c.rs", &calls), ("d.rs", &calls)]);
+        let marks = format!("\"{}\n", "/".repeat(LONGEST_LINE - 2)).repeat(250);
+        let files: Vec<(String, &str)> = (0..4).map(|n| (format!("{n}.rs"), marks.as_str())).collect();
+        project(&files.iter().map(|(name, text)| (name.as_str(), *text)).collect::<Vec<_>>());
+        assert!(start.elapsed() < std::time::Duration::from_secs(30));
     }
 
     #[test]

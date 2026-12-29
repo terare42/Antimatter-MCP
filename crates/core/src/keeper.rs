@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Keeps the archive up to date in the background.
 
 use std::fs::{File, OpenOptions};
@@ -55,6 +59,8 @@ fn turn(paths: &Paths, store: &mut Option<Store>, lead: &mut Option<File>, round
         store.list_words(Duration::from_secs(2))?; // goes on in the next round, so that new messages do not wait
         if round == 0 {
             store.trim_served()?;
+            store.trim_failures()?;
+            store.watch_habits()?;
         }
         store.read_usage(Duration::from_secs(3))?;
     }

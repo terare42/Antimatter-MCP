@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.zh = {
   general: '通用大脑', chats: '对话', search: '搜索', notes: '笔记', catalog: '目录', settings: '设置',
@@ -82,4 +86,29 @@ STRINGS.zh = {
   map_none: '地图中没有这个名称。', map_files: '文件', map_lines: '行', map_definitions: '定义',
   map_links: '联系', map_cut: '项目非常大，因此只读取了一部分。', map_picture: '联系最多的 {0} 个文件', map_others: '其他文件夹',
   map_folder: '这不是文件夹。', map_wide: '这个文件夹范围太大。请选择一个项目。',
+  care: '维护', care_about: '你的存档发现的内容：应当保留的规则、搁置的工作、已不成立的笔记，以及对已安装内容的检查。',
+  care_rules: '建议的规则', care_rules_about: '这些内容你纠正过不止一次。只有经你同意，才会保留为规则。', care_rules_none: '未发现重复的纠正。',
+  care_rule: '规则', care_said: {other: '说过 {0} 次'}, care_rule_keep: '保留为规则', care_rule_no: '不是规则', care_rule_kept: '已保留。以后的每个新对话都会看到它。',
+  care_open: '搁置事项', care_open_about: '用“回头再说”之类的话推迟、之后再没处理的工作。', care_open_none: '没有搁置的事项。', care_planned: '已在任务列表中', care_done: '完成',
+  care_stale: '过时的笔记', care_stale_about: '涉及已不存在文件的笔记，以及与更新笔记说法相反的笔记。', care_stale_none: '所有笔记仍然成立。',
+  care_missing: '已不存在：', care_against: '较新的笔记写道：', care_right: '仍然正确',
+  care_check: '检查已安装内容', care_check_about: '检查你的技能和 MCP 服务器中是否有隐藏指令、可疑链接和读取密钥的企图。发现项只是值得查看的理由，并非证据。',
+  scan_now: '立即检查', scan_not_yet: '本次打开后尚未检查。', scan_fine: {other: '已检查 {0} 项，没有需要报告的问题。'},
+  scan_count: {other: '已检查 {0} 项，需要查看：{1}'}, scan_changed: '自上次检查后有改动。', scan_found: {other: '{0} 个发现'},
+  scan_trust: '信任', scan_trust_sure: '在它发生改动前不再报告？', scan_danger: '危险', scan_warn: '请查看', scan_server: 'MCP 服务器', scan_skill: '技能',
+  scan_hidden_text: '不可见字符', scan_reordered_text: '显示顺序与书写顺序不同的文本', scan_hidden_comment: '隐藏注释中的指令', scan_injection: '试图覆盖模型的指令',
+  scan_download_run: '下载内容并立即运行', scan_encoded_command: '运行经过编码的命令', scan_secret_access: '读取密钥或密码', scan_secret_theft: '读取密钥并向外发送',
+  scan_raw_ip: '直接连接到 IP 地址', scan_short_link: '隐藏目标的短链接', scan_drop_site: '用于收集数据的地址', scan_plain_http: '未加密的连接',
+  scan_risky_env: '有风险的环境变量', scan_program: '包含程序文件', scan_link: '指向文件夹外部文件的链接', scan_not_checked: '无法检查',
+  private: '私密文件夹', private_about: '从现在起，这些文件夹中的对话不再存档。此前已存档的内容会保留，直到你删除。', private_add: '添加文件夹', private_end: '恢复存档',
+  import_title: '导入其他对话', import_about: 'ChatGPT、claude.ai 或 Gemini 的导出文件（ZIP 或 JSON）。仅在本机读取。', import_choose: '选择文件',
+  import_done: '{0}：已添加 {1} 个对话和 {2} 条消息。', import_already: '已存在：{0}。', import_skipped: '无法读取：{0}。',
+  sum_save: '保存为页面', sum_about: '将这段时间的总结保存为可分享的页面。分享前请先阅读：其中包含你的对话标题。', sum_done: '已保存：{0}', sum_title: '总结', sum_days: '按天', sum_reason: '原因', sum_fix: '解决方法',
+  sum_files: '改动最多的文件', sum_written: '写入缓存', sum_more: '以及另外 {0} 项', sum_incomplete: '尚有回答未统计。', sum_footer: '由 Antimatter 制作',
+  skill_make: '制作技能', skill_make_about: '根据此对话生成的草稿。精简为确实有效的步骤后再保存。', skill_name: '名称', skill_when: '使用时机', skill_text: '指令',
+  skill_made: '已保存。它放在架子上，需要时再启用。', skill_exists: '已有同名技能。', skill_replace: '替换它',
+  unsafe_skill: '检查发现其中有危险内容，已拒绝该技能。', server_unsafe: '检查发现其中有危险内容，已拒绝该服务器。', changed: '该技能在添加后发生了改动，因此保持停用。',
+  secret: '其中包含疑似密钥或密码的内容。请先删去。', html_export: '此导出文件为 HTML 格式。导出时请选择 JSON。', not_export: '这不是 ChatGPT、claude.ai 或 Gemini 的导出文件。', broken_export: '导出文件已损坏。',
+  too_large: '此文件过大。', importing: '另一个导入仍在进行中。', bad_folder: '无法使用此文件夹。', too_many: '私密文件夹过多。', bad_date: '无法使用此日期。',
+  not_installed: '它已不再安装。', not_checked: '无法检查，因此不能信任。',
 };

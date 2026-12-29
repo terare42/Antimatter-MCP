@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The whole core at work on a temporary folder.
 
 use std::fs::{self, OpenOptions};
@@ -107,6 +111,28 @@ fn a_misspelled_word_finds_what_was_meant() {
     w.store.forget_session(CHAT).unwrap();
     let found = search("wlarus");
     assert!(found.hits.is_empty() && found.spellings.is_empty());
+}
+
+#[test]
+fn a_word_finds_others_that_mean_the_same() {
+    let w = World::new();
+    w.say("a", "user", "Yeni otomobil kiraladım, kırmızı bir şey.");
+    w.say("b", "user", "Kırmızı arabayı garaja koydum.");
+    w.say("c", "user", "Otomatik kapı kırmızı yanıyor.");
+    w.sync();
+    let search = |text: &str| w.store.search(&Query { text: text.into(), limit: 9, ..Query::default() }).unwrap();
+    // The word itself comes first, then the others; "oto" does not bring "otomatik".
+    let found = search("araba");
+    assert_eq!(found.hits.len(), 2);
+    assert!(found.hits[0].text.contains("arabay") && found.hits[1].text.contains("otomobil"));
+    assert!(found.synonyms.iter().any(|s| s.typed == "araba" && s.meant == "otomobil"));
+    assert!(found.words.iter().any(|t| t == "otomobil"));
+    let found = search("kırmızı arabamı");
+    assert!(found.hits[0].text.contains("otomobil"), "{:?}", found.hits);
+    // Nothing is said of words that brought nothing, and a phrase stays exact.
+    assert!(search("garaja").synonyms.is_empty());
+    assert!(search("hekim").synonyms.is_empty() && search("hekim").hits.is_empty());
+    assert!(search("\"araba\"").synonyms.is_empty());
 }
 
 #[test]
@@ -924,4 +950,110 @@ fn only_listed_backups_can_be_touched() {
     let odd = w.file("home/backups/archive-odd.db", "not a database");
     assert!(w.store.restore_backup("archive-odd.db").is_err());
     assert!(odd.exists() && w.store.everything().is_ok());
+}
+
+#[test]
+fn a_command_that_failed_is_told_once_before_it_runs_again() {
+    let w = World::new();
+    let known = |command: &str| crate::guard::failed_before(&paths(&w.dir), "p", command).unwrap();
+    let fail = |chat: &str| {
+        w.store.note_failure(chat, "p", "", "cargo  build", "error: linker `link.exe` not found at line 12").unwrap();
+    };
+    let warn = |chat: &str| w.store.warning(chat, "p", "cargo build").unwrap();
+    assert!(!known("cargo build"));
+    fail("one");
+    assert!(known("cargo build") && !known("cargo test"));
+    // Once may be chance, and nothing is known that helps.
+    assert!(warn("two").is_none());
+    fail("one");
+    assert!(warn("one").is_none(), "this chat has seen it");
+    fail("one");
+    let said = warn("two").unwrap();
+    assert!(said.times == 3 && said.error.contains("linker"));
+    // It ran and did not fail, so it is forgotten.
+    assert!(warn("three").is_none());
+    assert!(!known("cargo build"));
+
+    // With a lesson once is enough, and the lesson comes along.
+    w.store.learn("linker `link.exe` not found", "", "Install the C++ build tools").unwrap();
+    fail("one");
+    assert_eq!(warn("four").unwrap().lessons.len(), 1);
+}
+
+#[test]
+fn what_was_said_again_and_again_becomes_a_rule_only_when_accepted() {
+    let w = World::new();
+    w.say("a", "user", "Hayır, commit mesajını İngilizce yazma dedim.");
+    w.say("b", "user", "Yine aynı, commit mesajı İngilizce olmuş, yazma demiştim.");
+    w.sync();
+    assert!(w.store.habits().unwrap().is_empty(), "twice in one chat is not enough");
+    w.say("c", "user", "Commit mesajını bir daha İngilizce yazma.");
+    w.say("d", "user", "Şimdi hava durumunu göster.");
+    w.sync();
+    let found = w.store.habits().unwrap();
+    assert_eq!((found.len(), found[0].said.len()), (1, 3));
+    assert!(!w.store.rules_file().exists());
+    assert_eq!(code(w.store.accept_habit(found[0].id, "  ")), "bad_rule");
+    assert_eq!(code(w.store.accept_habit(-5, "x")), "no_habit");
+    w.file("home/rules.md", "# Mine\n- keep this");
+    w.store.accept_habit(found[0].id, "Commit mesajları Türkçe yazılır.\n# not a heading").unwrap();
+    let rules = fs::read_to_string(w.store.rules_file()).unwrap();
+    assert_eq!(rules, "# Mine\n- keep this\n- Commit mesajları Türkçe yazılır. # not a heading\n");
+    assert!(w.store.habits().unwrap().is_empty());
+}
+
+#[test]
+fn notes_about_missing_files_and_other_numbers_are_stale() {
+    let w = World::new();
+    let there = w.file("work/there.txt", "x");
+    let gone = w.dir.path().join("work").join("gone.txt");
+    let note = |text: &str| w.store.save_note("", text, false).unwrap();
+    note(&format!("The plan is in {} for now", there.display()));
+    note(&format!("The list is in {} for now", gone.display()));
+    note("The preview server listens on port 8080 locally");
+    note("The preview server listens on port 9090 locally");
+    let found = w.store.stale().unwrap();
+    // The temporary folder of a Linux computer is not one of those that are looked at.
+    assert_eq!(found.len(), if cfg!(windows) { 2 } else { 1 });
+    let old = found.iter().find(|s| s.text.contains("8080")).unwrap();
+    assert!(matches!(&old.why, crate::stale::Why::Contradicts { text, .. } if text.contains("9090")));
+    w.store.still_right(&old.key).unwrap();
+    assert!(w.store.stale().unwrap().iter().all(|s| !s.text.contains("8080")));
+    assert_eq!(code(w.store.still_right("x")), "bad_key");
+}
+
+#[test]
+fn work_put_off_is_listed_until_it_is_ticked_off() {
+    let w = World::new();
+    w.say("a", "user", "Güzel oldu. Karanlık temayı sonra yaparız.");
+    w.sync();
+    let found = w.store.open_ends().unwrap();
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].text, "Karanlık temayı sonra yaparız");
+    w.store.close_end(&found[0].key).unwrap();
+    assert!(w.store.open_ends().unwrap().is_empty());
+}
+
+#[test]
+fn nothing_is_kept_of_a_private_folder() {
+    let w = World::new();
+    let work = w.dir.path().join("work");
+    w.say("a", "user", "Before it was private: walrus.");
+    w.sync();
+    w.store.set_private_folder(&work.to_string_lossy(), true).unwrap();
+    w.say("b", "user", "Now it is private: narwhal.");
+    w.sync();
+    assert!(w.find("narwhal").is_empty());
+    assert_eq!(w.find("walrus").len(), 1);
+    let inside = work.join("deeper").to_string_lossy().into_owned();
+    assert!(w.store.is_private("any", &inside).unwrap());
+    assert!(!w.store.is_private("any", &format!("{}x", work.to_string_lossy())).unwrap());
+    w.store.note_failure("any", "p", &inside, "make", "error: secret plan").unwrap();
+    assert!(!crate::guard::failed_before(&paths(&w.dir), "p", "make").unwrap());
+    assert!(w.store.set_private_folder(&work.to_string_lossy(), false).unwrap().is_empty());
+    w.say("c", "user", "Open again: beluga.");
+    w.sync();
+    assert_eq!(w.find("beluga").len(), 1);
+    // What was said while it was private stays out.
+    assert!(w.find("narwhal").is_empty());
 }

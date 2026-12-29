@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.fr = {
   general: 'Cerveau général', chats: 'Conversations', search: 'Recherche', notes: 'Notes', catalog: 'Catalogue', settings: 'Réglages',
@@ -85,4 +89,29 @@ STRINGS.fr = {
   map_none: 'La carte n’a rien de ce nom.', map_files: 'Fichiers', map_lines: 'Lignes', map_definitions: 'Définitions',
   map_links: 'Liens', map_cut: 'Le projet est très grand, seule une partie a été lue.', map_picture: 'Les {0} fichiers les plus liés', map_others: 'Autres dossiers',
   map_folder: 'Ce n’est pas un dossier.', map_wide: 'Ce dossier est trop vaste. Choisissez un seul projet.',
+  care: 'Entretien', care_about: 'Ce que votre archive a remarqué\u00a0: des règles à garder, du travail resté en suspens, des notes qui ne sont plus valables et une vérification de ce qui est installé.',
+  care_rules: 'Règles proposées', care_rules_about: 'Tu as corrigé ceci plus d’une fois. Une règle n’est gardée que si tu le dis.', care_rules_none: 'Aucune correction répétée trouvée.',
+  care_rule: 'Règle', care_said: {one: 'Dit {0} fois', many: 'Dit {0} de fois', other: 'Dit {0} fois'}, care_rule_keep: 'Garder comme règle', care_rule_no: 'Pas une règle', care_rule_kept: 'Gardée. Chaque nouveau chat la verra.',
+  care_open: 'En suspens', care_open_about: 'Du travail remis avec des mots comme «\u00a0plus tard\u00a0» et jamais repris.', care_open_none: 'Rien n’est resté en suspens.', care_planned: 'dans la liste des tâches', care_done: 'Fait',
+  care_stale: 'Notes périmées', care_stale_about: 'Des notes sur des fichiers disparus, et des notes qui disent le contraire d’une plus récente.', care_stale_none: 'Toutes les notes sont encore valables.',
+  care_missing: 'N’existe plus\u00a0:', care_against: 'Une note plus récente dit\u00a0:', care_right: 'Toujours juste',
+  care_check: 'Vérifier ce qui est installé', care_check_about: 'Cherche dans tes skills et serveurs MCP des instructions cachées, des liens suspects et des tentatives de lecture de clés. Un signalement est une raison de regarder, pas une preuve.',
+  scan_now: 'Vérifier maintenant', scan_not_yet: 'Pas vérifié pendant cette visite.', scan_fine: {one: '{0} élément vérifié, rien à signaler.', many: '{0} d’éléments vérifiés, rien à signaler.', other: '{0} éléments vérifiés, rien à signaler.'},
+  scan_count: {one: '{0} élément vérifié, à regarder\u00a0: {1}', many: '{0} d’éléments vérifiés, à regarder\u00a0: {1}', other: '{0} éléments vérifiés, à regarder\u00a0: {1}'}, scan_changed: 'Modifié depuis la dernière vérification.', scan_found: {one: '{0} signalement', many: '{0} de signalements', other: '{0} signalements'},
+  scan_trust: 'Faire confiance', scan_trust_sure: 'Ne plus le signaler tant qu’il ne change pas\u202f?', scan_danger: 'Danger', scan_warn: 'À regarder', scan_server: 'Serveur MCP', scan_skill: 'Skill',
+  scan_hidden_text: 'Caractères invisibles', scan_reordered_text: 'Texte affiché dans un autre ordre que celui où il est écrit', scan_hidden_comment: 'Instructions dans un commentaire caché', scan_injection: 'Tente de passer outre les instructions du modèle',
+  scan_download_run: 'Télécharge quelque chose et l’exécute aussitôt', scan_encoded_command: 'Exécute une commande encodée', scan_secret_access: 'Lit des clés ou des mots de passe', scan_secret_theft: 'Lit des clés et les envoie à l’extérieur',
+  scan_raw_ip: 'Se connecte à une adresse IP brute', scan_short_link: 'Lien raccourci qui cache sa destination', scan_drop_site: 'Adresse servant à collecter des données', scan_plain_http: 'Connexion sans chiffrement',
+  scan_risky_env: 'Variable d’environnement risquée', scan_program: 'Contient un fichier de programme', scan_link: 'Lien vers un fichier hors du dossier', scan_not_checked: 'Vérification impossible',
+  private: 'Dossiers privés', private_about: 'Les chats de ces dossiers ne sont plus archivés à partir de maintenant. Ce qui a été archivé auparavant reste jusqu’à ce que tu le supprimes.', private_add: 'Ajouter un dossier', private_end: 'Archiver de nouveau',
+  import_title: 'Importer d’autres chats', import_about: 'Le fichier d’export de ChatGPT, claude.ai ou Gemini (ZIP ou JSON). Il est lu uniquement sur cet ordinateur.', import_choose: 'Choisir un fichier',
+  import_done: '{0}\u00a0: {1} chats et {2} messages ajoutés.', import_already: 'Déjà présents\u00a0: {0}.', import_skipped: 'Illisibles\u00a0: {0}.',
+  sum_save: 'Enregistrer en page', sum_about: 'Enregistre le résumé de cette période sous forme de page à partager. Lis-la d’abord\u00a0: elle contient les titres de tes chats.', sum_done: 'Enregistré\u00a0: {0}', sum_title: 'Résumé', sum_days: 'Jour par jour', sum_reason: 'Raison', sum_fix: 'Solution',
+  sum_files: 'Fichiers les plus modifiés', sum_written: 'Écrit dans le cache', sum_more: 'et {0} de plus', sum_incomplete: 'Toutes les réponses n’ont pas encore été comptées.', sum_footer: 'Créé avec Antimatter',
+  skill_make: 'Créer une skill', skill_make_about: 'Un brouillon tiré de ce chat. Réduis-le aux étapes qui ont marché, puis enregistre.', skill_name: 'Nom', skill_when: 'Quand elle est utilisée', skill_text: 'Instructions',
+  skill_made: 'Enregistrée. Elle est sur l’étagère, désactivée jusqu’à ce que tu en aies besoin.', skill_exists: 'Tu as déjà une skill portant ce nom.', skill_replace: 'La remplacer',
+  unsafe_skill: 'Cette skill a été refusée, car la vérification y a trouvé quelque chose de dangereux.', server_unsafe: 'Ce serveur a été refusé, car la vérification y a trouvé quelque chose de dangereux.', changed: 'Cette skill a changé depuis son ajout, elle reste donc désactivée.',
+  secret: 'Ceci contient quelque chose qui ressemble à une clé ou à un mot de passe. Retire-le d’abord.', html_export: 'Cet export est en HTML. Choisis JSON au moment d’exporter.', not_export: 'Ce n’est pas un export de ChatGPT, claude.ai ou Gemini.', broken_export: 'Le fichier d’export est endommagé.',
+  too_large: 'Ce fichier est trop volumineux.', importing: 'Un autre import est encore en cours.', bad_folder: 'Ce dossier ne peut pas être utilisé.', too_many: 'Il y a trop de dossiers privés.', bad_date: 'Cette date ne peut pas être utilisée.',
+  not_installed: 'N’est plus installé.', not_checked: 'La vérification a été impossible, on ne peut donc pas lui faire confiance.',
 };

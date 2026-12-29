@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-skill-draft"
+description = "Enables the skill_draft command without any pre-configured scope."
+commands.allow = ["skill_draft"]
+
+[[permission]]
+identifier = "deny-skill-draft"
+description = "Denies the skill_draft command without any pre-configured scope."
+commands.deny = ["skill_draft"]

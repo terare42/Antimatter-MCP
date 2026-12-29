@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Written memory: notes, a brain per chat, one brain for all, and deleting.
 
 use rusqlite::{Connection, OptionalExtension, params};
@@ -201,7 +205,9 @@ impl Store {
     /// Stops or resumes archiving one chat. Resuming also brings in what was said meanwhile.
     pub fn skip_session(&self, session: &str, skip: bool) -> Result<()> {
         self.write(|tx| {
-            if !tx.prepare("SELECT 1 FROM sessions WHERE id=?")?.exists([session])? {
+            // A chat can be kept out before anything of it was archived.
+            let known = tx.prepare("SELECT 1 FROM sessions WHERE id=?")?.exists([session])?;
+            if !known && uuid::Uuid::try_parse(session).is_err() {
                 return Err(refused("no_session", format!("No such session in the archive: {session}")));
             }
             if skip {

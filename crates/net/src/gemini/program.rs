@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The Google way: the user's own, unchanged Antigravity program (`agy`), started without a window.
 //! Its sign-in lives in the system's keychain, and nothing here looks for it.
 

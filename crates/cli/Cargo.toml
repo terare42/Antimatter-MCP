@@ -1,10 +1,15 @@
 [package]
-name = "antimatter"
+name = "antimatter-cli"
 description = "Permanent memory for Claude Code, as an MCP server"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+
+[[bin]]
+# Not the name of the package: next to it, the bundler puts a program where cargo keeps a folder of that name.
+name = "antimatter"
+path = "src/main.rs"
 
 [dependencies]
 antimatter-core.workspace = true

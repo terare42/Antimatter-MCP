@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! How the archive is put into words for Claude. The same pieces serve the tools and the hooks.
 
 use antimatter_core::error::Result;
@@ -77,8 +81,16 @@ pub fn listing<'a>(lines: impl IntoIterator<Item = &'a Line>, mut room: usize, e
 
 /// A message body must not be able to look like the next message of the list it stands in.
 pub fn body(text: &str) -> String {
-    let text = text.replace("\n--- #", "\n  --- #").replace("\n[Antimatter]", "\n  [Antimatter]");
-    if text.starts_with("--- #") { format!("  {text}") } else { text }
+    let mut text = text.to_owned();
+    for mark in ["--- #", "[Antimatter]"] {
+        for end in ['\n', '\r'] {
+            text = text.replace(&format!("{end}{mark}"), &format!("{end}  {mark}"));
+        }
+        if text.starts_with(mark) {
+            text.insert_str(0, "  ");
+        }
+    }
+    text
 }
 
 /// A lesson or a decision, with what a reader needs to judge it.
@@ -130,6 +142,10 @@ pub fn after_compaction(store: &Store, session: &str) -> Result<String> {
     Ok(out.join("\n\n"))
 }
 
+/// All that a private chat hears.
+pub const PRIVATE: &str = "The user made this chat private: Antimatter does not archive it. Do not save notes, \
+     decisions, lessons or a brain from it.";
+
 /// Paid for in every chat, so it only says what is there. The rest is a call away.
 pub fn at_start(store: &Store, session: &str, project: &str) -> Result<String> {
     let (general, own) = (store.brain(GENERAL)?.text, store.brain(session)?.text);
@@ -152,6 +168,13 @@ pub fn at_start(store: &Store, session: &str, project: &str) -> Result<String> {
     }
     if !recent.is_empty() {
         out.push(format!("Latest chats here:\n{}", recent.join("\n")));
+    }
+    if store.new_habits()? {
+        out.push(
+            "The user made the same correction in several chats. Offer once, at a fitting moment, to make it a rule: \
+             context_habits."
+                .to_owned(),
+        );
     }
     Ok(out.join("\n"))
 }
@@ -205,6 +228,14 @@ mod tests {
         for (client, archived) in [("claude-code", true), ("claude-ai", false), ("codex-mcp-client", false)] {
             let text = instructions(home.path(), Some(client));
             assert_eq!(!text.contains("NOT archived"), archived, "{client}");
+        }
+    }
+
+    #[test]
+    fn a_record_does_not_look_like_two() {
+        for text in ["a\r--- #7 x", "a\r[Antimatter] x", "[Antimatter] x", "--- #7", "a\n--- #7"] {
+            let out = body(text);
+            assert!(out.split(['\r', '\n']).all(|l| !l.starts_with("--- #") && !l.starts_with("[Anti")), "{out:?}");
         }
     }
 }

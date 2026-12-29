@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.pt = {
   general: 'Cérebro geral', chats: 'Conversas', search: 'Buscar', notes: 'Notas', catalog: 'Catálogo', settings: 'Configurações',
@@ -94,4 +98,29 @@ STRINGS.pt = {
   map_none: 'O mapa não tem nada com esse nome.', map_files: 'Arquivos', map_lines: 'Linhas', map_definitions: 'Definições',
   map_links: 'Ligações', map_cut: 'O projeto é muito grande, por isso só uma parte foi lida.', map_picture: 'Os {0} arquivos com mais ligações', map_others: 'Outras pastas',
   map_folder: 'Isto não é uma pasta.', map_wide: 'Esta pasta é ampla demais. Escolha um único projeto.',
+  care: 'Manutenção', care_about: 'O que o seu arquivo percebeu: regras para manter, trabalho deixado em aberto, notas que não valem mais e uma verificação do que está instalado.',
+  care_rules: 'Regras propostas', care_rules_about: 'Você corrigiu isto mais de uma vez. Uma regra só é mantida quando você disser.', care_rules_none: 'Nenhuma correção repetida encontrada.',
+  care_rule: 'Regra', care_said: {one: 'Dito {0} vez', many: 'Dito {0} de vezes', other: 'Dito {0} vezes'}, care_rule_keep: 'Manter como regra', care_rule_no: 'Não é uma regra', care_rule_kept: 'Mantida. Todo chat novo vai vê-la.',
+  care_open: 'Em aberto', care_open_about: 'Trabalho adiado com palavras como “depois” e não retomado.', care_open_none: 'Nada ficou em aberto.', care_planned: 'na lista de tarefas', care_done: 'Feito',
+  care_stale: 'Notas desatualizadas', care_stale_about: 'Notas sobre arquivos que não existem mais e notas que dizem o contrário de uma mais recente.', care_stale_none: 'Todas as notas continuam valendo.',
+  care_missing: 'Não existe mais:', care_against: 'Uma nota mais recente diz:', care_right: 'Continua certa',
+  care_check: 'Verificar o que está instalado', care_check_about: 'Procura nas suas skills e servidores MCP instruções ocultas, links suspeitos e tentativas de ler chaves. Um achado é motivo para olhar, não uma prova.',
+  scan_now: 'Verificar agora', scan_not_yet: 'Não verificado nesta visita.', scan_fine: {one: '{0} item verificado, nada a relatar.', many: '{0} de itens verificados, nada a relatar.', other: '{0} itens verificados, nada a relatar.'},
+  scan_count: {one: '{0} item verificado, para olhar: {1}', many: '{0} de itens verificados, para olhar: {1}', other: '{0} itens verificados, para olhar: {1}'}, scan_changed: 'Mudou desde a última verificação.', scan_found: {one: '{0} achado', many: '{0} de achados', other: '{0} achados'},
+  scan_trust: 'Confiar', scan_trust_sure: 'Não avisar de novo até que mude?', scan_danger: 'Perigo', scan_warn: 'Olhe isto', scan_server: 'Servidor MCP', scan_skill: 'Skill',
+  scan_hidden_text: 'Caracteres invisíveis', scan_reordered_text: 'Texto exibido em uma ordem diferente da escrita', scan_hidden_comment: 'Instruções dentro de um comentário oculto', scan_injection: 'Tenta sobrepor as instruções do modelo',
+  scan_download_run: 'Baixa algo e executa na hora', scan_encoded_command: 'Executa um comando codificado', scan_secret_access: 'Lê chaves ou senhas', scan_secret_theft: 'Lê chaves e as envia para fora',
+  scan_raw_ip: 'Conecta-se a um endereço IP direto', scan_short_link: 'Link encurtado que esconde o destino', scan_drop_site: 'Endereço usado para coletar dados', scan_plain_http: 'Conexão sem criptografia',
+  scan_risky_env: 'Variável de ambiente arriscada', scan_program: 'Contém um arquivo de programa', scan_link: 'Link para um arquivo fora da pasta', scan_not_checked: 'Não foi possível verificar',
+  private: 'Pastas privadas', private_about: 'A partir de agora, os chats nestas pastas não são arquivados. O que foi arquivado antes permanece até você excluir.', private_add: 'Adicionar pasta', private_end: 'Voltar a arquivar',
+  import_title: 'Trazer outros chats', import_about: 'O arquivo de exportação do ChatGPT, do claude.ai ou do Gemini (ZIP ou JSON). Ele é lido somente neste computador.', import_choose: 'Escolher arquivo',
+  import_done: '{0}: {1} chats e {2} mensagens adicionados.', import_already: 'Já estavam aqui: {0}.', import_skipped: 'Não foi possível ler: {0}.',
+  sum_save: 'Salvar como página', sum_about: 'Salva o resumo deste período como uma página que você pode compartilhar. Leia antes: ela contém os títulos dos seus chats.', sum_done: 'Salvo: {0}', sum_title: 'Resumo', sum_days: 'Dia a dia', sum_reason: 'Motivo', sum_fix: 'Solução',
+  sum_files: 'Arquivos mais alterados', sum_written: 'Gravado no cache', sum_more: 'e mais {0}', sum_incomplete: 'Nem todas as respostas foram contadas ainda.', sum_footer: 'Feito com o Antimatter',
+  skill_make: 'Criar uma skill', skill_make_about: 'Um rascunho deste chat. Reduza aos passos que funcionaram e depois salve.', skill_name: 'Nome', skill_when: 'Quando é usada', skill_text: 'Instruções',
+  skill_made: 'Salva. Ela está na prateleira, desativada até você precisar.', skill_exists: 'Você já tem uma skill com este nome.', skill_replace: 'Substituir',
+  unsafe_skill: 'Esta skill foi recusada porque a verificação encontrou algo perigoso nela.', server_unsafe: 'Este servidor foi recusado porque a verificação encontrou algo perigoso nele.', changed: 'Esta skill mudou desde que foi adicionada, por isso continua desativada.',
+  secret: 'Isto contém algo que parece uma chave ou senha. Retire primeiro.', html_export: 'Esta exportação está em HTML. Escolha JSON ao exportar.', not_export: 'Isto não é uma exportação do ChatGPT, do claude.ai nem do Gemini.', broken_export: 'O arquivo de exportação está danificado.',
+  too_large: 'Este arquivo é grande demais.', importing: 'Outra importação ainda está em andamento.', bad_folder: 'Esta pasta não pode ser usada.', too_many: 'Há pastas privadas demais.', bad_date: 'Esta data não pode ser usada.',
+  not_installed: 'Não está mais instalado.', not_checked: 'Não foi possível verificar, por isso não dá para confiar.',
 };

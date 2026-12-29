@@ -1,3 +1,7 @@
+; This Source Code Form is subject to the terms of the Mozilla Public
+; License, v. 2.0. If a copy of the MPL was not distributed with this
+; file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 ; Connects every AI app found on the computer the first time, so that nothing is left to do by hand (a
 ; later installation leaves alone what the user disconnected), and takes the connections out again before the program is removed. The archive stays.
 

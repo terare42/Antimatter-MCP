@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The trash: what is deleted or shortened goes here first and can be put back until the trash is emptied.
 
 use rusqlite::{Connection, OptionalExtension, params};
@@ -127,6 +131,17 @@ fn drop_message(tx: &Connection, id: i64) -> Result<usize> {
     if let Some(session) = &session {
         tx.execute("DELETE FROM brain_history WHERE session=?", [session])?;
     }
+    // The error it tells of was also kept for the warning before a command.
+    let text = one_line(&crate::store::body(tx, id)?);
+    let failures: Vec<(i64, String)> = tx
+        .prepare("SELECT key, error FROM failures")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    for (key, error) in failures {
+        if text.contains(&one_line(&error)) {
+            tx.execute("DELETE FROM failures WHERE key=?", [key])?;
+        }
+    }
     erase(tx, &[id], session.is_none())
 }
 
@@ -156,7 +171,7 @@ fn chat_ids(tx: &Connection, session: &str) -> Result<(Vec<i64>, Vec<i64>)> {
 /// Deletes a chat with its subagents, title and brain, and keeps it from being archived again.
 fn drop_chat(tx: &Connection, session: &str, own: &[i64], brain: &[i64]) -> Result<usize> {
     set_setting(tx, &format!("skip:{session}"), Some("1"))?;
-    for table in ["brain_history", "titles", "usage", "served"] {
+    for table in ["brain_history", "titles", "usage", "served", "failures"] {
         tx.execute(&format!("DELETE FROM {table} WHERE session=?"), [session])?;
     }
     Ok(erase(tx, own, true)? + erase(tx, brain, false)?)
@@ -533,4 +548,22 @@ fn put_ties_back(tx: &Connection, n: i64) -> Result<()> {
         )?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn the_error_of_a_deleted_message_is_not_told_again() {
+        let (_dir, store) = crate::private::tests::world();
+        store.note_failure("one", "p", "", "make", "Exit code 2\nno walrus at the harbour").unwrap();
+        store.note_failure("one", "p", "", "test", "Exit code 2\nsomething else").unwrap();
+        store.save_note("", "Exit code 2\nno walrus at the harbour", false).unwrap();
+        let id: i64 = store.db.query_row("SELECT max(id) FROM messages", [], |r| r.get(0)).unwrap();
+        store.trash_message(id).unwrap();
+        let left: Vec<String> = {
+            let mut all = store.db.prepare("SELECT error FROM failures").unwrap();
+            all.query_map([], |r| r.get(0)).unwrap().map(|r| r.unwrap()).collect()
+        };
+        assert_eq!(left, ["Exit code 2\nsomething else"]);
+    }
 }

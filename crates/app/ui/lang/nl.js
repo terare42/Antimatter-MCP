@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.nl = {
   general: 'Algemeen brein', chats: 'Chats', search: 'Zoeken', notes: 'Notities', catalog: 'Catalogus', settings: 'Instellingen',
@@ -82,4 +86,29 @@ STRINGS.nl = {
   map_none: 'De kaart heeft niets met die naam.', map_files: 'Bestanden', map_lines: 'Regels', map_definitions: 'Definities',
   map_links: 'Verbanden', map_cut: 'Het project is erg groot, dus is maar een deel gelezen.', map_picture: 'De {0} bestanden met de meeste verbanden', map_others: 'Andere mappen',
   map_folder: 'Dit is geen map.', map_wide: 'Deze map is te ruim. Kies één project.',
+  care: 'Onderhoud', care_about: 'Wat je archief is opgevallen: regels om te bewaren, werk dat is blijven liggen, notities die niet meer kloppen en een controle van wat er is geïnstalleerd.',
+  care_rules: 'Voorgestelde regels', care_rules_about: 'Dit heb je meer dan eens gecorrigeerd. Een regel wordt alleen bewaard als jij het zegt.', care_rules_none: 'Geen herhaalde correctie gevonden.',
+  care_rule: 'Regel', care_said: {one: '{0} keer gezegd', other: '{0} keer gezegd'}, care_rule_keep: 'Als regel bewaren', care_rule_no: 'Geen regel', care_rule_kept: 'Bewaard. Elke nieuwe chat ziet hem.',
+  care_open: 'Blijven liggen', care_open_about: 'Werk dat met woorden als ‘later’ is uitgesteld en niet meer is opgepakt.', care_open_none: 'Er is niets blijven liggen.', care_planned: 'op de takenlijst', care_done: 'Klaar',
+  care_stale: 'Verouderde notities', care_stale_about: 'Notities over bestanden die er niet meer zijn, en notities die het tegenovergestelde zeggen van een nieuwere.', care_stale_none: 'Elke notitie klopt nog.',
+  care_missing: 'Bestaat niet meer:', care_against: 'Een nieuwere notitie zegt:', care_right: 'Klopt nog',
+  care_check: 'Controleren wat er is geïnstalleerd', care_check_about: 'Doorzoekt je skills en MCP-servers op verborgen instructies, verdachte links en pogingen om sleutels te lezen. Een bevinding is een reden om te kijken, geen bewijs.',
+  scan_now: 'Nu controleren', scan_not_yet: 'Niet gecontroleerd tijdens dit bezoek.', scan_fine: {one: '{0} item gecontroleerd, niets te melden.', other: '{0} items gecontroleerd, niets te melden.'},
+  scan_count: {one: '{0} item gecontroleerd, te bekijken: {1}', other: '{0} items gecontroleerd, te bekijken: {1}'}, scan_changed: 'Gewijzigd sinds de vorige controle.', scan_found: {one: '{0} bevinding', other: '{0} bevindingen'},
+  scan_trust: 'Vertrouwen', scan_trust_sure: 'Niet meer melden tot het verandert?', scan_danger: 'Gevaar', scan_warn: 'Bekijk dit', scan_server: 'MCP-server', scan_skill: 'Skill',
+  scan_hidden_text: 'Onzichtbare tekens', scan_reordered_text: 'Tekst die in een andere volgorde wordt getoond dan hij is geschreven', scan_hidden_comment: 'Instructies in een verborgen opmerking', scan_injection: 'Probeert de instructies van het model te overschrijven',
+  scan_download_run: 'Downloadt iets en voert het meteen uit', scan_encoded_command: 'Voert een gecodeerde opdracht uit', scan_secret_access: 'Leest sleutels of wachtwoorden', scan_secret_theft: 'Leest sleutels en stuurt ze naar buiten',
+  scan_raw_ip: 'Maakt verbinding met een kaal IP-adres', scan_short_link: 'Verkorte link die zijn doel verbergt', scan_drop_site: 'Adres dat wordt gebruikt om gegevens te verzamelen', scan_plain_http: 'Verbinding zonder versleuteling',
+  scan_risky_env: 'Riskante omgevingsvariabele', scan_program: 'Bevat een programmabestand', scan_link: 'Koppeling naar een bestand buiten de map', scan_not_checked: 'Kon niet worden gecontroleerd',
+  private: 'Privémappen', private_about: 'Chats in deze mappen worden vanaf nu niet meer gearchiveerd. Wat eerder is gearchiveerd, blijft tot je het verwijdert.', private_add: 'Map toevoegen', private_end: 'Weer archiveren',
+  import_title: 'Andere chats binnenhalen', import_about: 'Het exportbestand van ChatGPT, claude.ai of Gemini (ZIP of JSON). Het wordt alleen op deze computer gelezen.', import_choose: 'Bestand kiezen',
+  import_done: '{0}: {1} chats en {2} berichten toegevoegd.', import_already: 'Al aanwezig: {0}.', import_skipped: 'Kon niet worden gelezen: {0}.',
+  sum_save: 'Als pagina opslaan', sum_about: 'Slaat de samenvatting van deze periode op als pagina die je kunt delen. Lees hem eerst: de titels van je chats staan erin.', sum_done: 'Opgeslagen: {0}', sum_title: 'Samenvatting', sum_days: 'Dag voor dag', sum_reason: 'Reden', sum_fix: 'Oplossing',
+  sum_files: 'Meest gewijzigde bestanden', sum_written: 'Naar de cache geschreven', sum_more: 'en nog {0}', sum_incomplete: 'Nog niet elk antwoord is meegeteld.', sum_footer: 'Gemaakt met Antimatter',
+  skill_make: 'Een skill maken', skill_make_about: 'Een concept uit deze chat. Kort het in tot de stappen die werkten en sla dan op.', skill_name: 'Naam', skill_when: 'Wanneer hij wordt gebruikt', skill_text: 'Instructies',
+  skill_made: 'Opgeslagen. Hij staat op de plank, uitgeschakeld tot je hem nodig hebt.', skill_exists: 'Je hebt al een skill met deze naam.', skill_replace: 'Vervangen',
+  unsafe_skill: 'Deze skill is geweigerd omdat de controle er iets gevaarlijks in vond.', server_unsafe: 'Deze server is geweigerd omdat de controle er iets gevaarlijks in vond.', changed: 'Deze skill is gewijzigd sinds hij is toegevoegd en blijft daarom uit.',
+  secret: 'Dit bevat iets dat op een sleutel of wachtwoord lijkt. Haal dat er eerst uit.', html_export: 'Deze export is in HTML. Kies JSON bij het exporteren.', not_export: 'Dit is geen export van ChatGPT, claude.ai of Gemini.', broken_export: 'Het exportbestand is beschadigd.',
+  too_large: 'Dit bestand is te groot.', importing: 'Er loopt nog een andere import.', bad_folder: 'Deze map kan niet worden gebruikt.', too_many: 'Er zijn te veel privémappen.', bad_date: 'Deze datum kan niet worden gebruikt.',
+  not_installed: 'Is niet meer geïnstalleerd.', not_checked: 'Het kon niet worden gecontroleerd en is daarom niet te vertrouwen.',
 };

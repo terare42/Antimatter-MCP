@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 /* ---- language and small helpers ---- */
 let words = STRINGS.tr, locale = 'tr', plural = new Intl.PluralRules('tr');
@@ -56,7 +60,7 @@ const fold = s => s.toLocaleLowerCase('tr').replaceAll('ı', 'i').normalize('NFD
 const plain = s => s.replace(/\r\n?/g, '\n').trim();
 
 /* ---- asking the native side ---- */
-const PATIENCE = {backup: 0, connect: 0, disconnect: 0, update: 0, update_get: 0, traces: 0, purge: 0, leaks: 0, mask: 0, delete: 0, forget: 0, restore: 0, empty_trash: 0, compressible: 0, compress: 0, everything: 0, forget_everything: 0, restore_backup: 0, project_map: 0, map_about: 0, servers_find: 90, server_add: 90};
+const PATIENCE = {import_chats: 0, summary_save: 0, private_folder_add: 0, installed_check: 0, backup: 0, connect: 0, disconnect: 0, update: 0, update_get: 0, traces: 0, purge: 0, leaks: 0, mask: 0, delete: 0, forget: 0, restore: 0, empty_trash: 0, compressible: 0, compress: 0, everything: 0, forget_everything: 0, restore_backup: 0, project_map: 0, map_about: 0, servers_find: 90, server_add: 90};
 const BRAIN_CHARS = 8000;
 class Trouble extends Error { constructor(code, text) { super(text); this.code = code; } }
 function ask(command, args = {}) {
@@ -105,6 +109,7 @@ const SIGNS = {
   general: [['s', 'M12 12V5M12 12 6 18M12 12l6 6'], ['f', 'M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM6 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM18 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z']],
   chats: [['f', 'M2 3h13v10H9l-4 4v-4H2Z'], ['f', 'M17 8h5v10h-3v4l-4-4H9l3-3h5Z']],
   search: [['s', 'M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12ZM14.5 14.5 21 21']],
+  care: [['f', 'M9 2h6v3H9Z'], ['f', 'M4 4h4v2h8V4h4v18H4Z'], ['cut', 'm8 14 3 3 5-6']],
   notes: [['f', 'M4 2h10l6 6v14H4Z'], ['cut', 'M8 12h8M8 17h8']],
   catalog: [['f', 'M3 3h8v8H3ZM3 13h8v8H3ZM13 13h8v8h-8ZM17 1l5.5 5.5L17 12l-5.5-5.5Z']],
   timeline: [['s', 'M2 12h20'], ['f', 'M3 3h6v6H3ZM9 15h6v6H9ZM15 3h6v6h-6Z']],
@@ -420,7 +425,7 @@ function drawMap({nodes, edges}, go) {
 
 /* ---- views ---- */
 /** Each view gives {el, focus?, refresh?, save?, leave?}. `turn` tells an answer that comes too late from one that still counts. */
-const PLACES = ['general', 'chats', 'timeline', 'search', 'notes', 'ledger', 'catalog', 'servers', 'map', 'usage', 'settings'];
+const PLACES = ['general', 'chats', 'timeline', 'search', 'notes', 'ledger', 'care', 'catalog', 'servers', 'map', 'usage', 'settings'];
 let place = 'general', view = {}, turn = 0, info = null, list = [];
 const search = {text: '', days: '', found: null, top: 0};
 const filter = {chats: '', catalog: '', kind: '', off: '', ledger: '', entry: '', servers: '', map: ''};
@@ -436,8 +441,8 @@ function showPlaces() {
 function showGauge() {
   if (!info) return;
   const n = tokens(info.chars), bar = h('i');
-  bar.style.transform = `scaleX(${Math.min(1, Math.max(n / 2e9, .012))})`;
-  $('#gauge').replaceChildren(...[h('div.bar', {'aria-hidden': 'true'}, bar), h('span.num', {}, t('gauge', short(n), short(2e9))), info.paused && h('b', {}, t('paused')),
+  bar.style.transform = `scaleX(${Math.min(1, Math.max(n / 3e9, .012))})`;
+  $('#gauge').replaceChildren(...[h('div.bar', {'aria-hidden': 'true'}, bar), h('span.num', {}, t('gauge', short(n), short(3e9))), info.paused && h('b', {}, t('paused')),
     !info.connected && h('button.link', {onclick: () => go('settings')}, t('connect') + ': Claude Code')].filter(Boolean));
 }
 /** Above the gauge, in every view: the update button, or how far the download is. */
@@ -588,7 +593,7 @@ const VIEWS = {
       const sweep = size >= 3 && size <= 1000 && sweeper(text, async () => { await loadChats(); await run(); input.focus(); });
       if (!f.hits.length) return out.replaceChildren(h('p.empty', {}, t('no_match', text)), sweep || '');
       const names = new Map(list.map(c => [c.id, c.title]));
-      out.replaceChildren(h('p.soft.small', {role: 'status'}, t(f.hits.length >= 60 ? 'results_cap' : 'results', f.hits.length), f.spellings.length ? ' · ' + t('also_searched', [...new Set(f.spellings.map(s => s.meant))].join(', ')) : ''), sweep || '', h('ul', {}, f.hits.map(x => h('li', {}, h('button.hit', {onclick: () => { search.top = $('#view').scrollTop; openHit(x); }},
+      out.replaceChildren(h('p.soft.small', {role: 'status'}, t(f.hits.length >= 60 ? 'results_cap' : 'results', f.hits.length), f.spellings.length + f.synonyms.length ? ' · ' + t('also_searched', [...new Set([...f.spellings, ...f.synonyms].map(s => s.meant))].join(', ')) : ''), sweep || '', h('ul', {}, f.hits.map(x => h('li', {}, h('button.hit', {onclick: () => { search.top = $('#view').scrollTop; openHit(x); }},
         h('span.soft.small.num.line1.r-' + x.role, {}, [t(x.role), when(x.ts), names.get(x.session)].filter(Boolean).join(' · ')), h('span.text', {}, marked(x.text, f.words)))))));
     }
     if (!list.length) loadChats().then(() => mine === turn && search.found && show()).catch(() => {});
@@ -760,7 +765,7 @@ const VIEWS = {
     }
     if (!list.length) await loadChats();
     if (mine === turn) await run();
-    return {el: h('div.place', {}, field('timeline', null, h('div.row.tools', {}, pick([[1, t('one_day')], [7, t('one_week')]], period.days, v => { period.days = v; run(); }, t('timeline')), before, date, after)), h('div.page', {}, out)),
+    return {el: h('div.place', {}, field('timeline', null, h('div.row.tools', {}, pick([[1, t('one_day')], [7, t('one_week')]], period.days, v => { period.days = v; run(); }, t('timeline')), before, date, after, summaryButton(() => ({first: dayOf(new Date(last() + 'T12:00'), 1 - period.days), days: period.days})))), h('div.page', {}, out)),
       focus: () => date.focus(), refresh: () => !period.last && !out.contains(document.activeElement) && run(true)};
   },
 
@@ -820,6 +825,7 @@ const VIEWS = {
       refresh: () => !out.contains(document.activeElement) && !$('details[open]', out) && run(true)};
   },
 
+  care: () => careView(),
   async settings() {
     const [now] = await Promise.all([ask('overview'), loadChats()]);
     info = now; showGauge();
@@ -844,7 +850,7 @@ const VIEWS = {
     const renewal = h('div.section');
     const updates = () => renewal.replaceChildren(line(t('updates'), t('updates_about'),
       h('button.btn', {onclick: () => showNotes()}, t('update_notes')), h('button.btn.main', {onclick: press(() => getUpdate())}, t('update'))));
-    const store = storage(line), gemini = geminiCard(line);
+    const store = storage(line), gemini = geminiCard(line), hidden = privateFolders(line);
     const guard = h('div');
     /** Looks for secrets, then asks with the number before it hides them. */
     async function shield() {
@@ -865,7 +871,7 @@ const VIEWS = {
       })}, t('shield_check'));
       guard.replaceChildren(line(t('shield'), !state ? t('shield_about') : state.outdated ? t('shield_old') : t('shield_clean', when(state.checked)), check));
     }
-    await Promise.all([shield(), store.fresh(), gemini.fresh()]);
+    await Promise.all([shield(), store.fresh(), gemini.fresh(), hidden.fresh()]);
     connections(); skips(); updates();
     const tongue = h('select', {'aria-label': t('language'), onchange: async () => {
       const code = tongue.value;
@@ -877,7 +883,7 @@ const VIEWS = {
     return {el: h('div.place', {}, field('settings'), h('div.page', {}, h('div', {}, line(t('language'), t('language_about'), tongue),
       line(t('archiving'), t('archiving_about'), toggle(!info.paused, t('archiving'), async on => { await ask('switch', {paused: !on, recall: null}); info.paused = !on; showGauge(); })),
       line(t('recall'), t('recall_about'), toggle(info.recall, t('recall'), async on => { await ask('switch', {paused: null, recall: on}); info.recall = on; })),
-      line(t('backup_title'), t('backup_about'), copy)), guard, gemini.el, renewal, link, skipped, store.el,
+      line(t('backup_title'), t('backup_about'), copy), importLine(line)), guard, gemini.el, renewal, link, hidden.el, skipped, store.el,
       h('div.section', {}, h('div.row', {}, h('h2.grow', {}, t('facts')), h('button.btn', {onclick: press(() => ask('show_folder'))}, t('open_folder'))), h('dl.facts', {}, facts.map(([k, v]) => h('div', {}, h('dt.soft.small', {}, t(k)), h('dd.num', {}, v)))), h('p.soft.small', {}, info.folder)),
       h('div.section', {}, h('h2', {}, t('keys')), h('div.keys', {}, [['Ctrl K', 'key_search'], ['Ctrl F', 'key_filter'], ['Ctrl S', 'key_save'], ['Ctrl 1 – 9', 'key_views']].flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, t(v))])))))};
   },
@@ -982,6 +988,7 @@ async function chatDetail(id, closed, changed) {
       data.summary && h('section.section', {}, h('div.row', {}, h('h2.grow', {}, t('summary')), h('button.link', {onclick: () => openText(t('summary'), c.title, data.summary.text)}, t('more'))), h('p.clamp.soft', {}, data.summary.text)),
       data.files.length > 0 && block(t('files'), data.files.map(f => h('li.small', {}, f)), ''),
       h('section.row', {}, h('div.row.grow', {}, toggle(!c.skip, t('skip_this'), async on => { await ask('skip', {id, skip: !on}); c.skip = !on; await changed(); }), h('span', {}, t('skip_this'))),
+        h('button.btn', {onclick: press(() => skillForm(id))}, t('skill_make')),
         (remover(t('remove_chat'), t('remove_chat_sure', c.count), async () => { await ask('forget', {id}); setDraft('b:' + id, null); brains.delete(id); binned(); closed(); await changed(); })))));
     body.scrollTop = 0;
   }

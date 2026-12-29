@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Whole copies of the archive: listing them, going back to one, deleting one, and starting over.
 
 use std::fs;
@@ -17,7 +21,7 @@ use crate::trash::SKIPPED;
 /// The archive grows while the user thinks it over, by about this much at most.
 const GROWTH: i64 = 1_000;
 /// What the user set stays as it is when an older copy comes back.
-const KEPT: &str = r"key IN ('paused','recall_off','lang') OR key LIKE 'gemini\_%' ESCAPE '\'";
+const KEPT: &str = r"key IN ('paused','recall_off','lang','private_folders') OR key LIKE 'gemini\_%' ESCAPE '\'";
 
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct Copy {
@@ -170,7 +174,8 @@ impl Store {
                  UPDATE sessions SET asked=NULL, first_ts=0, last_ts=0, first_id=0, last_id=0, live_id=0,
                    count=0, chars=0, folds=0;
                  DELETE FROM brain_history; DELETE FROM titles; DELETE FROM touched; DELETE FROM recalled;
-                 DELETE FROM usage; DELETE FROM served; DELETE FROM ledger; DELETE FROM trash_rows; DELETE FROM trash;",
+                 DELETE FROM usage; DELETE FROM served; DELETE FROM ledger; DELETE FROM trash_rows; DELETE FROM trash;
+                 DELETE FROM failures; DELETE FROM settled;",
             )?;
             add_shard(tx, 1, 0)?;
             new_words_round(tx)?;

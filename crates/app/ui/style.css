@@ -1,3 +1,7 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
 /* Colour is the way through this window: each place owns one flat colour and one sign.
    --deep and --c0…--c6 are the same in both schemes, because blocks of colour always stand on the deep band. */
 :root {
@@ -24,6 +28,7 @@
 [data-place=timeline] { --place: #4f97e6; }
 [data-place=ledger] { --place: #ff8f7a; }
 [data-place=usage] { --place: #3fb98a; }
+[data-place=care] { --place: #b79be6; }
 [data-place=map] { --place: #5fc9c0; }
 [data-place=servers] { --place: #d9a441; }
 [data-place=settings] { --place: var(--silver); }
@@ -394,3 +399,13 @@ dialog .body { overflow: auto; padding: 20px; }
 .apps b { font-weight: 550; }
 .stale { padding: 12px 0; }
 [dir=rtl] .detail h1 { text-align: right; }
+
+/* upkeep, private folders, the skill form */
+.said { display: grid; gap: 2px; text-align: start; min-width: 0; }
+.danger { color: var(--bad); }
+.warn { color: var(--ink); }
+p.warn { color: var(--bad); }
+.section textarea, .form input { width: 100%; padding: 10px 12px; resize: vertical; }
+.section details > summary { cursor: pointer; padding: 6px 0; }
+.section li.row > .grow { min-width: min(100%, 240px); }
+.section details code { display: block; margin-top: 4px; color: var(--soft); direction: ltr; text-align: start; }

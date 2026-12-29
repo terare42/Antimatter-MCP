@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Finds MCP servers in the official public registry, registry.modelcontextprotocol.io.
 //!
 //! Anyone can put a server there. What is found is only described here; nothing is downloaded or run.

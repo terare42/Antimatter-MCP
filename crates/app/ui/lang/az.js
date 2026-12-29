@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.az = {
   general: 'Ümumi beyin', chats: 'Söhbətlər', search: 'Axtarış', notes: 'Qeydlər', catalog: 'Kataloq', settings: 'Parametrlər',
@@ -80,4 +84,29 @@ STRINGS.az = {
   map_none: 'Xəritədə bu adda heç nə yoxdur.', map_files: 'Fayl', map_lines: 'Sətir', map_definitions: 'Tərif',
   map_links: 'Əlaqə', map_cut: 'Layihə çox böyükdür, ona görə yalnız bir hissəsi oxundu.', map_picture: 'Ən çox əlaqəsi olan {0} fayl', map_others: 'Digər qovluqlar',
   map_folder: 'Bu, qovluq deyil.', map_wide: 'Bu qovluq çox genişdir. Tək bir layihə seç.',
+  care: 'Baxım', care_about: 'Arxivinin gördükləri: saxlanmalı qaydalar, yarımçıq qalan işlər, artıq keçərli olmayan qeydlər və quraşdırılanların yoxlanışı.',
+  care_rules: 'Təklif olunan qaydalar', care_rules_about: 'Bunları bir neçə dəfə düzəltmisən. Qayda yalnız sən razılıq verəndə saxlanır.', care_rules_none: 'Təkrarlanan düzəliş tapılmadı.',
+  care_rule: 'Qayda', care_said: {one: '{0} dəfə deyilib', other: '{0} dəfə deyilib'}, care_rule_keep: 'Qayda kimi saxla', care_rule_no: 'Qayda deyil', care_rule_kept: 'Saxlanıldı. Hər yeni söhbət bunu görəcək.',
+  care_open: 'Yarımçıq qalanlar', care_open_about: '“Sonra” kimi sözlərlə təxirə salınan və bir daha qayıdılmayan işlər.', care_open_none: 'Yarımçıq iş qalmayıb.', care_planned: 'tapşırıq siyahısında', care_done: 'Hazırdır',
+  care_stale: 'Köhnəlmiş qeydlər', care_stale_about: 'Artıq mövcud olmayan fayllar barədə qeydlər və daha yeni qeydin əksini deyən qeydlər.', care_stale_none: 'Bütün qeydlər hələ də keçərlidir.',
+  care_missing: 'Artıq yoxdur:', care_against: 'Daha yeni qeyd deyir:', care_right: 'Hələ də doğrudur',
+  care_check: 'Quraşdırılanları yoxla', care_check_about: 'Skill və MCP serverlərində gizli təlimatları, şübhəli keçidləri və açarları oxumaq cəhdlərini axtarır. Tapıntı baxmaq üçün səbəbdir, sübut deyil.',
+  scan_now: 'İndi yoxla', scan_not_yet: 'Bu açılışda hələ yoxlanılmayıb.', scan_fine: {one: '{0} element yoxlandı, bildiriləsi heç nə yoxdur.', other: '{0} element yoxlandı, bildiriləsi heç nə yoxdur.'},
+  scan_count: {one: '{0} element yoxlandı, baxılmalı: {1}', other: '{0} element yoxlandı, baxılmalı: {1}'}, scan_changed: 'Son yoxlamadan sonra dəyişib.', scan_found: {one: '{0} tapıntı', other: '{0} tapıntı'},
+  scan_trust: 'Etibar et', scan_trust_sure: 'Dəyişənə qədər bir daha bildirilməsin?', scan_danger: 'Təhlükə', scan_warn: 'Buna bax', scan_server: 'MCP serveri', scan_skill: 'Skill',
+  scan_hidden_text: 'Görünməyən simvollar', scan_reordered_text: 'Yazıldığından fərqli sırada göstərilən mətn', scan_hidden_comment: 'Gizli şərhin içində təlimat', scan_injection: 'Modelin təlimatlarını ləğv etməyə çalışır',
+  scan_download_run: 'Nəsə endirib dərhal işə salır', scan_encoded_command: 'Kodlaşdırılmış əmr işə salır', scan_secret_access: 'Açarları və ya parolları oxuyur', scan_secret_theft: 'Açarları oxuyub kənara göndərir',
+  scan_raw_ip: 'Birbaşa IP ünvanına qoşulur', scan_short_link: 'Hədəfini gizlədən qısaldılmış keçid', scan_drop_site: 'Məlumat toplamaq üçün istifadə olunan ünvan', scan_plain_http: 'Şifrələnməmiş bağlantı',
+  scan_risky_env: 'Riskli mühit dəyişəni', scan_program: 'Proqram faylı ehtiva edir', scan_link: 'Qovluqdan kənardakı fayla keçid', scan_not_checked: 'Yoxlamaq mümkün olmadı',
+  private: 'Şəxsi qovluqlar', private_about: 'Bu qovluqlardakı söhbətlər bundan sonra arxivlənmir. Əvvəl arxivlənənlər sən silənə qədər qalır.', private_add: 'Qovluq əlavə et', private_end: 'Yenidən arxivlə',
+  import_title: 'Başqa söhbətləri gətir', import_about: 'ChatGPT, claude.ai və ya Gemini-nin ixrac faylı (ZIP və ya JSON). Yalnız bu kompüterdə oxunur.', import_choose: 'Fayl seç',
+  import_done: '{0}: {1} söhbət və {2} mesaj əlavə edildi.', import_already: 'Artıq burada var: {0}.', import_skipped: 'Oxumaq mümkün olmadı: {0}.',
+  sum_save: 'Səhifə kimi saxla', sum_about: 'Bu dövrün xülasəsini paylaşa biləcəyin səhifə kimi saxlayır. Əvvəlcə oxu: orada söhbətlərinin başlıqları var.', sum_done: 'Saxlanıldı: {0}', sum_title: 'Xülasə', sum_days: 'Günbəgün', sum_reason: 'Səbəb', sum_fix: 'Həll',
+  sum_files: 'Ən çox dəyişən fayllar', sum_written: 'Keşə yazılan', sum_more: 'və daha {0}', sum_incomplete: 'Cavabların hamısı hələ sayılmayıb.', sum_footer: 'Antimatter ilə hazırlanıb',
+  skill_make: 'Skill yarat', skill_make_about: 'Bu söhbətdən qaralama. İşə yarayan addımlara qədər qısalt, sonra saxla.', skill_name: 'Ad', skill_when: 'Nə vaxt istifadə olunur', skill_text: 'Təlimatlar',
+  skill_made: 'Saxlanıldı. Rəfdədir və lazım olana qədər söndürülüb.', skill_exists: 'Bu adda skill artıq var.', skill_replace: 'Əvəz et',
+  unsafe_skill: 'Yoxlama içində təhlükəli bir şey tapdığı üçün bu skill rədd edildi.', server_unsafe: 'Yoxlama içində təhlükəli bir şey tapdığı üçün bu server rədd edildi.', changed: 'Bu skill əlavə olunandan bəri dəyişib, ona görə söndürülü qalır.',
+  secret: 'Burada açar və ya parola bənzəyən bir şey var. Əvvəlcə onu çıxar.', html_export: 'Bu ixrac HTML formatındadır. İxrac edərkən JSON seç.', not_export: 'Bu, ChatGPT, claude.ai və ya Gemini ixracı deyil.', broken_export: 'İxrac faylı zədələnib.',
+  too_large: 'Bu fayl çox böyükdür.', importing: 'Başqa bir idxal hələ davam edir.', bad_folder: 'Bu qovluqdan istifadə etmək olmaz.', too_many: 'Şəxsi qovluqlar həddindən artıq çoxdur.', bad_date: 'Bu tarixdən istifadə etmək olmaz.',
+  not_installed: 'Artıq quraşdırılmayıb.', not_checked: 'Yoxlamaq mümkün olmadı, ona görə ona etibar etmək olmaz.',
 };

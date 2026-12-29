@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Talks with Google's Gemini for Claude: messages and files go out, answers and files come back.
 //!
 //! There are two ways, and each user brings their own access:

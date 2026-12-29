@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The database: schema, connections and the only functions that add or take out messages.
 
 use std::fs;
@@ -235,9 +239,17 @@ fn prepare(paths: &Paths, patience: Duration) -> Result<Connection> {
     Ok(db)
 }
 
+/// Commands that failed, what the user has dealt with, and what added tools looked like.
+const NEWER: &str = "
+CREATE TABLE failures(key INTEGER PRIMARY KEY, session TEXT NOT NULL, error TEXT NOT NULL,
+    failed INTEGER NOT NULL, tried INTEGER NOT NULL, times INTEGER NOT NULL);
+CREATE TABLE settled(kind INTEGER NOT NULL, key INTEGER NOT NULL, PRIMARY KEY(kind, key)) WITHOUT ROWID;
+CREATE TABLE fingerprints(key TEXT PRIMARY KEY, hash TEXT NOT NULL, ts INTEGER NOT NULL) WITHOUT ROWID;
+";
+
 /// Brings an archive from an earlier version up to date.
 pub(crate) fn add_later_tables(db: &mut Connection) -> Result<()> {
-    for (last_table, sql) in [("words", LATER), ("served", LATEST), ("trash_rows", TRASH)] {
+    for (last_table, sql) in [("words", LATER), ("served", LATEST), ("trash_rows", TRASH), ("fingerprints", NEWER)] {
         let complete = |db: &Connection| db.prepare("SELECT 1 FROM sqlite_master WHERE name=?")?.exists([last_table]);
         if !complete(db)? {
             let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;

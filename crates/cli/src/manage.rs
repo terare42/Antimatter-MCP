@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The tools with which Claude runs Antimatter itself: trash, backups, settings, connections, Gemini.
 //! Whatever cannot be taken back is done in two steps: first a number or a preview, then a call that names it.
 
@@ -36,55 +40,62 @@ pub fn spec(name: &str) -> Option<(&'static str, Value, Value)> {
                 "restore": whole("Entry to bring back"),
                 "empty": whole("Entry to delete for good"),
                 "empty_all": flag("Delete all for good"),
-                "confirm": whole("Number from the first call"),
+                "confirm": whole("That number"),
                 "limit": whole("Default 30, max 200"),
             }),
         ),
         "context_compress" => (
             "Shorten long tool output in archived chats; full texts go to the trash. Without apply only the saving is \
-             shown: apply after the user's yes.",
+             shown. apply gives a number first, after the user's yes call again with it as confirm.",
             json!({
                 "session_id": text("One chat"),
                 "older_than_days": whole("Chats quiet for this many days"),
                 "apply": flag("Really do it"),
+                "confirm": whole("That number"),
             }),
         ),
         "context_backup" => (
             "Backups of the archive. Without arguments: the list. Restore (the present one is backed up first) and \
-             delete only when the user explicitly asks; delete gives a number first, after a yes call again with it \
-             as confirm.",
+             delete only when the user explicitly asks; both give a number first, after a yes call again with it as \
+             confirm.",
             json!({
                 "create": flag("Make one now"),
                 "restore": text("Name"),
                 "delete": text("Name; for good"),
-                "confirm": whole("Number from the first call"),
+                "confirm": whole("That number"),
             }),
         ),
         "context_settings" => (
-            "Antimatter's settings. Change them only when the user asks.",
+            "Antimatter's settings. Change them only when the user asks. Whatever archives or recalls less, or \
+             archives what was left out, gives a number first; after the user's yes call again with it as confirm.",
             json!({
                 "archiving": flag("Archive new messages"),
                 "recall": flag("Bring up earlier work unasked"),
                 "session_id": text("Chat for archive_chat"),
                 "archive_chat": flag("Archive this chat"),
+                "folder": text("Full path, for archive_folder"),
+                "archive_folder": flag("Archive chats in this folder"),
+                "confirm": whole("That number"),
             }),
         ),
         "context_shield" => (
-            "Find archived passwords, keys and tokens. Gives their number; after the user's yes call again with it as \
-             count to mask them for good.",
-            json!({"count": whole("Number the user agreed to")}),
+            "Find archived passwords, keys and tokens. Tells how many and gives a number; after the user's yes call \
+             again with it as confirm to mask them for good.",
+            json!({"confirm": whole("That number")}),
         ),
         "context_usage" => (
             "Tokens Claude Code used, by day and project, and Antimatter's share.",
             json!({"days": whole("Default 30, max 365")}),
         ),
         "context_apps" => (
-            "Apps on this computer that can use Antimatter. Connect or disconnect only when the user asks.",
-            json!({"connect": text("App id, or all"), "disconnect": text("App id")}),
+            "Apps on this computer that can use Antimatter. Connect or disconnect only when the user asks; \
+             disconnect gives a number first, after a yes call again with it as confirm.",
+            json!({"connect": text("App id, or all"), "disconnect": text("App id"), "confirm": whole("That number")}),
         ),
         "context_update" => (
-            "Is there a newer Antimatter on GitHub? install only after the user's yes.",
-            json!({"install": flag("Download and install it")}),
+            "Is there a newer Antimatter on GitHub? install gives a number first, after the user's yes \
+             call again with it as confirm.",
+            json!({"install": flag("Download and install it"), "confirm": whole("That number")}),
         ),
         "context_gemini" => (
             "Talk with Google's Gemini on the user's account, send and receive files. Without arguments: whether it is \
@@ -102,7 +113,7 @@ pub fn spec(name: &str) -> Option<(&'static str, Value, Value)> {
                 "sign_in": flag("Open Google's sign-in; the user signs in"),
                 "sign_out": flag("Only when the user asks"),
                 "delete": text("Conversation to delete for good; only when the user asks"),
-                "confirm": whole("Number from the first call"),
+                "confirm": whole("That number"),
             }),
         ),
         _ => return None,
@@ -232,7 +243,15 @@ fn compress(store: &Store, args: &Args) -> Result<String> {
         _ => return Err(bad("Give either session_id or older_than_days.")),
     };
     let apply = args.flag("apply")?;
-    let Room { count, chars } = if apply { store.compress(scope)? } else { store.compressible(scope)? };
+    let room = store.compressible(scope)?;
+    if apply && room.count > 0 {
+        let what = format!("{} long tool outputs would be shortened; the full texts go to the trash.", room.count);
+        let asked = ("compress", args.text("session_id")?, args.whole("older_than_days")?, room.count, room.chars);
+        if let Some(first) = unconfirmed(args, asked, &what)? {
+            return Ok(first);
+        }
+    }
+    let Room { count, chars } = if apply { store.compress(scope)? } else { room };
     let tokens = chars / 4;
     Ok(match (count, apply) {
         (0, _) => "There is no long tool output left to shorten.".to_owned(),
@@ -251,6 +270,13 @@ fn backup(store: &Store, args: &Args) -> Result<String> {
     match (args.flag("create")?, args.text("restore")?, args.text("delete")?) {
         (true, None, None) => Ok(format!("Backup made: {}", store.backup()?.display())),
         (false, Some(name), None) => {
+            if store.backups()?.iter().any(|b| b.name == name) {
+                let what =
+                    format!("The archive would go back to {name}; what came after it is only in the backup made now.");
+                if let Some(first) = unconfirmed(args, ("restore", name), &what)? {
+                    return Ok(first);
+                }
+            }
             let before = store.restore_backup(name)?;
             Ok(format!("The archive is as it was in {name}. The one from before is kept as {}.", before.display()))
         }
@@ -285,7 +311,38 @@ fn settings(store: &Store, args: &Args) -> Result<String> {
         (None, None) => None,
         _ => return Err(bad("session_id and archive_chat belong together.")),
     };
+    let folder = match (args.text("folder")?, args.choice("archive_folder")?) {
+        (Some(folder), Some(on)) => Some((folder, on)),
+        (None, None) => None,
+        _ => return Err(bad("folder and archive_folder belong together.")),
+    };
     let (archiving, recall) = (args.choice("archiving")?, args.choice("recall")?);
+    // What the user switched off is not switched on again without a yes either.
+    // A private folder is: the user decided that lifting its mark needs no number.
+    let mut less = Vec::new();
+    if archiving == Some(false) {
+        less.push("No chat would be archived any more.".to_owned());
+    }
+    if recall == Some(false) {
+        less.push("Earlier work would no longer be brought up unasked.".to_owned());
+    }
+    if let Some((session, false)) = chat {
+        less.push(format!("Chat {session} would not be archived from now on."));
+    }
+    if let Some((folder, false)) = folder {
+        less.push(format!("Chats in {folder} would not be archived from now on; what is there already stays."));
+    }
+    if archiving == Some(true) && store.setting("paused")?.is_some() {
+        less.push("Chats would be archived again.".to_owned());
+    }
+    if let Some((session, true)) = chat {
+        less.push(format!("Chat {session} would be archived again."));
+    }
+    if !less.is_empty()
+        && let Some(first) = unconfirmed(args, ("settings", &less), &less.join(" "))?
+    {
+        return Ok(first);
+    }
     let switch = |key, on: Option<bool>| match on {
         None => Ok(()),
         Some(true) => store.set_setting(key, None),
@@ -294,6 +351,9 @@ fn settings(store: &Store, args: &Args) -> Result<String> {
     if let Some((session, on)) = chat {
         store.skip_session(session, !on)?;
     }
+    if let Some((folder, on)) = folder {
+        store.set_private_folder(folder, !on)?;
+    }
     switch("paused", archiving)?;
     switch("recall_off", recall)?;
     let state = |key| Ok::<_, antimatter_core::error::Error>(if store.setting(key)?.is_some() { "off" } else { "on" });
@@ -301,31 +361,34 @@ fn settings(store: &Store, args: &Args) -> Result<String> {
     if let Some((session, on)) = chat {
         let _ = write!(out, "\nChat {session}: {}", if on { "archived" } else { "left out from now on" });
     }
+    let private = store.private_folders()?;
+    if !private.is_empty() {
+        let _ = write!(out, "\nFolders left out: {}", private.join(", "));
+    }
     Ok(out)
 }
 
 fn shield(store: &Store, args: &Args) -> Result<String> {
-    if let Some(count) = args.whole("count")? {
-        let count = usize::try_from(count).map_err(|_| bad("count must not be negative."))?;
-        let done = store.mask_leaks(count)?;
-        return Ok(format!(
-            "{} records masked for good.{} Backups made earlier are not masked. A key that leaked should still be \
-             replaced where it came from.",
-            done.count,
-            traces_left(&done)
-        ));
-    }
     let found = store.find_leaks()?;
     if found.count == 0 {
         return Ok("No passwords, keys or tokens were found in the archive.".to_owned());
     }
     let newest: Vec<String> = found.newest.iter().map(|id| format!("#{id}")).collect();
-    Ok(format!(
-        "Nothing is masked yet. {} records contain passwords, keys or tokens. Newest: {}. Tell the user the number, \
-         do not repeat the secrets, and after a yes call context_shield with count={}.",
+    let what = format!(
+        "{} records contain passwords, keys or tokens, which would be masked for good. Newest: {}. Do not repeat the \
+         secrets.",
         found.count,
-        newest.join(", "),
-        found.count
+        newest.join(", ")
+    );
+    if let Some(first) = unconfirmed(args, ("shield", found.count, &found.newest), &what)? {
+        return Ok(first);
+    }
+    let done = store.mask_leaks(found.count)?;
+    Ok(format!(
+        "{} records masked for good.{} Backups made earlier are not masked. A key that leaked should still be \
+         replaced where it came from.",
+        done.count,
+        traces_left(&done)
     ))
 }
 
@@ -378,6 +441,10 @@ fn connections(store: &Store, args: &Args) -> Result<String> {
         }
         (None, Some(id)) => {
             let app = App::from_id(id)?;
+            let what = format!("{} would no longer see Antimatter. The archive stays.", app.name());
+            if let Some(first) = unconfirmed(args, ("disconnect", id), &what)? {
+                return Ok(first);
+            }
             apps::disconnect(&store.paths, app)?;
             format!("{} is no longer connected. The archive stays.\n", app.name())
         }
@@ -408,6 +475,10 @@ fn newer(store: &Store, args: &Args) -> Result<String> {
             found.version,
             megabytes(found.size())
         ));
+    }
+    let what = format!("Antimatter {} would be downloaded and take the place of {current}.", found.version);
+    if let Some(first) = unconfirmed(args, ("update", &found.version), &what)? {
+        return Ok(first);
     }
     let folder = setup::app_folder(&store.paths)
         .ok_or_else(|| refused("no_program", "The app was not found. Let the user open it and press Update there."))?;

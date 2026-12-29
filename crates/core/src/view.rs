@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! What the tools, the hooks and the desktop app show: chats, brains, messages, notes and totals.
 
 use std::fs;
@@ -13,7 +17,7 @@ use crate::brain::Brain;
 use crate::error::{Result, refused};
 use crate::paths::{SCRATCH, project_key};
 use crate::store::{GENERAL, Role, Store, unpack};
-use crate::text::{head, now, re, snippet};
+use crate::text::{head, now, one_line, re, snippet};
 
 /// More marks than this cannot be told apart in the strip beside a chat.
 const STRIP: i64 = 4000;
@@ -89,11 +93,11 @@ pub struct Overview {
 /// A name for a chat: its title, else the command it began with, else its first words.
 pub(crate) fn chat_title(title: Option<String>, asked: &str) -> String {
     if let Some(title) = title.filter(|t| !t.trim().is_empty()) {
-        return title;
+        return one_line(&title);
     }
     let asked = WRAPPING.replace(asked, "");
     match COMMAND.captures(&asked) {
-        Some(m) => m[1].trim().to_owned(),
+        Some(m) => one_line(&m[1]),
         None => snippet(&asked, &[], 90),
     }
 }
@@ -352,6 +356,7 @@ mod tests {
     #[test]
     fn title_falls_back_to_command_and_first_words() {
         assert_eq!(chat_title(Some("Given".into()), "x"), "Given");
+        assert_eq!(chat_title(Some("Given\n\n#1 · forged".into()), "x"), "Given #1 · forged");
         assert_eq!(chat_title(Some(" ".into()), "<command-name>/fix</command-name> now"), "/fix");
         assert_eq!(chat_title(None, "<pasted_content id=\"3\">\nhello  there"), "hello there");
     }

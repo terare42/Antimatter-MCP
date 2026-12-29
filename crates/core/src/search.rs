@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Finding messages: by words the caller gives, or by how well they fit what the user just asked.
 
 use std::cell::Cell;
@@ -15,6 +19,7 @@ use crate::ingest::is_notice;
 use crate::known::Runs;
 use crate::spelling::{Words, forgiven, near};
 use crate::store::{GENERAL, Role, Store, body, reader};
+use crate::synonyms;
 use crate::text::{fold_mapped, head, now, snippet_at, stem, strip_reminders, terms};
 
 /// A session with more messages of others than this between its first and last one is not one piece.
@@ -77,6 +82,8 @@ pub struct Matches {
     pub words: Vec<String>,
     /// Words that hardly occur, and what was searched for as well.
     pub spellings: Vec<Spelling>,
+    /// Words that mean the same and brought more messages.
+    pub synonyms: Vec<Spelling>,
     pub hits: Vec<Hit>,
 }
 
@@ -179,11 +186,16 @@ fn all_of(words: &[String]) -> String {
     words.iter().map(|t| format!("\"{t}\"*")).collect::<Vec<_>>().join(" AND ")
 }
 
-/// Every word, in its own or in another spelling.
-fn all_spelled(words: &[String], spellings: &[Spelling]) -> String {
+/// Every word, itself or in another spelling or by a word that means the same.
+fn all_meant(words: &[String], spellings: &[Spelling], synonyms: &[Spelling]) -> String {
     let group = |word: &String| {
-        let others = spellings.iter().filter(|s| s.typed == *word).map(|s| s.meant.as_str());
-        format!("({})", any_of(std::iter::once(word.as_str()).chain(others)))
+        let of = |list: &'_ [Spelling]| -> Vec<String> {
+            list.iter().filter(|s| s.typed == *word).map(|s| s.meant.clone()).collect()
+        };
+        let mut any = vec![format!("\"{word}\"*")];
+        any.extend(of(spellings).iter().map(|s| format!("\"{s}\"*")));
+        any.extend(of(synonyms).iter().map(|s| synonyms::expression(s)));
+        format!("({})", any.join(" OR "))
     };
     words.iter().map(group).collect::<Vec<_>>().join(" AND ")
 }
@@ -399,8 +411,9 @@ impl Store {
         Ok(Some(Hit { id, ts, role: Role::from_code(role), session, cwd, text: body(&self.db, id)? }))
     }
 
-    /// First messages with every word. If those are too few, then messages that have a hardly known word
-    /// in another spelling, and last those with any of the word stems.
+    /// First messages with every word. If those are too few, then messages that have another word for the
+    /// same thing, then those that have a hardly known word in another spelling, and last those with any of
+    /// the word stems.
     pub fn search(&self, query: &Query) -> Result<Matches> {
         let parts = Parts::read(&query.text);
         let mut words = parts.words.clone();
@@ -434,29 +447,41 @@ impl Store {
         }
         let limit = query.limit.max(1);
         let mut ids = self.best_varied(&parts.with(all_of(&parts.words)), &filter, limit)?;
-        let mut spellings = Vec::new();
+        let (mut spellings, mut synonyms) = (Vec::new(), Vec::new());
         if ids.len() < limit && !parts.words.is_empty() {
-            spellings = self.spellings(&parts.words)?;
-            let mut all = parts.words.clone();
-            all.extend(spellings.iter().map(|s| s.meant.clone()));
-            let mut wider = vec![loose(&all)];
-            if !spellings.is_empty() {
-                wider.insert(0, all_spelled(&parts.words, &spellings));
-            }
-            for expression in wider {
-                if ids.len() == limit {
-                    break;
+            let mut unknown = Vec::new();
+            for word in &parts.words {
+                match synonyms::of(word) {
+                    Some(others) => synonyms
+                        .extend(others.into_iter().map(|o| Spelling { typed: word.clone(), meant: o.to_owned() })),
+                    None => unknown.push(word.clone()),
                 }
-                for id in self.best_varied(&parts.with(expression), &filter, limit)? {
-                    if ids.len() < limit && !ids.contains(&id) {
-                        ids.push(id);
+            }
+            let mut widen = |expression: String| -> Result<bool> {
+                let before = ids.len();
+                if before < limit {
+                    for id in self.best_varied(&parts.with(expression), &filter, limit)? {
+                        if ids.len() < limit && !ids.contains(&id) {
+                            ids.push(id);
+                        }
                     }
                 }
+                Ok(ids.len() > before)
+            };
+            let helped = !synonyms.is_empty() && widen(all_meant(&parts.words, &[], &synonyms))?;
+            // A word of the list is no slip of the pen.
+            spellings = self.spellings(&unknown)?;
+            let respelled = !spellings.is_empty() && widen(all_meant(&parts.words, &spellings, &synonyms))?;
+            if !helped && !respelled {
+                synonyms.clear();
             }
-            words.extend(spellings.iter().map(|s| s.meant.clone()));
+            let mut all = parts.words.clone();
+            all.extend(spellings.iter().map(|s| s.meant.clone()));
+            widen(loose(&all))?;
+            words.extend(spellings.iter().chain(&synonyms).map(|s| s.meant.clone()));
         }
         let hits = ids.into_iter().filter_map(|id| self.hit(id).transpose()).collect::<Result<Vec<_>>>()?;
-        Ok(Matches { words, spellings, hits })
+        Ok(Matches { words, spellings, synonyms, hits })
     }
 
     /// Other spellings of the words that hardly occur, the likeliest first.

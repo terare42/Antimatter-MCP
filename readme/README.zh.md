@@ -19,11 +19,20 @@ Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑
 - **压缩和删除。** 过长的工具输出可以缩短。删除的内容会进入回收站；在删除全部内容之前会先备份。
 - **Gemini。** Claude 可以向 Gemini 提问、发送文件，并取回它生成的文件。你用自己的 Google 账号登录，或使用自己的 API 密钥。
 - **查找技能。** `/antimatter-find-skilld` 在 skillsdirectory.com 上查找合适的技能，使用后再将其停用。
-- **桌面应用。** 阅读、搜索、更正和删除 Claude 记住的内容，支持 18 种语言。Claude 自己也可以通过 24 个工具使用同样的功能。
+- **桌面应用。** 阅读、搜索、更正和删除 Claude 记住的内容，支持 18 种语言。Claude 自己也可以通过 35 个工具使用同样的功能。
 
 ## 它不做什么
 
-模型的上下文窗口不会变大。Antimatter 把文本保存在窗口之外，Claude 取回它需要的部分。“20 亿 token”是它按此设计的存档大小，而不是模型一次能看到的内容。
+模型的上下文窗口不会变大。Antimatter 把文本保存在窗口之外，Claude 取回它需要的部分。“30 亿 token”是它按此设计的存档大小，而不是模型一次能看到的内容。
+
+## 版本 2.2 的新内容
+
+- **错误刹车。** Claude 在再次运行以前失败过的命令之前会收到警告，如果有解决办法也会看到。
+- **维护。** 当你一再做同样的更正时，它会建议一条规则；它还会收集未完成的工作，并显示提到已删除文件的笔记或互相矛盾的笔记。在你批准之前不会有任何改动。
+- **私密文件夹和对话。** 你选中的内容从此不再存档。
+- **安装前检查。** 扫描技能和 MCP 服务器中的可疑内容，已安装的内容发生变化时会告诉你。扫描无法发现所有危险。
+- **导入。** 导入你从 ChatGPT、claude.ai 和 Gemini 下载的对话。
+- **从对话生成技能，以及每周总结：** 总结是一个可以分享的页面。
 
 ## 版本 2 的新内容
 
@@ -36,12 +45,12 @@ Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑
 
 ## 安装
 
-1. 从 [Releases](https://github.com/terare42/Antimatter-MCP/releases) 下载 `Antimatter_2.1.1_x64-setup.exe` 并运行。
+1. 从 [Releases](https://github.com/terare42/Antimatter-MCP/releases) 下载 `Antimatter_2.2.0_x64-setup.exe` 并运行。
 2. 开始一个新的 Claude Code 会话。
 
 这样就完成了：安装程序会连接它找到的每个受支持的应用。安装程序没有用付费证书签名，因此 Windows 可能会显示警告。
 
-2.1.1 版本在 Windows 11 上构建并试用过。代码也是为 macOS 和 Linux 编写的，但尚未在这些系统上运行过。
+2.2.0 版本是为 Windows 11 制作的。在 Linux 上测试可以通过，但应用还没有在那里使用过。代码也是为 macOS 编写的，但没有在那里运行过。这两个系统都需要你自己构建。
 
 ## 会对你的电脑做哪些改动
 
@@ -49,7 +58,7 @@ Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑
 |---|---|
 | `~/.antimatter/` | 存档、备份和程序 |
 | `~/.claude.json` | 一个 MCP 服务器，`Antimatter` |
-| `~/.claude/settings.json` | 四个钩子：会话开始、每条消息、失败的工具调用、压缩 |
+| `~/.claude/settings.json` | 五个钩子：会话开始、每条消息、每条命令之前、失败的工具调用、压缩 |
 | `~/.claude/skills/` | 两个技能：`antimatter` 和 `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | 一个带标记的区块，告诉 Claude 使用这套记忆 |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | 如果应用已安装，各添加一个 MCP 服务器 |
@@ -103,4 +112,4 @@ cargo test --workspace
 
 ## 许可证
 
-Apache-2.0. 见 [LICENSE](../LICENSE)。
+MPL-2.0. 见 [LICENSE](../LICENSE)。

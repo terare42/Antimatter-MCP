@@ -1,2 +1,10 @@
 Antimatter MCP
 Copyright 2026 the Antimatter MCP author
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+This covers every file of the project, also those that cannot carry this
+notice themselves. Versions up to 2.1.1 were released under Apache-2.0 and
+stay available under it.

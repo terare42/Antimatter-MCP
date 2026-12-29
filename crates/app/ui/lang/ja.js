@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 'use strict';
 STRINGS.ja = {
   general: '共通ブレイン', chats: 'チャット', search: '検索', notes: 'メモ', catalog: 'カタログ', settings: '設定',
@@ -82,4 +86,29 @@ STRINGS.ja = {
   map_none: 'マップにその名前のものはありません。', map_files: 'ファイル', map_lines: '行', map_definitions: '定義',
   map_links: 'つながり', map_cut: 'プロジェクトがとても大きいため、一部だけを読み取りました。', map_picture: 'つながりの多いファイル {0} 件', map_others: 'その他のフォルダー',
   map_folder: 'これはフォルダーではありません。', map_wide: 'このフォルダーは範囲が広すぎます。プロジェクトを1つ選んでください。',
+  care: 'メンテナンス', care_about: 'アーカイブが気づいたこと：守るべきルール、やり残した作業、もう正しくないメモ、インストール済みのものの点検。',
+  care_rules: '提案されたルール', care_rules_about: 'これらは2回以上訂正されたことです。あなたが認めたものだけがルールとして残ります。', care_rules_none: '繰り返された訂正は見つかりませんでした。',
+  care_rule: 'ルール', care_said: {other: '{0} 回指摘'}, care_rule_keep: 'ルールにする', care_rule_no: 'ルールではない', care_rule_kept: '保存しました。今後の新しいチャットすべてに反映されます。',
+  care_open: 'やり残し', care_open_about: '「あとで」などと言って後回しにし、そのままになっている作業です。', care_open_none: 'やり残しはありません。', care_planned: 'タスクリストにあり', care_done: '完了',
+  care_stale: '古くなったメモ', care_stale_about: 'すでに存在しないファイルについてのメモと、より新しいメモと矛盾するメモです。', care_stale_none: 'すべてのメモは今も有効です。',
+  care_missing: 'もう存在しません：', care_against: '新しいメモの内容：', care_right: '今も正しい',
+  care_check: 'インストール済みのものを点検', care_check_about: 'スキルと MCP サーバーを調べ、隠された指示、不審なリンク、キーを読み取ろうとする動きを探します。検出結果は確認すべききっかけであり、証拠ではありません。',
+  scan_now: '今すぐ点検', scan_not_yet: '今回はまだ点検していません。', scan_fine: {other: '{0} 件を点検しました。問題はありません。'},
+  scan_count: {other: '{0} 件を点検しました。要確認：{1}'}, scan_changed: '前回の点検後に変更されています。', scan_found: {other: '{0} 件の検出'},
+  scan_trust: '信頼する', scan_trust_sure: '変更されるまで、今後は報告しないようにしますか？', scan_danger: '危険', scan_warn: '要確認', scan_server: 'MCP サーバー', scan_skill: 'スキル',
+  scan_hidden_text: '見えない文字', scan_reordered_text: '書かれた順序と異なる順序で表示される文章', scan_hidden_comment: '隠しコメント内の指示', scan_injection: 'モデルへの指示を上書きしようとしています',
+  scan_download_run: '何かをダウンロードしてすぐに実行します', scan_encoded_command: 'エンコードされたコマンドを実行します', scan_secret_access: 'キーやパスワードを読み取ります', scan_secret_theft: 'キーを読み取って外部に送信します',
+  scan_raw_ip: 'IP アドレスに直接接続します', scan_short_link: '行き先を隠す短縮リンク', scan_drop_site: 'データ収集に使われるアドレス', scan_plain_http: '暗号化されていない接続',
+  scan_risky_env: '危険な環境変数', scan_program: 'プログラムファイルが含まれています', scan_link: 'フォルダ外のファイルへのリンク', scan_not_checked: '点検できませんでした',
+  private: '非公開フォルダ', private_about: 'これらのフォルダ内のチャットは、今後アーカイブされません。以前にアーカイブしたものは、削除するまで残ります。', private_add: 'フォルダを追加', private_end: 'アーカイブを再開',
+  import_title: 'ほかのチャットを取り込む', import_about: 'ChatGPT、claude.ai、Gemini のエクスポートファイル（ZIP または JSON）です。このコンピュータ上でのみ読み込まれます。', import_choose: 'ファイルを選択',
+  import_done: '{0}：チャット {1} 件とメッセージ {2} 件を追加しました。', import_already: 'すでにあります：{0}。', import_skipped: '読み込めませんでした：{0}。',
+  sum_save: 'ページとして保存', sum_about: 'この期間のまとめを、共有できるページとして保存します。チャットのタイトルが含まれるため、先に内容を確認してください。', sum_done: '保存しました：{0}', sum_title: 'まとめ', sum_days: '日ごと', sum_reason: '理由', sum_fix: '解決策',
+  sum_files: '変更の多いファイル', sum_written: 'キャッシュへの書き込み', sum_more: 'ほか {0} 件', sum_incomplete: 'まだ集計されていない回答があります。', sum_footer: 'Antimatter で作成',
+  skill_make: 'スキルを作成', skill_make_about: 'このチャットから作った下書きです。うまくいった手順だけに絞ってから保存してください。', skill_name: '名前', skill_when: '使う場面', skill_text: '指示',
+  skill_made: '保存しました。棚に置かれ、必要になるまでオフになっています。', skill_exists: '同じ名前のスキルがすでにあります。', skill_replace: '置き換える',
+  unsafe_skill: '点検で危険な内容が見つかったため、このスキルは拒否されました。', server_unsafe: '点検で危険な内容が見つかったため、このサーバーは拒否されました。', changed: 'このスキルは追加後に変更されたため、オフのままになります。',
+  secret: 'キーやパスワードのようなものが含まれています。先に取り除いてください。', html_export: 'このエクスポートは HTML 形式です。エクスポート時に JSON を選んでください。', not_export: 'これは ChatGPT、claude.ai、Gemini のエクスポートではありません。', broken_export: 'エクスポートファイルが壊れています。',
+  too_large: 'このファイルは大きすぎます。', importing: '別の取り込みがまだ実行中です。', bad_folder: 'このフォルダは使用できません。', too_many: '非公開フォルダが多すぎます。', bad_date: 'この日付は使用できません。',
+  not_installed: 'もうインストールされていません。', not_checked: '点検できなかったため、信頼できません。',
 };

@@ -14,7 +14,7 @@ People who use Claude Code every day and want earlier conversations, and what co
 
 ## Product Purpose
 
-Antimatter archives every Claude Code conversation on the user's own computer and gives Claude tools to find and read it again. Each chat has a brain (goal, decisions, state, next step) and one general brain spans all of them. The window lets a person see, correct and control all of that. Goal: an archive of two billion tokens that stays fast.
+Antimatter archives every Claude Code conversation on the user's own computer and gives Claude tools to find and read it again. Each chat has a brain (goal, decisions, state, next step) and one general brain spans all of them. The window lets a person see, correct and control all of that. Goal: an archive of three billion tokens that stays fast.
 
 ## Positioning
 

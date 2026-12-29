@@ -19,11 +19,20 @@ Memori permanen untuk Claude Code. Antimatter menyimpan setiap chat dalam satu a
 - **Ringkas dan hapus.** Keluaran alat yang panjang bisa dipendekkan. Yang kamu hapus masuk ke Sampah, dan sebelum semuanya dihapus dibuat cadangan.
 - **Gemini.** Claude bisa bertanya kepada Gemini, mengirim file kepadanya, dan membawa kembali file yang dibuatnya. Kamu masuk dengan akun Google-mu sendiri atau memakai kunci API-mu sendiri.
 - **Cari skill.** `/antimatter-find-skilld` mencari skill yang cocok di skillsdirectory.com, memakainya, lalu menonaktifkannya lagi.
-- **Aplikasi desktop.** Baca, cari, perbaiki, dan hapus yang diingat Claude, dalam 18 bahasa. Claude sendiri bisa memakai fungsi yang sama, lewat 24 alat.
+- **Aplikasi desktop.** Baca, cari, perbaiki, dan hapus yang diingat Claude, dalam 18 bahasa. Claude sendiri bisa memakai fungsi yang sama, lewat 35 alat.
 
 ## Yang tidak dilakukannya
 
-Jendela konteks model tidak bertambah besar. Antimatter menyimpan teks di luar jendela, dan Claude membawa kembali bagian yang dibutuhkannya. "2 miliar token" adalah ukuran arsip yang menjadi sasaran rancangannya, bukan sesuatu yang dilihat model sekaligus.
+Jendela konteks model tidak bertambah besar. Antimatter menyimpan teks di luar jendela, dan Claude membawa kembali bagian yang dibutuhkannya. "3 miliar token" adalah ukuran arsip yang menjadi sasaran rancangannya, bukan sesuatu yang dilihat model sekaligus.
+
+## Baru di versi 2.2
+
+- **Rem kesalahan.** Claude diperingatkan sebelum menjalankan lagi perintah yang dulu gagal, dan melihat solusinya bila ada.
+- **Perawatan.** Menyarankan aturan saat kamu terus membuat koreksi yang sama, mengumpulkan pekerjaan yang tertunda, dan menampilkan catatan tentang file yang sudah dihapus atau catatan yang saling bertentangan. Tidak ada yang berubah sebelum kamu menyetujuinya.
+- **Folder dan chat pribadi.** Yang kamu pilih tidak diarsipkan lagi sejak saat itu.
+- **Periksa sebelum memasang.** Skill dan server MCP dipindai untuk mencari isi yang mencurigakan, dan kamu diberi tahu bila yang terpasang berubah. Pemindaian tidak bisa menangkap setiap bahaya.
+- **Impor.** Memasukkan chat yang kamu unduh dari ChatGPT, claude.ai, dan Gemini.
+- **Skill dari sebuah chat, dan ringkasan minggu ini** sebagai satu halaman yang bisa kamu bagikan.
 
 ## Baru di versi 2
 
@@ -36,12 +45,12 @@ Jendela konteks model tidak bertambah besar. Antimatter menyimpan teks di luar j
 
 ## Instalasi
 
-1. Unduh `Antimatter_2.1.1_x64-setup.exe` dari [Releases](https://github.com/terare42/Antimatter-MCP/releases) lalu jalankan.
+1. Unduh `Antimatter_2.2.0_x64-setup.exe` dari [Releases](https://github.com/terare42/Antimatter-MCP/releases) lalu jalankan.
 2. Mulai sesi Claude Code baru.
 
 Sudah selesai: penginstal menghubungkan setiap aplikasi yang didukung yang ditemukannya. Penginstal tidak ditandatangani dengan sertifikat berbayar, jadi Windows mungkin menampilkan peringatan.
 
-Versi 2.1.1 dibuat dan dicoba di Windows 11. Kodenya juga ditulis untuk macOS dan Linux, tetapi belum pernah dijalankan di sana.
+Versi 2.2.0 dibuat untuk Windows 11. Di Linux tesnya lulus, tetapi aplikasinya belum pernah dipakai di sana. Kodenya juga ditulis untuk macOS dan belum pernah dijalankan di sana. Untuk keduanya kamu harus membangunnya sendiri.
 
 ## Yang diubah di komputermu
 
@@ -49,7 +58,7 @@ Versi 2.1.1 dibuat dan dicoba di Windows 11. Kodenya juga ditulis untuk macOS da
 |---|---|
 | `~/.antimatter/` | arsip, cadangan, dan program |
 | `~/.claude.json` | satu server MCP, `Antimatter` |
-| `~/.claude/settings.json` | empat hook: awal sesi, setiap pesan, alat yang gagal, peringkasan |
+| `~/.claude/settings.json` | lima hook: awal sesi, setiap pesan, sebelum setiap perintah, alat yang gagal, peringkasan |
 | `~/.claude/skills/` | dua skill: `antimatter` dan `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | satu blok bertanda yang menyuruh Claude memakai memori ini |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | masing-masing satu server MCP, kalau aplikasinya terpasang |
@@ -103,4 +112,4 @@ Hasilnya ada di `dist/`. Selengkapnya untuk pengembang (dalam bahasa Inggris): [
 
 ## Lisensi
 
-Apache-2.0. Lihat [LICENSE](../LICENSE).
+MPL-2.0. Lihat [LICENSE](../LICENSE).

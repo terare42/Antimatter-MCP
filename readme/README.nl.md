@@ -19,11 +19,20 @@ Blijvend geheugen voor Claude Code. Antimatter bewaart elk gesprek in één arch
 - **Comprimeren en verwijderen.** Lange tooluitvoer kan worden ingekort. Wat je verwijdert, gaat naar de prullenbak, en voordat alles wordt verwijderd, wordt er een back-up gemaakt.
 - **Gemini.** Claude kan Gemini vragen stellen, bestanden sturen en de bestanden ophalen die Gemini maakt. Je logt in met je eigen Google-account of gebruikt je eigen API-sleutel.
 - **Skills zoeken.** `/antimatter-find-skilld` zoekt een passende skill op skillsdirectory.com, gebruikt die en zet die weer uit.
-- **Desktopapp.** Lees, doorzoek, corrigeer en verwijder wat Claude onthoudt, in 18 talen. Claude kan dezelfde functies zelf gebruiken, via 24 tools.
+- **Desktopapp.** Lees, doorzoek, corrigeer en verwijder wat Claude onthoudt, in 18 talen. Claude kan dezelfde functies zelf gebruiken, via 35 tools.
 
 ## Wat het niet doet
 
-Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst buiten het venster, en Claude haalt de delen terug die het nodig heeft. ‘2 miljard tokens’ is de archiefgrootte waarvoor het is gebouwd, niet iets wat het model in één keer ziet.
+Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst buiten het venster, en Claude haalt de delen terug die het nodig heeft. ‘3 miljard tokens’ is de archiefgrootte waarvoor het is gebouwd, niet iets wat het model in één keer ziet.
+
+## Nieuw in versie 2.2
+
+- **Foutenrem.** Claude wordt gewaarschuwd voordat het een opdracht opnieuw uitvoert die eerder mislukte, en ziet de oplossing als die er is.
+- **Onderhoud.** Stelt een regel voor als je steeds dezelfde correctie maakt, verzamelt werk dat is blijven liggen en toont notities over verwijderde bestanden of notities die elkaar tegenspreken. Niets verandert totdat je het goedkeurt.
+- **Privémappen en -chats.** Wat je kiest, wordt vanaf dan niet meer gearchiveerd.
+- **Controle vóór het installeren.** Skills en MCP-servers worden gescand op verdachte inhoud, en je krijgt een melding als een geïnstalleerde verandert. De scan kan niet elk gevaar ontdekken.
+- **Importeren.** Haalt de chats binnen die je van ChatGPT, claude.ai en Gemini hebt gedownload.
+- **Een skill uit een chat, en een samenvatting van de week** als één pagina die je kunt delen.
 
 ## Nieuw in versie 2
 
@@ -36,12 +45,12 @@ Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst bui
 
 ## Installeren
 
-1. Download `Antimatter_2.1.1_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
+1. Download `Antimatter_2.2.0_x64-setup.exe` van [Releases](https://github.com/terare42/Antimatter-MCP/releases) en voer het uit.
 2. Start een nieuwe sessie in Claude Code.
 
 Dat is alles: het installatieprogramma verbindt elke ondersteunde app die het vindt. Het installatieprogramma is niet ondertekend met een betaald certificaat, dus Windows kan een waarschuwing tonen.
 
-Versie 2.1.1 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macOS en Linux geschreven, maar is daar nog niet uitgevoerd.
+Versie 2.2.0 is gemaakt voor Windows 11. Op Linux slagen de tests, maar de app is daar nog niet gebruikt. De code is ook voor macOS geschreven en is daar niet uitgevoerd. Voor beide moet je de app zelf bouwen.
 
 ## Wat er op je computer verandert
 
@@ -49,7 +58,7 @@ Versie 2.1.1 is gebouwd en uitgeprobeerd op Windows 11. De code is ook voor macO
 |---|---|
 | `~/.antimatter/` | het archief, de back-ups en het programma |
 | `~/.claude.json` | één MCP-server, `Antimatter` |
-| `~/.claude/settings.json` | vier hooks: start van een sessie, elk bericht, mislukte tools, comprimeren |
+| `~/.claude/settings.json` | vijf hooks: start van een sessie, elk bericht, vóór elke opdracht, mislukte tools, comprimeren |
 | `~/.claude/skills/` | twee skills: `antimatter` en `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | één gemarkeerd blok dat Claude vertelt dit geheugen te gebruiken |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | elk één MCP-server, als de app is geïnstalleerd |
@@ -103,4 +112,4 @@ Het resultaat staat in `dist/`. Meer voor ontwikkelaars: [DEVELOPING.md](../DEVE
 
 ## Licentie
 
-Apache-2.0. Zie [LICENSE](../LICENSE).
+MPL-2.0. Zie [LICENSE](../LICENSE).

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-private-folder-remove"
+description = "Enables the private_folder_remove command without any pre-configured scope."
+commands.allow = ["private_folder_remove"]
+
+[[permission]]
+identifier = "deny-private-folder-remove"
+description = "Denies the private_folder_remove command without any pre-configured scope."
+commands.deny = ["private_folder_remove"]

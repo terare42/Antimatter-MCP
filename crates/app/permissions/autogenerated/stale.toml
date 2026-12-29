@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stale"
+description = "Enables the stale command without any pre-configured scope."
+commands.allow = ["stale"]
+
+[[permission]]
+identifier = "deny-stale"
+description = "Denies the stale command without any pre-configured scope."
+commands.deny = ["stale"]

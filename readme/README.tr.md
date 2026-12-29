@@ -19,11 +19,20 @@ Claude Code için kalıcı hafıza. Antimatter her sohbeti kendi bilgisayarında
 - **Sıkıştırma ve silme.** Uzun araç çıktıları kısaltılabilir. Sildiklerin çöp kutusuna gider; her şey silinmeden önce yedek alınır.
 - **Gemini.** Claude, Gemini'ye soru sorabilir, dosya gönderebilir ve onun hazırladığı dosyaları getirebilir. Kendi Google hesabınla girersin ya da kendi API anahtarını kullanırsın.
 - **Skill bulma.** `/antimatter-find-skilld`, skillsdirectory.com'da uygun skill'i arar, kullanır ve sonra kapatır.
-- **Masaüstü uygulaması.** Claude'un hatırladıklarını 18 dilde oku, ara, düzelt ve sil. Claude da aynı işlevleri 24 araçla kendisi kullanabilir.
+- **Masaüstü uygulaması.** Claude'un hatırladıklarını 18 dilde oku, ara, düzelt ve sil. Claude da aynı işlevleri 35 araçla kendisi kullanabilir.
 
 ## Ne yapmaz
 
-Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında saklar, Claude da gereken parçayı geri getirir. "2 milyar token", modelin bir anda gördüğü değil, arşivin tasarlandığı büyüklüktür.
+Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında saklar, Claude da gereken parçayı geri getirir. "3 milyar token", modelin bir anda gördüğü değil, arşivin tasarlandığı büyüklüktür.
+
+## Sürüm 2.2'deki yenilikler
+
+- **Hata freni.** Claude daha önce hata vermiş bir komutu yeniden çalıştırmadan önce uyarılır, varsa çözümü de görür.
+- **Bakım.** Aynı düzeltmeyi tekrar tekrar yaptıysan kural önerir, yarım kalan işleri toplar, silinmiş dosyayı anlatan ya da birbiriyle çelişen notları gösterir. Sen onaylamadan hiçbiri değişmez.
+- **Gizli klasörler ve sohbetler.** Seçtiklerin bundan sonra arşivlenmez.
+- **Kurmadan önce denetim.** Skill ve MCP sunucuları şüpheli içerik için taranır, kurulu olan değişirse haber verilir. Tarama her tehlikeyi yakalayamaz.
+- **İçeri alma.** ChatGPT, claude.ai ve Gemini'den indirdiğin sohbetleri arşive ekler.
+- **Sohbetten skill ve haftanın özeti.** Özet, paylaşabileceğin tek bir sayfadır.
 
 ## Sürüm 2'deki yenilikler
 
@@ -36,12 +45,12 @@ Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında sakl
 
 ## Kurulum
 
-1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.1.1_x64-setup.exe` dosyasını indir ve çalıştır.
+1. [Releases](https://github.com/terare42/Antimatter-MCP/releases) sayfasından `Antimatter_2.2.0_x64-setup.exe` dosyasını indir ve çalıştır.
 2. Yeni bir Claude Code oturumu başlat.
 
 Hepsi bu: kurulum, bulduğu desteklenen her uygulamayı bağlar. Kurulum dosyası ücretli bir sertifikayla imzalı değil, bu yüzden Windows uyarı gösterebilir.
 
-2.1.1 sürümü Windows 11'de derlendi ve denendi. Kod macOS ve Linux için de yazıldı ama oralarda henüz çalıştırılmadı.
+2.2.0 sürümü Windows 11 için hazırlandı. Linux'ta testler geçiyor ama uygulama orada henüz kullanılmadı. Kod macOS için de yazıldı, orada hiç çalıştırılmadı. İkisinde de programı kendin derlemen gerekir.
 
 ## Bilgisayarında ne değişir
 
@@ -49,7 +58,7 @@ Hepsi bu: kurulum, bulduğu desteklenen her uygulamayı bağlar. Kurulum dosyas�
 |---|---|
 | `~/.antimatter/` | arşiv, yedekler ve program |
 | `~/.claude.json` | bir MCP sunucusu, `Antimatter` |
-| `~/.claude/settings.json` | dört kanca: oturum başı, her mesaj, başarısız araç, sıkıştırma |
+| `~/.claude/settings.json` | beş kanca: oturum başı, her mesaj, her komuttan önce, başarısız araç, sıkıştırma |
 | `~/.claude/skills/` | iki skill: `antimatter` ve `antimatter-find-skilld` |
 | `~/.claude/CLAUDE.md` | Claude'a bu hafızayı kullanmasını söyleyen, işaretli bir bölüm |
 | Claude Desktop, Codex, Gemini CLI, Antigravity, OpenCode | uygulama kuruluysa birer MCP sunucusu |
@@ -103,4 +112,4 @@ Sonuç `dist/` klasöründedir. Geliştiriciler için daha fazlası (İngilizce)
 
 ## Lisans
 
-Apache-2.0. [LICENSE](../LICENSE) dosyasına bak.
+MPL-2.0. [LICENSE](../LICENSE) dosyasına bak.
