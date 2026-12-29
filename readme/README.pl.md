@@ -50,7 +50,7 @@ Okno kontekstu modelu się nie powiększa. Antimatter przechowuje tekst poza okn
 
 To wszystko: instalator łączy każdą obsługiwaną aplikację, którą znajdzie. Instalator nie jest podpisany płatnym certyfikatem, więc Windows może wyświetlić ostrzeżenie.
 
-Wersja 2.2.0 jest przeznaczona dla Windows 11. W systemie Linux testy przechodzą, ale aplikacja nie była tam jeszcze używana. Kod jest napisany także dla macOS i nie był tam uruchamiany. W obu przypadkach musisz zbudować ją samodzielnie.
+Wersja 2.2.0 jest przeznaczona dla Windows 11. Testy przechodzą też w systemach Linux i macOS, ale aplikacja nie była tam jeszcze używana. W obu przypadkach musisz zbudować ją samodzielnie.
 
 ## Co zmienia się na twoim komputerze
 

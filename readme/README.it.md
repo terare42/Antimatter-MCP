@@ -50,7 +50,7 @@ La finestra di contesto del modello non si ingrandisce. Antimatter conserva il t
 
 È tutto: il programma di installazione connette ogni app supportata che trova. Il programma di installazione non è firmato con un certificato a pagamento, quindi Windows potrebbe mostrare un avviso.
 
-La versione 2.2.0 è fatta per Windows 11. Su Linux i test passano, ma lì l’app non è ancora stata usata. Il codice è scritto anche per macOS e lì non è stato eseguito. Per entrambi devi compilarla da te.
+La versione 2.2.0 è fatta per Windows 11. I test passano anche su Linux e macOS, ma lì l’app non è ancora stata usata. Per entrambi devi compilarla da te.
 
 ## Cosa viene modificato sul tuo computer
 

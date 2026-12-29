@@ -50,7 +50,7 @@ Modelin bağlam penceresi büyümez. Antimatter metni pencerenin dışında sakl
 
 Hepsi bu: kurulum, bulduğu desteklenen her uygulamayı bağlar. Kurulum dosyası ücretli bir sertifikayla imzalı değil, bu yüzden Windows uyarı gösterebilir.
 
-2.2.0 sürümü Windows 11 için hazırlandı. Linux'ta testler geçiyor ama uygulama orada henüz kullanılmadı. Kod macOS için de yazıldı, orada hiç çalıştırılmadı. İkisinde de programı kendin derlemen gerekir.
+2.2.0 sürümü Windows 11 için hazırlandı. Testler Linux ve macOS'ta da geçiyor ama uygulama oralarda henüz kullanılmadı. İkisinde de programı kendin derlemen gerekir.
 
 ## Bilgisayarında ne değişir
 

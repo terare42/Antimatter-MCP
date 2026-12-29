@@ -50,7 +50,7 @@ La ventana de contexto del modelo no crece. Antimatter guarda el texto fuera de 
 
 Eso es todo: el instalador conecta todas las aplicaciones compatibles que encuentra. El instalador no está firmado con un certificado de pago, así que Windows puede mostrar una advertencia.
 
-La versión 2.2.0 está hecha para Windows 11. En Linux las pruebas pasan, pero la aplicación todavía no se ha usado allí. El código también está escrito para macOS y no se ha ejecutado allí. En ambos tienes que compilarla tú.
+La versión 2.2.0 está hecha para Windows 11. Las pruebas también pasan en Linux y macOS, pero la aplicación todavía no se ha usado allí. En ambos tienes que compilarla tú.
 
 ## Qué cambia en tu equipo
 

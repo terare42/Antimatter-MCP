@@ -50,7 +50,7 @@ Het contextvenster van het model wordt niet groter. Antimatter bewaart tekst bui
 
 Dat is alles: het installatieprogramma verbindt elke ondersteunde app die het vindt. Het installatieprogramma is niet ondertekend met een betaald certificaat, dus Windows kan een waarschuwing tonen.
 
-Versie 2.2.0 is gemaakt voor Windows 11. Op Linux slagen de tests, maar de app is daar nog niet gebruikt. De code is ook voor macOS geschreven en is daar niet uitgevoerd. Voor beide moet je de app zelf bouwen.
+Versie 2.2.0 is gemaakt voor Windows 11. De tests slagen ook op Linux en macOS, maar de app is daar nog niet gebruikt. Voor beide moet je de app zelf bouwen.
 
 ## Wat er op je computer verandert
 

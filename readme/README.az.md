@@ -50,7 +50,7 @@ Modelin kontekst pəncərəsi böyümür. Antimatter mətni pəncərədən kəna
 
 Vəssalam: quraşdırıcı tapdığı hər dəstəklənən tətbiqi qoşur. Quraşdırıcı pullu sertifikatla imzalanmayıb, ona görə Windows xəbərdarlıq göstərə bilər.
 
-2.2.0 versiyası Windows 11 üçün hazırlanıb. Linux-da testlər keçir, amma tətbiq orada hələ istifadə olunmayıb. Kod macOS üçün də yazılıb və orada işə salınmayıb. Hər ikisində proqramı özün yığmalısan.
+2.2.0 versiyası Windows 11 üçün hazırlanıb. Testlər Linux və macOS-da da keçir, amma tətbiq orada hələ istifadə olunmayıb. Hər ikisində proqramı özün yığmalısan.
 
 ## Kompüterində nə dəyişir
 

@@ -50,7 +50,7 @@ La fenêtre de contexte du modèle ne s’agrandit pas. Antimatter stocke le tex
 
 C’est tout : l’installateur connecte toutes les applications prises en charge qu’il trouve. L’installateur n’est pas signé avec un certificat payant, Windows peut donc afficher un avertissement.
 
-La version 2.2.0 est faite pour Windows 11. Sous Linux, les tests passent, mais l’application n’y a pas encore été utilisée. Le code est aussi écrit pour macOS et n’y a pas été exécuté. Pour les deux, tu dois la compiler toi-même.
+La version 2.2.0 est faite pour Windows 11. Les tests passent aussi sous Linux et macOS, mais l’application n’y a pas encore été utilisée. Pour les deux, tu dois la compiler toi-même.
 
 ## Ce qui est modifié sur ton ordinateur
 

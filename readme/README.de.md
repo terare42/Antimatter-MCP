@@ -50,7 +50,7 @@ Das Kontextfenster des Modells wird nicht größer. Antimatter speichert Text au
 
 Das ist alles: Das Installationsprogramm verbindet jede unterstützte App, die es findet. Es ist nicht mit einem kostenpflichtigen Zertifikat signiert, deshalb zeigt Windows möglicherweise eine Warnung an.
 
-Version 2.2.0 ist für Windows 11 gemacht. Unter Linux laufen die Tests durch, aber die App wurde dort noch nicht benutzt. Der Code ist auch für macOS geschrieben und wurde dort nicht ausgeführt. Für beide musst du sie selbst bauen.
+Version 2.2.0 ist für Windows 11 gemacht. Die Tests laufen auch unter Linux und macOS durch, aber die App wurde dort noch nicht benutzt. Für beide musst du sie selbst bauen.
 
 ## Was auf deinem Computer geändert wird
 

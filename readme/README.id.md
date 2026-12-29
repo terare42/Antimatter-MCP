@@ -50,7 +50,7 @@ Jendela konteks model tidak bertambah besar. Antimatter menyimpan teks di luar j
 
 Sudah selesai: penginstal menghubungkan setiap aplikasi yang didukung yang ditemukannya. Penginstal tidak ditandatangani dengan sertifikat berbayar, jadi Windows mungkin menampilkan peringatan.
 
-Versi 2.2.0 dibuat untuk Windows 11. Di Linux tesnya lulus, tetapi aplikasinya belum pernah dipakai di sana. Kodenya juga ditulis untuk macOS dan belum pernah dijalankan di sana. Untuk keduanya kamu harus membangunnya sendiri.
+Versi 2.2.0 dibuat untuk Windows 11. Tesnya juga lulus di Linux dan macOS, tetapi aplikasinya belum pernah dipakai di sana. Untuk keduanya kamu harus membangunnya sendiri.
 
 ## Yang diubah di komputermu
 
