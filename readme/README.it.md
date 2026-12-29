@@ -8,6 +8,8 @@
 
 Memoria permanente per Claude Code. Antimatter conserva tutte le chat in un unico archivio sul tuo computer e dà a Claude gli strumenti per ritrovarci le cose: le chat precedenti, ciò che la compattazione ha tolto da quella in corso, le decisioni, gli errori risolti e le skill, gli agenti e i server MCP che hai installato.
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## Cosa fa
 
 - **Archivio.** Ogni chat di Claude Code viene salvata da sé. Dopo la compattazione, Claude ritrova ancora le parole esatte.

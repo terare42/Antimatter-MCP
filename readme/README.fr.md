@@ -8,6 +8,8 @@
 
 Une mémoire permanente pour Claude Code. Antimatter conserve toutes les conversations dans une seule archive sur ton ordinateur et donne à Claude les outils pour y retrouver des choses : les conversations précédentes, ce que le compactage a retiré de la conversation en cours, les décisions, les erreurs résolues, ainsi que les skills, agents et serveurs MCP que tu as installés.
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## Ce qu’il fait
 
 - **Archive.** Chaque conversation Claude Code est enregistrée toute seule. Après un compactage, Claude retrouve toujours les mots exacts.

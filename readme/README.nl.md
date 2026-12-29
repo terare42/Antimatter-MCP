@@ -8,6 +8,8 @@
 
 Blijvend geheugen voor Claude Code. Antimatter bewaart elk gesprek in één archief op je eigen computer en geeft Claude de tools om er weer dingen in te vinden: eerdere chats, wat door comprimeren uit de huidige chat is verdwenen, beslissingen, opgeloste fouten, en de skills, agents en MCP-servers die je hebt geïnstalleerd.
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## Wat het doet
 
 - **Archief.** Elke chat in Claude Code wordt vanzelf opgeslagen. Na het comprimeren vindt Claude nog steeds de exacte woorden.

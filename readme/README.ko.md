@@ -8,6 +8,8 @@
 
 Claude Code를 위한 영구 메모리입니다. Antimatter는 모든 대화를 내 컴퓨터의 아카이브 하나에 보관하고, Claude에게 그 안에서 내용을 다시 찾는 도구를 제공합니다. 이전 대화, 압축으로 현재 대화에서 빠진 내용, 결정, 해결한 오류, 그리고 설치해 둔 스킬, 에이전트, MCP 서버까지 찾을 수 있습니다.
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## 하는 일
 
 - **아카이브.** 모든 Claude Code 대화가 자동으로 저장됩니다. 압축한 뒤에도 Claude는 정확한 문구를 찾아냅니다.

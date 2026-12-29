@@ -8,6 +8,8 @@
 
 Claude Code 的永久记忆。Antimatter 把所有对话保存在你自己电脑上的一个存档中，并为 Claude 提供在其中重新查找内容的工具：以前的对话、当前对话中被压缩掉的内容、决定、已解决的错误，以及你安装的技能、智能体和 MCP 服务器。
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## 功能
 
 - **存档。** 每个 Claude Code 对话都会自动保存。压缩之后，Claude 仍能找到原话。

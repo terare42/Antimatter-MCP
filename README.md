@@ -8,6 +8,8 @@
 
 Permanent memory for Claude Code. Antimatter keeps every conversation in one archive on your own computer and gives Claude the tools to find things in it again: earlier chats, what compaction removed from the current one, decisions, solved errors, and the skills, agents and MCP servers you have installed.
 
+![Antimatter: the Decisions page (demo data)](readme/app.png)
+
 ## What it does
 
 - **Archive.** Every Claude Code chat is saved by itself. After compaction, Claude still finds the exact words.

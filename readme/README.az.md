@@ -8,6 +8,8 @@
 
 Claude Code üçün daimi yaddaş. Antimatter hər söhbəti öz kompüterindəki vahid arxivdə saxlayır və Claude-a orada axtarış etmək üçün alətlər verir: əvvəlki söhbətlər, sıxılmanın cari söhbətdən çıxardıqları, qərarlar, həll edilmiş xətalar və quraşdırdığın skill-lər, agentlər və MCP serverləri.
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## Nə edir
 
 - **Arxiv.** Hər Claude Code söhbəti özü yadda saxlanılır. Sıxılmadan sonra da Claude sözləri eynilə tapır.

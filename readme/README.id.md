@@ -8,6 +8,8 @@
 
 Memori permanen untuk Claude Code. Antimatter menyimpan setiap chat dalam satu arsip di komputermu sendiri dan memberi Claude alat untuk menemukan kembali isinya: chat sebelumnya, yang hilang dari chat saat ini karena peringkasan, keputusan, kesalahan yang sudah dipecahkan, serta skill, agen, dan server MCP yang sudah kamu pasang.
 
+![Antimatter: the Decisions page (demo data)](app.png)
+
 ## Yang dilakukannya
 
 - **Arsip.** Setiap chat Claude Code tersimpan sendiri. Setelah peringkasan, Claude tetap menemukan kata-kata persisnya.
