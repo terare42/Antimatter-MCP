@@ -50,7 +50,7 @@ The model's context window does not grow. Antimatter stores text outside the win
 
 That is all: the installer connects every supported app it finds. The installer is not signed with a paid certificate, so Windows may show a warning.
 
-Version 2.2.0 is made for Windows 11. On Linux the tests pass, but the app has not been used there yet. The code is written for macOS too and has not been run there. For both you have to build it yourself.
+Version 2.2.0 is made for Windows 11. The tests also pass on Linux and macOS, but the app has not been used there yet. For both you have to build it yourself.
 
 ## What gets changed on your computer
 
